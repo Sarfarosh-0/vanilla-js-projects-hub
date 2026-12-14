@@ -30,25 +30,33 @@ function validateForm() {
     showSuccess(emailInput, emailHint, "Valid Email");
   }
 
-  // --- Password Validation ---
-  if (passwordValue === "") {
-    showError(passwordInput, passwordHint, "Password cannot be empty.");
-  } else if (passwordValue.length <= 6) {
-    showError(
-      passwordInput,
-      passwordHint,
-      "Password must be longer than 6 characters.",
-    );
-  } else if (!specialCharRegex.test(passwordValue)) {
-    showError(
-      passwordInput,
-      passwordHint,
-      "Must contain at least one special character.",
-    );
-  } else {
-    showSuccess(passwordInput, passwordHint, "Valid Password");
-    isPasswordValid = true;
-  }
+
+  //--password validation==
+ if (passwordValue === "") {
+  showError(passwordInput, passwordHint, "Password cannot be empty.");
+
+} else if (/\s/.test(passwordValue)) {
+  showError(passwordInput, passwordHint, "Password cannot contain spaces.");
+
+} else if (passwordValue.length <= 6) {
+  showError(
+    passwordInput,
+    passwordHint,
+    "Password must be longer than 6 characters.",
+  );
+
+} else if (!specialCharRegex.test(passwordValue)) {
+  showError(
+    passwordInput,
+    passwordHint,
+    "Must contain at least one special character.",
+  );
+
+} else {
+  showSuccess(passwordInput, passwordHint, "Valid Password");
+  isPasswordValid = true;
+}
+
 
   // --- Confirm Password Validation (Only runs if element exists) ---
   if (cnfPasswordInput && cnfPasswordHint) {
