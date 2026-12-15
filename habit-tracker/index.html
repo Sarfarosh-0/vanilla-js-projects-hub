@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence — Weekly Habit Grid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1 class="app-title">Cadence</h1>
+          <p class="app-subtitle">Weekly Habit Grid &amp; Consistency Tracker</p>
+        </div>
+      </div>
+
+      <div class="week-nav" aria-label="Week navigation">
+        <button id="prevWeekBtn" class="icon-btn" type="button" aria-label="Previous week" title="Previous week">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="week-label-wrap">
+          <span id="weekRangeLabel" class="week-range"></span>
+          <button id="todayWeekBtn" class="today-pill" type="button" hidden>Jump to this week</button>
+        </div>
+        <button id="nextWeekBtn" class="icon-btn" type="button" aria-label="Next week" title="Next week">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Weekly progress overview">
+      <article class="summary-card summary-card--primary">
+        <div class="summary-card__top">
+          <span class="summary-label">Weekly Completion</span>
+          <span id="overallPercent" class="summary-percent">0%</span>
+        </div>
+        <div class="progress-track progress-track--lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressTrack">
+          <div id="overallProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="summary-meta">
+          <span id="overallCounts">0 of 0 check-ins</span>
+          <span id="goalsMetCount">0 goals hit</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-card__top">
+          <span class="summary-label">Daily Momentum</span>
+          <span id="bestDayLabel" class="summary-chip">No data yet</span>
+        </div>
+        <div id="dailyBars" class="daily-bars" aria-label="Daily completion bars"></div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-card__top">
+          <span class="summary-label">Active Habits</span>
+          <span id="activeHabitsCount" class="summary-number">0</span>
+        </div>
+        <div class="summary-stats-row">
+          <div class="mini-stat">
+            <span class="mini-stat__label">Today</span>
+            <strong id="todayCompletionStat" class="mini-stat__value">0/0</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat__label">Top Streak</span>
+            <strong id="topStreakStat" class="mini-stat__value">0d</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="composer-card" aria-label="Add custom daily habit">
+      <form id="habitForm" class="habit-form">
+        <div class="form-field form-field--grow">
+          <label for="habitNameInput" class="sr-only">Habit name</label>
+          <input
+            id="habitNameInput"
+            type="text"
+            maxlength="48"
+            placeholder="Add a daily habit (e.g., Read 20 pages, 8k steps, Meditate)..."
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="habitGoalSelect" class="field-inline-label">Goal</label>
+          <select id="habitGoalSelect" aria-label="Weekly target days">
+            <option value="7">7d / wk</option>
+            <option value="6">6d / wk</option>
+            <option value="5">5d / wk</option>
+            <option value="4">4d / wk</option>
+            <option value="3">3d / wk</option>
+            <option value="2">2d / wk</option>
+            <option value="1">1d / wk</option>
+          </select>
+        </div>
+
+        <div class="color-picker" role="radiogroup" aria-label="Habit accent color" id="colorPicker">
+          <button type="button" class="color-swatch is-selected" data-color="#10b981" style="--swatch: #10b981" aria-label="Emerald" aria-checked="true" role="radio"></button>
+          <button type="button" class="color-swatch" data-color="#6366f1" style="--swatch: #6366f1" aria-label="Indigo" aria-checked="false" role="radio"></button>
+          <button type="button" class="color-swatch" data-color="#f59e0b" style="--swatch: #f59e0b" aria-label="Amber" aria-checked="false" role="radio"></button>
+          <button type="button" class="color-swatch" data-color="#ec4899" style="--swatch: #ec4899" aria-label="Rose" aria-checked="false" role="radio"></button>
+          <button type="button" class="color-swatch" data-color="#06b6d4" style="--swatch: #06b6d4" aria-label="Cyan" aria-checked="false" role="radio"></button>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Habit
+        </button>
+      </form>
+    </section>
+
+    <main class="grid-card">
+      <div class="grid-card__toolbar">
+        <div class="grid-card__title-group">
+          <h2 class="section-title">Weekly Matrix</h2>
+          <span class="storage-badge" id="storageStatus" title="Changes automatically saved to browser localStorage">
+            <span class="storage-dot"></span>
+            Saved locally
+          </span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="clearWeekBtn" class="btn-ghost" type="button">Clear Week</button>
+        </div>
+      </div>
+
+      <div id="gridWrapper" class="grid-scroll">
+        <table class="habit-table" id="habitTable">
+          <thead>
+            <tr id="tableHeaderRow"></tr>
+          </thead>
+          <tbody id="habitTableBody"></tbody>
+          <tfoot id="habitTableFoot"></tfoot>
+        </table>
+
+        <div id="mobileHabitList" class="mobile-habit-list" aria-label="Weekly habits mobile view"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">✓</div>
+          <h3>No habits yet</h3>
+          <p>Add your first custom daily habit above to start tracking your week.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Habit Modal -->
+  <dialog id="editDialog" class="edit-dialog" aria-labelledby="editDialogTitle">
+    <form id="editHabitForm" method="dialog" class="dialog-card">
+      <div class="dialog-header">
+        <h3 id="editDialogTitle">Edit Habit</h3>
+        <button id="closeEditDialogBtn" type="button" class="icon-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <label class="dialog-field">
+          <span>Habit Name</span>
+          <input id="editHabitName" type="text" maxlength="48" required />
+        </label>
+        <label class="dialog-field">
+          <span>Weekly Target</span>
+          <select id="editHabitGoal">
+            <option value="7">7 days / week</option>
+            <option value="6">6 days / week</option>
+            <option value="5">5 days / week</option>
+            <option value="4">4 days / week</option>
+            <option value="3">3 days / week</option>
+            <option value="2">2 days / week</option>
+            <option value="1">1 day / week</option>
+          </select>
+        </label>
+        <div class="dialog-field">
+          <span>Accent Color</span>
+          <div class="color-picker" id="editColorPicker" role="radiogroup" aria-label="Edit habit color">
+            <button type="button" class="color-swatch" data-color="#10b981" style="--swatch: #10b981" aria-label="Emerald" role="radio"></button>
+            <button type="button" class="color-swatch" data-color="#6366f1" style="--swatch: #6366f1" aria-label="Indigo" role="radio"></button>
+            <button type="button" class="color-swatch" data-color="#f59e0b" style="--swatch: #f59e0b" aria-label="Amber" role="radio"></button>
+            <button type="button" class="color-swatch" data-color="#ec4899" style="--swatch: #ec4899" aria-label="Rose" role="radio"></button>
+            <button type="button" class="color-swatch" data-color="#06b6d4" style="--swatch: #06b6d4" aria-label="Cyan" role="radio"></button>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button id="deleteFromDialogBtn" type="button" class="btn-danger-ghost">Delete Habit</button>
+        <div class="dialog-footer__right">
+          <button id="cancelEditBtn" type="button" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
