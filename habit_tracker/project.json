@@ -1,0 +1,9 @@
+{
+  "name": "Cadence Habit Tracker",
+  "description": "A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence.",
+  "author": "altamash00777",
+  "difficulty": "intermediate",
+  "tags": ["habits", "tracker", "localstorage", "productivity", "grid"],
+  "requiresApiKey": false,
+  "contributors": []
+}
