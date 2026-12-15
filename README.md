@@ -24,6 +24,7 @@ No JavaScript frameworks or complex build steps—just pure **HTML5**, **CSS3 / 
 | [Advanced To-Do App](./todo-app/index.html) | Feature-packed to-do app with persistent storage, filter views (All, Active, Completed), and theme switching. | Intermediate | `todo` `localstorage` `filtering` `dark-mode` |
 | [Basic To-Do App](./basic-todo-app/index.html) | Simple to-do list with task creation, completion toggling, and deletion using direct DOM manipulation. | Beginner | `todo` `dom` `event-listener` `crud` |
 | [BMI Calculator](./bmi-calculator/index.html) | Calculate Body Mass Index with unit conversion, category gauge, and auto-reset after inactivity. | Beginner | `calculator` `bmi` `forms` `validation` |
+| [Cadence Habit Tracker](./habit-tracker/index.html) | A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence. | Intermediate | `habits` `tracker` `localstorage` `productivity` `grid` |
 | [Color Flipper](./color-flipper/index.html) | Switch between preset color themes or generate random hex codes with a single click. | Beginner | `color` `dom` `random` `hex-code` |
 | [Counter App](./counter-app/index.html) | Interactive number counter supporting increment, decrement, and reset with dynamic value-based colors. | Beginner | `counter` `state` `dom` `click-events` |
 | [Digital Clock](./digital-clock/index.html) | Clean digital clock displaying the current time with live updates every second. | Beginner | `clock` `date` `setinterval` `time` |
