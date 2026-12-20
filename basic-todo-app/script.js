@@ -97,6 +97,10 @@ taskInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     addTask();
   }
+  if (event.key === "Escape") {
+    taskInput.value = "";
+    taskInput.blur();
+  }
 });
 
 renderTasks();
