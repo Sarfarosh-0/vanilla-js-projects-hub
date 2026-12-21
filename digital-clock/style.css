@@ -225,3 +225,19 @@ body {
 .ThemeButton:hover {
     background: var(--button-hover);
 }
+.FormatBox .FormatOption {
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.FormatBox .FormatOption:hover {
+    background-color: var(--button-hover);
+}
+.FormatBox .FormatOption.active {
+    background-color: var(--button-hover);
+    border-color: var(--digit-main);
+    box-shadow: var(--digit-glow);
+}
+.FormatBox .FormatOption:focus-visible {
+    outline: 2px solid var(--digit-seconds);
+    outline-offset: 3px;
+}
