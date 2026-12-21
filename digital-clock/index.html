@@ -10,18 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
-
     <div class="MainBox">
-        
         <div class="HeadBox">
             <img src="https://cdn-icons-png.flaticon.com/128/2838/2838590.png" alt="Clock" draggable="false">
             <h2>DIGITAL CLOCK</h2>
         </div>
-
         <div class="ClockBox">
             <div class="ClockTime Slide">
                 <h1 id="Hour">00</h1>
@@ -42,7 +38,6 @@
                 <h2 id="Am_Pm">AM</h2>
             </div>
         </div>
-
         <div class="CalenderBox">
             <img src="https://cdn-icons-png.flaticon.com/128/2693/2693710.png" alt="Calender Image" draggable="false">
             <p id="Month">December</p>
@@ -50,18 +45,19 @@
             <p id="Year">2005</p>
             <p id="WeekDay">Wednesday</p>
         </div>
-
         <div class="FormatBox">
             <div class="Format">
                 <p>Format</p>
             </div>
             <div class="FormatOptions">
-                <div class="FormatOption" id="Format_12" role="button" tabindex="0" aria-label="Show 12-hour format">
+                <div class="FormatOption active" id="Format_12" role="button" tabindex="0" aria-pressed="true"
+                    aria-label="Show 12-hour format">
                     <img src="https://cdn-icons-png.flaticon.com/128/15917/15917725.png" alt="Clock Image"
                         draggable="false" class="FormatClock">
                     <p>12-Hour</p>
                 </div>
-                <div class="FormatOption" id="Format_24" role="button" tabindex="0" aria-label="Show 24-hour format">
+                <div class="FormatOption" id="Format_24" role="button" tabindex="0" aria-pressed="false"
+                    aria-label="Show 24-hour format">
                     <img src="https://cdn-icons-png.flaticon.com/128/15917/15917725.png" alt="Clock Image"
                         draggable="false" class="FormatClock">
                     <p>24-Hour</p>
@@ -75,8 +71,6 @@
             <button class="ThemeButton dark">🌙 Dark</button>
         </div>
     </footer>
-
-
     <script src="script.js"></script>
 </body>
 
