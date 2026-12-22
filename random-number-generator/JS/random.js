@@ -10,7 +10,8 @@
     const text = String(raw == null ? "" : raw).trim();
 
     if (text === "") {
-      return { error: "Enter a " + label.toLowerCase() + " number." };
+      const article = /^[aeiou]/i.test(label) ? "an" : "a";
+      return { error: "Enter " + article + " " + label.toLowerCase() + " number." };
     }
 
     if (!/^\d+$/.test(text)) {

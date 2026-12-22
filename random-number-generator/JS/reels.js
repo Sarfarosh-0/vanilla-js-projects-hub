@@ -3,7 +3,7 @@
 
   const RNG = (global.RNG = global.RNG || {});
   const BASE_DURATION = 2000;
-  const REEL_STEP = 180;
+  const REEL_STEP = 160;
   let container = null;
   let activeAnimation = null;
 

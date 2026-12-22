@@ -5,6 +5,7 @@
   const DEFAULT_LIMITS = { start: 1, end: 100 };
   let announcementTimer = null;
   let isSpinning = false;
+  let focusBeforeSpin = null;
   let muted = false;
   let history = [];
 
@@ -166,12 +167,33 @@
   }
 
   function setSpinning(spinning) {
+    if (spinning) {
+      focusBeforeSpin = document.activeElement;
+    }
+
     isSpinning = spinning;
     elements.start.disabled = spinning;
     elements.end.disabled = spinning;
     elements.drawButton.disabled = spinning;
     elements.drawButton.textContent = spinning ? "Drawing…" : "Draw";
     elements.reels.setAttribute("aria-busy", spinning ? "true" : "false");
+
+    if (!spinning) {
+      const target = focusBeforeSpin;
+      focusBeforeSpin = null;
+
+      if (
+        target &&
+        (target === elements.start || target === elements.end || target === elements.drawButton) &&
+        document.activeElement !== target
+      ) {
+        try {
+          target.focus({ preventScroll: true });
+        } catch (error) {
+          target.focus();
+        }
+      }
+    }
   }
 
   function announce(message) {
@@ -202,8 +224,10 @@
     }
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault();
+  async function handleDraw(event) {
+    if (event) {
+      event.preventDefault();
+    }
 
     if (isSpinning) {
       return;
@@ -280,6 +304,18 @@
     }
   }
 
+  function handleEnterKey(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleDraw(event);
+    }
+  }
+
+  function handleDrawClick(event) {
+    event.preventDefault();
+    handleDraw(event);
+  }
+
   function init() {
     RNG.reels.mount(elements.reels);
 
@@ -295,9 +331,12 @@
     renderHistory();
     initTheme();
 
-    elements.form.addEventListener("submit", handleSubmit);
+    elements.form.addEventListener("submit", handleDraw);
+    elements.drawButton.addEventListener("click", handleDrawClick);
     elements.start.addEventListener("input", handleInput);
     elements.end.addEventListener("input", handleInput);
+    elements.start.addEventListener("keydown", handleEnterKey);
+    elements.end.addEventListener("keydown", handleEnterKey);
     elements.soundToggle.addEventListener("click", handleSoundToggle);
     elements.themeToggle.addEventListener("click", handleThemeToggle);
     elements.clearHistory.addEventListener("click", handleClearHistory);
