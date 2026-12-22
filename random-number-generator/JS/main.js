@@ -4,6 +4,7 @@
   const RNG = global.RNG;
   const DEFAULT_LIMITS = { start: 1, end: 100 };
   let announcementTimer = null;
+  let isSpinning = false;
 
   const elements = {
     form: document.getElementById("range-form"),
@@ -17,6 +18,13 @@
     rangeSummary: document.getElementById("range-summary"),
     announcement: document.getElementById("result-announcement")
   };
+
+  function prefersReducedMotion() {
+    return (
+      typeof global.matchMedia === "function" &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
 
   function setFieldError(input, errorElement, message) {
     if (message) {
@@ -55,6 +63,15 @@
     RNG.reels.setDisplay("0".repeat(width), { settled: false });
   }
 
+  function setSpinning(spinning) {
+    isSpinning = spinning;
+    elements.start.disabled = spinning;
+    elements.end.disabled = spinning;
+    elements.drawButton.disabled = spinning;
+    elements.drawButton.textContent = spinning ? "Drawing…" : "Draw";
+    elements.reels.setAttribute("aria-busy", spinning ? "true" : "false");
+  }
+
   function announce(message) {
     if (announcementTimer !== null) {
       global.clearTimeout(announcementTimer);
@@ -68,6 +85,10 @@
   }
 
   function handleInput() {
+    if (isSpinning) {
+      return;
+    }
+
     clearErrors();
 
     const result = RNG.random.validateRange(elements.start.value, elements.end.value);
@@ -79,8 +100,13 @@
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+
+    if (isSpinning) {
+      return;
+    }
+
     clearErrors();
 
     const result = RNG.random.validateRange(elements.start.value, elements.end.value);
@@ -111,10 +137,29 @@
 
     const width = String(result.end).length;
     const digits = String(value).padStart(width, "0");
+    let finished = false;
 
-    RNG.reels.setDisplay(digits, { settled: true });
     updateRangeSummary(result.start, result.end);
-    announce("Result: " + value + ".");
+    setSpinning(true);
+
+    try {
+      await RNG.reels.spin(digits, {
+        reducedMotion: prefersReducedMotion()
+      });
+      finished = true;
+    } catch (error) {
+      try {
+        RNG.reels.setDisplay(digits, { settled: true });
+      } catch (displayError) {
+        // The live region still announces the value below.
+      }
+      finished = true;
+    } finally {
+      setSpinning(false);
+      if (finished) {
+        announce("Result: " + value + ".");
+      }
+    }
   }
 
   function init() {
