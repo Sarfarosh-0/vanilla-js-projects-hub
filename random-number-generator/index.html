@@ -65,18 +65,19 @@
       <form id="range-form" class="range-form" novalidate>
         <div class="field">
           <label for="start">Start</label>
-          <input id="start" name="start" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1" aria-describedby="start-hint start-error">
+          <input id="start" name="start" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1" aria-describedby="start-hint start-error form-error">
           <p id="start-hint" class="hint">Whole number, 0 to 999999</p>
           <p id="start-error" class="error-message" hidden></p>
         </div>
 
         <div class="field">
           <label for="end">End</label>
-          <input id="end" name="end" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="100" aria-describedby="end-hint end-error">
+          <input id="end" name="end" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="100" aria-describedby="end-hint end-error form-error">
           <p id="end-hint" class="hint">Whole number, 0 to 999999</p>
           <p id="end-error" class="error-message" hidden></p>
         </div>
 
+        <p id="form-error" class="error-message form-error" hidden></p>
         <button id="draw-button" class="button button-primary" type="submit">Draw</button>
       </form>
 
@@ -92,5 +93,10 @@
       <ol id="history-list" class="history-list"></ol>
     </section>
   </main>
+
+  <script src="JS/random.js"></script>
+  <script src="JS/storage.js"></script>
+  <script src="JS/reels.js"></script>
+  <script src="JS/main.js"></script>
 </body>
 </html>

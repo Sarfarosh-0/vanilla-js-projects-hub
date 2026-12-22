@@ -414,6 +414,10 @@ html[data-theme="dark"] .icon-moon {
   color: var(--error);
 }
 
+.form-error {
+  grid-column: 1 / -1;
+}
+
 .button {
   font: inherit;
   cursor: pointer;
