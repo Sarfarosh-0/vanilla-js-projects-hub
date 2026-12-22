@@ -1,0 +1,9 @@
+{
+  "name": "Random Number Generator",
+  "description": "Draw a number from your own range with a slot-reel lottery animation and saved limits.",
+  "author": "Mamtaa-dev",
+  "difficulty": "intermediate",
+  "tags": ["random", "localstorage", "animation", "web-audio"],
+  "requiresApiKey": false,
+  "contributors": []
+}
