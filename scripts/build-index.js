@@ -308,7 +308,7 @@ function renderCard(project, index) {
 
   return `          <article class="project-card${isExtra ? " is-extra" : ""}" data-project-card data-difficulty="${escapeAttr(project.difficulty)}" data-tags="${escapeAttr(project.tags.join(" "))}" data-search="${escapeAttr(searchBlob)}">
             <div class="project-thumb">
-              <img src="${escapeAttr(project.thumbnail)}" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="${escapeAttr(project.thumbnail)}" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
