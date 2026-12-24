@@ -12,19 +12,26 @@ darkBtn.addEventListener("click", () => {
 const heightUnit = document.getElementById("cm_feet");
 const weightUnit = document.getElementById("kg_pounds");
 
-heightUnit.addEventListener("change", syncUnits);
+const POUNDS_PER_KG = 2.20462;
 
-function syncUnits() {
+heightUnit.addEventListener("change", updateHeightExample);
+weightUnit.addEventListener("change", updateWeightExample);
+
+function updateHeightExample() {
   if (heightUnit.value === "Cm") {
-    weightUnit.value = "Kg";
     document.getElementById("heightExample").textContent =
       "Examples : 165, 170, 180";
+  } else {
+    document.getElementById("heightExample").textContent =
+      "Examples : 5.6, 6.0 , 5.11";
+  }
+}
+
+function updateWeightExample() {
+  if (weightUnit.value === "Kg") {
     document.getElementById("weightExample").textContent =
       "Examples : 60, 70, 80";
   } else {
-    weightUnit.value = "Pounds";
-    document.getElementById("heightExample").textContent =
-      "Examples : 5.6, 6.0 , 5.11";
     document.getElementById("weightExample").textContent =
       "Examples : 132, 160, 180";
   }
@@ -81,13 +88,21 @@ let resetTimer;
 
 function Calculate() {
   const heightVal = document.getElementById("userHeight").value;
-  const weight = parseFloat(document.getElementById("userWeight").value);
+  let weight = parseFloat(document.getElementById("userWeight").value);
   let bmi = 0;
 
   if (heightUnit.value === "Cm") {
+    if (weightUnit.value === "Pounds") {
+      weight /= POUNDS_PER_KG;
+    }
+
     const heightCm = parseFloat(heightVal);
     bmi = Number((weight / (heightCm / 100) ** 2).toFixed(1));
   } else if (heightUnit.value === "Feet") {
+    if (weightUnit.value === "Kg") {
+      weight *= POUNDS_PER_KG;
+    }
+
     const parts = heightVal.toString().split(".");
     const feet = parseInt(parts[0], 10) || 0;
     const inches = parseInt(parts[1], 10) || 0;
