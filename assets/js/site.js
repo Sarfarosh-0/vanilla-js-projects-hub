@@ -752,6 +752,66 @@
     );
   }
 
+  /* -------------------------------------------------------------------------
+     Back to top
+     The control stays out of the tab order and hidden until the visitor has
+     scrolled past the hero, then returns them to the top and focuses the brand.
+     ------------------------------------------------------------------------- */
+  var backToTop = document.querySelector("[data-back-to-top]");
+
+  if (backToTop) {
+    var backToTopTicking = false;
+
+    var updateBackToTop = function () {
+      backToTopTicking = false;
+      var scrolled =
+        (window.pageYOffset || document.documentElement.scrollTop) > 600;
+      backToTop.classList.toggle("is-visible", scrolled);
+    };
+
+    var requestBackToTopUpdate = function () {
+      if (backToTopTicking) return;
+      backToTopTicking = true;
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(updateBackToTop);
+      } else {
+        updateBackToTop();
+      }
+    };
+
+    window.addEventListener("scroll", requestBackToTopUpdate, {
+      passive: true,
+    });
+    window.addEventListener("resize", requestBackToTopUpdate);
+    updateBackToTop();
+
+    backToTop.addEventListener("click", function () {
+      var reduceMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if ("scrollBehavior" in document.documentElement.style) {
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      var topLink =
+        document.querySelector(".brand") ||
+        document.querySelector(".skip-link");
+      if (topLink) {
+        try {
+          topLink.focus({ preventScroll: true });
+        } catch (error) {
+          topLink.focus();
+        }
+      }
+    });
+  }
+
   loadGitHubStats();
 
   render();
