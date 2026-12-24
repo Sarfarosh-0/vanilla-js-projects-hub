@@ -259,15 +259,16 @@
             <span class="stat-value">100%</span>
             <span class="stat-label">Open Source</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="stars">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
-            <span class="stat-value" id="statStars">—</span>
-            <span class="stat-label">Stars</span>
+            <span class="stat-value stat-loading" id="statStars" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading GitHub stars</span></span>
+            <span class="stat-label">GitHub Stars</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="commits">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 3v12" />
@@ -275,10 +276,26 @@
               <circle cx="6" cy="18" r="3" />
               <path d="M18 9a9 9 0 0 1-9 9" />
             </svg>
-            <span class="stat-value" id="statCommits">—</span>
+            <span class="stat-value stat-loading" id="statCommits" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading commit count</span></span>
             <span class="stat-label">Commits</span>
           </div>
+          <div class="stat" data-stat-card="contributors">
+            <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="stat-value stat-loading" id="statContributors" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading contributor count</span></span>
+            <span class="stat-label">Contributors</span>
+          </div>
         </div>
+        <p class="stats-note" data-stats-note hidden>Some live GitHub statistics could not be loaded right now.
+          <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub" target="_blank"
+            rel="noopener noreferrer">View them on GitHub</a>.</p>
       </div>
     </section>
 

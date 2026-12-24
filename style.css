@@ -648,57 +648,95 @@ html:not(.js) .theme-toggle {
    7. Statistics
    -------------------------------------------------------------------------- */
 .stats-section {
-  padding-top: 4px;
+  padding-top: 8px;
 }
 
 .stats-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 10px 6px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-highlight);
-  box-shadow: var(--shadow-card);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
 }
 
 .stat {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 20px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.stat+.stat::before {
-  content: "";
-  position: absolute;
-  top: 14%;
-  bottom: 14%;
-  left: 0;
-  width: 1px;
-  background: var(--color-border-strong);
+.stat:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
 }
 
 .stat-icon {
-  width: 28px;
-  height: 28px;
-  color: var(--color-secondary);
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--color-surface-highlight);
+  color: var(--color-primary);
 }
 
 .stat-value {
-  margin-top: 3px;
-  font-size: clamp(30px, 2.6vw, 32px);
+  margin-top: 4px;
+  font-size: clamp(28px, 2.6vw, 36px);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-loading {
+  display: inline-block;
+  width: 72px;
+  height: 1.1em;
+  border-radius: 8px;
+  background: var(--color-surface-highlight);
+  animation: stat-pulse 1.3s ease-in-out infinite alternate;
 }
 
 .stat-label {
-  font-size: 16px;
-  font-weight: 500;
   color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.stats-note {
+  margin-top: 12px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.stats-note a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html:not(.js) .stat[data-stat-card] {
+  display: none;
+}
+
+@keyframes stat-pulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1890,21 +1928,15 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 
   .stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 20px;
-    padding: 20px 4px;
+    gap: 12px;
   }
 
-  .stat+.stat::before {
-    display: none;
+  .stat {
+    padding: 18px 12px;
   }
 
-  .stat:nth-child(even)::before {
-    display: block;
-  }
-
-  .stat:nth-child(n + 3) {
-    padding-top: 18px;
-    border-top: 1px solid var(--color-border-strong);
+  .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .filters {

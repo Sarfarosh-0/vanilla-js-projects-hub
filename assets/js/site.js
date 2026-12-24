@@ -544,13 +544,30 @@
 
   /* -------------------------------------------------------------------------
      Live GitHub stats
-     The markup ships neutral placeholders; these two public API reads replace
-     them with the repository's real star and commit counts. Failures leave the
-     placeholders untouched so the page still works offline.
+     The markup ships loading skeletons; these public API reads replace them
+     with the repository's real star, commit, and contributor counts. Stats
+     that cannot be loaded are hidden and explained with a short note.
      ------------------------------------------------------------------------- */
   var GITHUB_REPO = "Sarfarosh-0/vanilla-js-projects-hub";
   var STATS_CACHE_KEY = "vanilla-hub:github-stats";
   var STATS_CACHE_MS = 10 * 60 * 1000;
+  var STAT_KEYS = ["stars", "commits", "contributors"];
+  var STAT_ELEMENT_IDS = {
+    stars: "statStars",
+    commits: "statCommits",
+    contributors: "statContributors",
+  };
+
+  function hasStatValue(value) {
+    return typeof value === "number" && Number.isFinite(value);
+  }
+
+  function isCompleteStats(data) {
+    if (!data || typeof data !== "object") return false;
+    return STAT_KEYS.every(function (key) {
+      return hasStatValue(data[key]);
+    });
+  }
 
   function readStatsCache() {
     try {
@@ -558,7 +575,14 @@
       if (!raw) return null;
 
       var cached = JSON.parse(raw);
-      if (Date.now() - cached.savedAt > STATS_CACHE_MS) return null;
+      if (
+        !cached ||
+        typeof cached.savedAt !== "number" ||
+        Date.now() - cached.savedAt > STATS_CACHE_MS ||
+        !isCompleteStats(cached.data)
+      ) {
+        return null;
+      }
 
       return cached.data;
     } catch (error) {
@@ -578,7 +602,7 @@
   }
 
   function formatStat(value) {
-    if (typeof value !== "number" || !Number.isFinite(value)) return null;
+    if (!hasStatValue(value)) return null;
     return value.toLocaleString("en");
   }
 
@@ -593,66 +617,129 @@
     });
   }
 
-  function countCommits(linkHeader, fallbackCount) {
+  function countFromLink(linkHeader, fallbackCount) {
     if (!linkHeader) return fallbackCount;
 
     var match = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/);
     return match ? Number(match[1]) : fallbackCount;
   }
 
-  function renderStats(stats, starsEl, commitsEl) {
-    var stars = formatStat(stats.stars);
-    var commits = formatStat(stats.commits);
-
-    if (stars && starsEl) starsEl.textContent = stars;
-    if (commits && commitsEl) commitsEl.textContent = commits;
+  function fetchStarStat() {
+    return fetchGitHub("https://api.github.com/repos/" + GITHUB_REPO)
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (repo) {
+        return { stars: repo.stargazers_count };
+      })
+      .catch(function () {
+        return {};
+      });
   }
 
-  function loadGitHubStats() {
-    var starsEl = document.getElementById("statStars");
-    var commitsEl = document.getElementById("statCommits");
-
-    if (!starsEl && !commitsEl) return;
-
-    var cached = readStatsCache();
-    if (cached) {
-      renderStats(cached, starsEl, commitsEl);
-      return;
-    }
-
-    Promise.all([
-      fetchGitHub("https://api.github.com/repos/" + GITHUB_REPO).then(
-        function (response) {
-          return response.json();
-        },
-      ),
-      fetchGitHub(
-        "https://api.github.com/repos/" + GITHUB_REPO + "/commits?per_page=1",
-      ).then(function (response) {
+  function fetchCommitStat() {
+    return fetchGitHub(
+      "https://api.github.com/repos/" + GITHUB_REPO + "/commits?per_page=1",
+    )
+      .then(function (response) {
         return response.json().then(function (page) {
           return {
-            commits: countCommits(
+            commits: countFromLink(
               response.headers.get("Link"),
               Array.isArray(page) ? page.length : 0,
             ),
           };
         });
-      }),
-    ])
-      .then(function (results) {
-        var stats = {
-          stars: results[0].stargazers_count,
-          commits: results[1].commits,
-        };
-
-        writeStatsCache(stats);
-        renderStats(stats, starsEl, commitsEl);
       })
-      .catch(function (error) {
-        if (window.console && console.warn) {
-          console.warn("Live GitHub stats unavailable:", error);
-        }
+      .catch(function () {
+        return {};
       });
+  }
+
+  function fetchContributorStat() {
+    return fetchGitHub(
+      "https://api.github.com/repos/" +
+        GITHUB_REPO +
+        "/contributors?per_page=1&anon=0",
+    )
+      .then(function (response) {
+        return response.json().then(function (page) {
+          return {
+            contributors: countFromLink(
+              response.headers.get("Link"),
+              Array.isArray(page) ? page.length : 0,
+            ),
+          };
+        });
+      })
+      .catch(function () {
+        return {};
+      });
+  }
+
+  function renderStats(stats) {
+    var complete = true;
+
+    STAT_KEYS.forEach(function (key) {
+      var valueEl = document.getElementById(STAT_ELEMENT_IDS[key]);
+      if (!valueEl) return;
+
+      var card = valueEl.closest
+        ? valueEl.closest("[data-stat-card]")
+        : valueEl.parentNode;
+      var formatted = formatStat(stats ? stats[key] : null);
+
+      if (formatted) {
+        valueEl.textContent = formatted;
+        valueEl.classList.remove("stat-loading");
+        valueEl.removeAttribute("aria-busy");
+        if (card) card.hidden = false;
+      } else {
+        complete = false;
+        if (card) card.hidden = true;
+      }
+    });
+
+    var note = document.querySelector("[data-stats-note]");
+    if (note) {
+      note.hidden = complete;
+    }
+  }
+
+  function loadGitHubStats() {
+    var hasStatMarkup = STAT_KEYS.some(function (key) {
+      return document.getElementById(STAT_ELEMENT_IDS[key]);
+    });
+
+    if (!hasStatMarkup) return;
+
+    var cached = readStatsCache();
+    if (cached) {
+      renderStats(cached);
+      return;
+    }
+
+    Promise.all([fetchStarStat(), fetchCommitStat(), fetchContributorStat()]).then(
+      function (results) {
+        var stats = {};
+
+        results.forEach(function (result) {
+          STAT_KEYS.forEach(function (key) {
+            if (hasStatValue(result[key])) {
+              stats[key] = result[key];
+            }
+          });
+        });
+
+        if (isCompleteStats(stats)) {
+          writeStatsCache(stats);
+        } else if (window.console && console.warn) {
+          console.warn("Some live GitHub stats were unavailable.");
+        }
+
+        renderStats(stats);
+      },
+    );
   }
 
   loadGitHubStats();
