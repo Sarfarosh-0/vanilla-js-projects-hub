@@ -401,18 +401,88 @@
           </div>
           <div class="banner-copy">
             <h2 id="contribute-heading">Ready to Contribute?</h2>
-            <p>Help improve projects, fix issues, and build something new.</p>
+            <p>Choose a level that fits you, pick an issue, and open a pull request. Every contribution counts.</p>
           </div>
-          <a class="btn btn-primary banner-cta"
-            href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
-            rel="noopener noreferrer">
-            <span>Start Contributing</span>
-            <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
+          <div class="banner-cta banner-actions">
+            <a class="btn btn-primary"
+              href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
+              rel="noopener noreferrer">
+              <span>Start Contributing</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="issues.html">
+              <span>Browse Open Issues</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contribute-levels">
+          <article class="contribute-level" aria-labelledby="contribute-level-1">
+            <span class="contribute-level-badge">Level 1</span>
+            <h3 id="contribute-level-1">Quick Fixes</h3>
+            <p>Small, useful changes that need little context.</p>
+            <ul class="contribute-level-list">
+              <li>Fix typos and broken links</li>
+              <li>Add missing alt text or ARIA attributes</li>
+              <li>Improve documentation or screenshots</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-2">
+            <span class="contribute-level-badge">Level 2</span>
+            <h3 id="contribute-level-2">Improvements</h3>
+            <p>Work inside an existing project and make it better.</p>
+            <ul class="contribute-level-list">
+              <li>Fix bugs and edge cases</li>
+              <li>Improve responsive layouts</li>
+              <li>Optimize code or add small features</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-3">
+            <span class="contribute-level-badge">Level 3</span>
+            <h3 id="contribute-level-3">New Project</h3>
+            <p>Build a brand-new vanilla JS project for the hub.</p>
+            <ul class="contribute-level-list">
+              <li>Add one lowercase kebab-case folder</li>
+              <li>Include <code>index.html</code>, <code>README.md</code>, and <code>project.json</code></li>
+              <li>Keep it to one project per pull request</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="contribute-flow">
+          <h3 class="contribute-flow-title" id="contribute-flow-heading">Three steps to your first pull request</h3>
+          <ol class="contribute-steps" aria-labelledby="contribute-flow-heading">
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Find an issue</strong>
+                <span>Look for <code>good first issue</code> or <code>help wanted</code> labels, then comment to claim
+                  it. Claims expire after 7 days without a PR.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Make your change</strong>
+                <span>Fork the repository, create a descriptive branch, and keep your change focused on one issue or
+                  project.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Validate and open a PR</strong>
+                <span>Run <code>node scripts/validate.js</code> locally, then open a pull request with a clear
+                  summary.</span>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
