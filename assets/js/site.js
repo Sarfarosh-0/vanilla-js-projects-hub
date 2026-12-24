@@ -113,6 +113,9 @@
     document.querySelectorAll('[data-filter="tag"]'),
   );
   var searchInput = document.getElementById("project-search");
+  var searchClearButton = document.querySelector("[data-search-clear]");
+  var activeFilters = document.querySelector("[data-active-filters]");
+  var activeFilterList = document.querySelector("[data-active-filter-list]");
   var clearFilterButtons = Array.prototype.slice.call(
     document.querySelectorAll("[data-clear-filters]"),
   );
@@ -187,6 +190,122 @@
     }
   }
 
+  function labelForButton(button) {
+    if (!button) {
+      return "";
+    }
+    var clone = button.cloneNode(true);
+    var count = clone.querySelector(".chip-count");
+    if (count) {
+      count.remove();
+    }
+    return clone.textContent.trim();
+  }
+
+  function findFilterButton(type, value) {
+    var buttons = type === "difficulty" ? difficultyButtons : tagButtons;
+    for (var i = 0; i < buttons.length; i += 1) {
+      if (buttons[i].getAttribute("data-value") === value) {
+        return buttons[i];
+      }
+    }
+    return null;
+  }
+
+  function removeActiveFilter(item) {
+    if (item.type === "difficulty") {
+      state.difficulty = "";
+    } else if (item.type === "tag") {
+      state.tag = "";
+    } else if (item.type === "query") {
+      state.query = "";
+      if (searchInput) {
+        searchInput.value = "";
+      }
+    }
+
+    render();
+
+    if (item.type === "query") {
+      if (searchInput) {
+        searchInput.focus();
+      }
+      return;
+    }
+
+    var target = findFilterButton(item.type, item.value);
+    if (target && target.getClientRects().length > 0) {
+      target.focus();
+    } else if (searchInput) {
+      searchInput.focus();
+    }
+  }
+
+  function renderActiveFilters() {
+    if (!activeFilters || !activeFilterList) {
+      return;
+    }
+
+    var items = [];
+
+    if (state.difficulty) {
+      items.push({
+        type: "difficulty",
+        value: state.difficulty,
+        label:
+          labelForButton(findFilterButton("difficulty", state.difficulty)) ||
+          state.difficulty,
+      });
+    }
+
+    if (state.tag) {
+      items.push({
+        type: "tag",
+        value: state.tag,
+        label: labelForButton(findFilterButton("tag", state.tag)) || state.tag,
+      });
+    }
+
+    if (state.query) {
+      items.push({
+        type: "query",
+        value: state.query,
+        label:
+          '"' +
+          (searchInput ? searchInput.value.trim() || state.query : state.query) +
+          '"',
+      });
+    }
+
+    activeFilterList.textContent = "";
+
+    items.forEach(function (item) {
+      var listItem = document.createElement("li");
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "active-filter-chip";
+      button.setAttribute("aria-label", "Remove filter: " + item.label);
+
+      var text = document.createElement("span");
+      text.textContent = item.label;
+      button.appendChild(text);
+
+      var icon = document.createElement("span");
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "\u00D7";
+      button.appendChild(icon);
+
+      button.addEventListener("click", function () {
+        removeActiveFilter(item);
+      });
+
+      listItem.appendChild(button);
+      activeFilterList.appendChild(listItem);
+    });
+
+    activeFilters.hidden = items.length === 0;
+  }
+
   function render() {
     var filtering = isFiltering();
     var shown = 0;
@@ -209,11 +328,16 @@
 
     if (status) {
       status.textContent = filtering
-        ? shown +
-          (shown === 1
-            ? " project matches your filters."
-            : " projects match your filters.")
-        : "";
+        ? "Showing " +
+          shown +
+          " of " +
+          cards.length +
+          (shown === 1 ? " project." : " projects.")
+        : "Showing all " + cards.length + " projects.";
+    }
+
+    if (searchClearButton) {
+      searchClearButton.hidden = !searchInput || searchInput.value.length === 0;
     }
 
     if (viewAllButton) {
@@ -230,6 +354,7 @@
       filterBarClearButton.classList.toggle("is-visible", filtering);
     }
     updateMoreLabel();
+    renderActiveFilters();
   }
 
   function clearFilters() {
@@ -278,6 +403,15 @@
     searchInput.addEventListener("input", function () {
       state.query = searchInput.value.trim().toLowerCase();
       render();
+    });
+  }
+
+  if (searchClearButton && searchInput) {
+    searchClearButton.addEventListener("click", function () {
+      searchInput.value = "";
+      state.query = "";
+      render();
+      searchInput.focus();
     });
   }
 

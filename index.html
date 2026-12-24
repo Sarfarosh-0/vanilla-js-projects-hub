@@ -438,9 +438,54 @@
     <!-- ============ 4 & 5. Filters + Projects ============ -->
     <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="section-title-row">
+              <img class="title-leaf" src="assets/icons/logo.png" alt="" width="28" height="28" loading="lazy"
+                decoding="async" draggable="false">
+              <h2 id="projects-heading">Explore Our Projects</h2>
+            </div>
+            <p class="section-sub">A collection of beginner-friendly and advanced JavaScript projects.</p>
+          </div>
+          <p class="head-note">
+            <img class="curved-arrow" src="assets/images/curved-arrow.svg" alt="" width="56" height="28"
+              loading="lazy" decoding="async" draggable="false">
+            <span>Open to contributions</span>
+          </p>
+        </div>
+
         <div class="filters">
+          <div class="filter-toolbar">
+            <div class="search" role="search" aria-label="Search projects">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="sr-only" for="project-search">Search projects</label>
+              <input id="project-search" type="search" name="q" placeholder="Search by name or tag..."
+                aria-controls="project-grid" aria-describedby="filter-status">
+              <button type="button" class="search-clear" data-search-clear hidden aria-label="Clear search" title="Clear search">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="clear-filters" data-clear-filters>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+              <span>Clear filters</span>
+            </button>
+          </div>
+
           <div class="filter-groups">
             <div class="filter-group" role="group" aria-label="Filter by difficulty">
+              <span class="filter-label" aria-hidden="true">Difficulty</span>
                             <button type="button" class="chip" data-filter="difficulty" data-value="" aria-pressed="true">All <span class="chip-count">18</span></button>
               <button type="button" class="chip" data-filter="difficulty" data-value="beginner" aria-pressed="false">Beginner <span class="chip-count">12</span></button>
               <button type="button" class="chip" data-filter="difficulty" data-value="intermediate" aria-pressed="false">Intermediate <span class="chip-count">6</span></button>
@@ -448,7 +493,8 @@
 
             <span class="filter-separator" aria-hidden="true"></span>
 
-            <div class="filter-group" role="group" aria-label="Filter by tag">
+            <div class="filter-group" role="group" aria-label="Filter by technology">
+              <span class="filter-label" aria-hidden="true">Technology</span>
                             <button type="button" class="chip" data-filter="tag" data-value="dom" aria-pressed="false">DOM <span class="chip-count">6</span></button>
               <button type="button" class="chip" data-filter="tag" data-value="localstorage" aria-pressed="false">localStorage <span class="chip-count">4</span></button>
               <button type="button" class="chip" data-filter="tag" data-value="calculator" aria-pressed="false">Calculator <span class="chip-count">3</span></button>
@@ -513,45 +559,15 @@
               </details>
             </div>
           </div>
-
-          <button type="button" class="clear-filters" data-clear-filters>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-            <span>Clear filters</span>
-          </button>
-
-          <div class="search" role="search" aria-label="Search projects">
-            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <label class="sr-only" for="project-search">Search projects</label>
-            <input id="project-search" type="search" name="q" placeholder="Search projects..." aria-controls="project-grid"
-              aria-describedby="filter-status">
-          </div>
         </div>
 
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="section-title-row">
-              <img class="title-leaf" src="assets/icons/logo.png" alt="" width="28" height="28" loading="lazy"
-                decoding="async" draggable="false">
-              <h2 id="projects-heading">Explore Our Projects</h2>
-            </div>
-            <p class="section-sub">A collection of beginner-friendly and advanced JavaScript projects.</p>
+        <div class="results-bar">
+          <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+          <div class="active-filters" data-active-filters hidden>
+            <span class="active-filters-label" id="active-filters-label">Active filters</span>
+            <ul class="active-filter-list" data-active-filter-list aria-labelledby="active-filters-label"></ul>
           </div>
-          <p class="head-note">
-            <img class="curved-arrow" src="assets/images/curved-arrow.svg" alt="" width="56" height="28"
-              loading="lazy" decoding="async" draggable="false">
-            <span>Open to contributions</span>
-          </p>
         </div>
-
-        <p class="filter-status sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
         <div class="project-grid" id="project-grid" data-project-grid>
                     <article class="project-card" data-project-card data-difficulty="beginner" data-tags="calculator math keyboard-events tailwind" data-search="neon calculator responsive calculator featuring a dual-line lcd display, expression evaluation, and neon glowing effects. calculator beginner calculator math keyboard-events tailwind">
