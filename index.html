@@ -200,7 +200,8 @@
   <!-- ============ 1. Navigation ============ -->
   <header class="site-header">
     <div class="container header-inner">
-      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu">
+      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu"
+        aria-controls="primary-nav">
 
       <a class="brand" href="#home" aria-label="JS Vanilla JS Projects Hub — home">
         <span class="brand-logo" aria-hidden="true">JS</span>
@@ -210,7 +211,7 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
+      <nav class="main-nav" id="primary-nav" aria-label="Primary">
         <a class="nav-link is-active" href="#home" aria-current="page">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
