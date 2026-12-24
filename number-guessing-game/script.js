@@ -11,6 +11,38 @@ document.getElementById("guessNumber").addEventListener("keypress", (e) => {
 
 let attemptsLeft = 5;
 
+const BEST_SCORE_KEY = "number-guessing-game:best-score";
+
+function loadBestScore() {
+  try {
+    const saved = parseInt(localStorage.getItem(BEST_SCORE_KEY), 10);
+    return Number.isInteger(saved) && saved > 0 ? saved : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderBestScore(best) {
+  document.getElementById("bestScore").textContent =
+    best === null ? "none yet" : `${best} guesses`;
+}
+
+// Saves the guess count when it beats the stored best (fewest guesses wins).
+function updateBestScore(guesses) {
+  let best = loadBestScore();
+  if (best === null || guesses < best) {
+    best = guesses;
+    try {
+      localStorage.setItem(BEST_SCORE_KEY, String(guesses));
+    } catch (e) {
+      // Storage unavailable: the best score is shown for this page only.
+    }
+  }
+  renderBestScore(best);
+}
+
+renderBestScore(loadBestScore());
+
 function checkAnswer() {
   const inputElement = document.getElementById("guessNumber");
   const hintElement = document.getElementById("hintMessage");
@@ -28,6 +60,8 @@ function checkAnswer() {
 
   if (userGuess === compGuess) {
     hintElement.innerText = "Congratulations! You guessed it!";
+    // Guesses used so far: attemptsLeft was already decremented for this guess.
+    updateBestScore(5 - attemptsLeft);
     endGame(inputElement, submitButton);
     return;
   }
