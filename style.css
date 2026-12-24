@@ -1194,13 +1194,14 @@ html:not(.js) .view-all-wrap {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 18px;
 }
 
 .project-card {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 14px;
   min-width: 0;
   padding: 14px;
@@ -1313,11 +1314,16 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   align-items: center;
   gap: 5px;
   margin-top: 4px;
+  margin-bottom: 10px;
   color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.project-tags + .project-note {
+  margin-top: 0;
 }
 
 .project-note .icon {
@@ -1380,7 +1386,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 8px;
-  margin-bottom: 0;
+  margin-bottom: 10px;
 }
 
 .project-tag {
@@ -1398,7 +1404,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 
 .project-divider {
   height: 1px;
-  margin-top: 10px;
+  margin-top: auto;
   background: var(--color-border);
 }
 
