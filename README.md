@@ -37,7 +37,7 @@ No JavaScript frameworks or complex build steps—just pure **HTML5**, **CSS3 / 
 | [Random Number Generator](./random-number-generator/index.html) | Draw a number from your own range with a slot-reel lottery animation and saved limits. | Intermediate | `random` `localstorage` `animation` `web-audio` |
 | [Rock Paper Scissors](./rock-paper-scissors/index.html) | Classic Rock Paper Scissors game played against a computer with score tracking and round results. | Beginner | `game` `math-random` `state` `dom` |
 | [Tip Calculator](./tip-calculator/index.html) | Calculate the tip and split the bill per person with preset or custom tip percentages. | Beginner | `calculator` `tip` `forms` `dom` |
-| [Void Runner](./Void Runner/index.html) | A neon arcade survival game. | Beginner | - |
+| [Void Runner](./void-runner/index.html) | Neon arcade dodging game with touch controls. Collect green orbs, avoid red squares, and survive as the pace picks up. | Intermediate | `game` `arcade` `neon` `javascript` |
 | [Weather App](./weather-app/index.html) | Real-time weather dashboard with OpenWeatherMap API, dynamic weather backgrounds, and hourly forecasts. *(🔑 API key required)* | Intermediate | `weather` `api` `async-await` `fetch` |
 
 <!-- PROJECTS-TABLE-END -->
