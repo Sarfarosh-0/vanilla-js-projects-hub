@@ -2083,6 +2083,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .filter-group {
+    flex: 0 0 auto;
     flex-wrap: nowrap;
   }
 
