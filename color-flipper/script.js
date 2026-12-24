@@ -108,3 +108,55 @@ random.addEventListener("click", function randomColor() {
   colorBox.style.backgroundColor = commonColors[color];
   colorName.textContent = Name;
 });
+
+
+// Copy Hex Code to Clipboard
+const copyHexBtn = document.getElementById("copyHexBtn");
+const copyTooltip = document.getElementById("copyTooltip");
+const colorBoxEl = document.getElementById("ColorBox");
+let copyTimeout;
+
+function rgbToHex(rgb) {
+  const match = rgb.match(/\d+/g);
+  if (!match || match.length < 3) return null;
+  const [r, g, b] = match.map(Number);
+  return (
+    "#" +
+    [r, g, b]
+      .map((val) => val.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase()
+  );
+}
+
+function showCopyFeedback(message) {
+  copyTooltip.textContent = message;
+  copyTooltip.hidden = false;
+  clearTimeout(copyTimeout);
+  copyTimeout = setTimeout(() => {
+    copyTooltip.hidden = true;
+  }, 1500);
+}
+
+copyHexBtn.addEventListener("click", async () => {
+  const bgColor = colorBoxEl.style.backgroundColor;
+  if (!bgColor) {
+    showCopyFeedback("Pick a color first!");
+    return;
+  }
+
+  const computedRgb = getComputedStyle(colorBoxEl).backgroundColor;
+  const hexCode = rgbToHex(computedRgb);
+
+  if (!hexCode) {
+    showCopyFeedback("Copy failed");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(hexCode);
+    showCopyFeedback("Copied!");
+  } catch (err) {
+    showCopyFeedback("Copy failed");
+  }
+});
