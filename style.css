@@ -1822,8 +1822,18 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 
 .footer-tagline {
   margin-top: 14px;
+  color: var(--color-footer-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.footer-blurb {
+  max-width: 320px;
+  margin-top: 8px;
   color: var(--color-footer-muted);
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
 .socials {
@@ -1835,18 +1845,20 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 .social-link {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #2e5842;
   border-radius: 50%;
   color: var(--color-footer-muted);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .social-link:hover {
   border-color: var(--color-accent);
   background: #1a3d29;
   color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 .social-link:focus-visible {
@@ -1858,25 +1870,38 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   color: var(--color-footer-text);
   font-size: 15px;
   font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .footer-links {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 3px;
   color: var(--color-footer-muted);
   font-size: 14px;
-  transition: color 0.2s ease;
+  line-height: 1.45;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-links a:hover {
   color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+.footer-links a[aria-current="page"] {
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 .footer-links a:focus-visible {
+  border-radius: 4px;
   outline-color: var(--color-accent);
+  outline-offset: 3px;
 }
 
 .footer-involved p {
@@ -1889,7 +1914,9 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 .footer-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
   margin-top: 16px;
   padding: 11px 18px;
   border: 1px solid var(--color-accent);
@@ -1898,12 +1925,13 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-cta:hover {
   background: var(--color-accent);
   color: var(--color-footer);
+  transform: translateY(-1px);
 }
 
 .footer-cta:focus-visible {
@@ -2155,7 +2183,8 @@ html.js .project-grid.is-filtering .project-card.is-extra {
     gap: 30px;
   }
 
-  .footer-involved p {
+  .footer-involved p,
+  .footer-blurb {
     max-width: none;
   }
 
