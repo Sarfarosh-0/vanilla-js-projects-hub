@@ -59,7 +59,6 @@ const colors = [
   "#FDFFB6",
   "#CAFFBF",
   "#9BF6FF",
-  "#A0C4FF",
   "#BDB2FF",
   "#FFC6FF",
   "#F1C0E8",
@@ -74,10 +73,7 @@ const colors = [
   "#023E8A",
   "#0077B6",
   "#0096C7",
-  "#00B4D8",
 
-  "#48CAE4",
-  "#90E0EF",
   "#ADE8F4",
   "#CAF0F8",
   "#001219",
@@ -99,7 +95,6 @@ const colors = [
   "#FFBA08",
 
   "#D00000",
-  "#DC2F02",
   "#E5383B",
   "#BA181B",
   "#660708",
@@ -115,10 +110,6 @@ const colors = [
   "#F2E8CF",
   "#BC4749",
   "#FF006E",
-  "#FB5607",
-  "#FFBE0B",
-  "#8338EC",
-  "#3A86FF",
 
   "#FF4D6D",
   "#FF758F",
@@ -139,12 +130,8 @@ const colors = [
   "#2EC4B6",
   "#CBF3F0",
   "#FFBF69",
-  "#FF9F1C",
-  "#E71D36",
 
   "#2D6A4F",
-  "#40916C",
-  "#52B788",
   "#74C69D",
   "#95D5B2",
   "#F94144",
@@ -163,7 +150,7 @@ const colors = [
 document
   .getElementById("GenerateBtn")
   .addEventListener("click", function RandomColor() {
-    let color = Math.floor(Math.random() * 145);
+    let color = Math.floor(Math.random() * colors.length);
     document.getElementById("PreviewBody").style.backgroundColor =
       colors[color];
     // document.getElementById('CopyCode').style.backgroundColor = colors[color];
