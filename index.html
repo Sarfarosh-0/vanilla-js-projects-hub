@@ -200,7 +200,8 @@
   <!-- ============ 1. Navigation ============ -->
   <header class="site-header">
     <div class="container header-inner">
-      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu">
+      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu"
+        aria-controls="primary-nav">
 
       <a class="brand" href="#home" aria-label="JS Vanilla JS Projects Hub — home">
         <span class="brand-logo" aria-hidden="true">JS</span>
@@ -210,7 +211,7 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
+      <nav class="main-nav" id="primary-nav" aria-label="Primary">
         <a class="nav-link is-active" href="#home" aria-current="page">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -320,11 +321,12 @@
           </h1>
 
           <p class="hero-lead">
-            Build projects, strengthen your JavaScript fundamentals, and contribute to open source.
+            Build projects, strengthen your JavaScript fundamentals, and contribute to open source — all with
+            plain HTML, CSS, and JavaScript.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
+            <a class="btn btn-primary hero-cta-primary" href="#projects">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
@@ -340,7 +342,7 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a class="btn btn-secondary" href="#contribute">
+            <a class="btn btn-secondary hero-cta-secondary" href="#contribute">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path
@@ -350,12 +352,39 @@
               <span>Contribute Now</span>
             </a>
           </div>
+
+          <ul class="hero-highlights" aria-label="Project highlights">
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+              </svg>
+              <span>18 projects</span>
+            </li>
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>100% open source</span>
+            </li>
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Beginner friendly</span>
+            </li>
+          </ul>
         </div>
 
         <div class="hero-art">
           <img src="assets/images/hero-laptop.png"
             alt="An open laptop displaying JavaScript code, surrounded by green leaves and floating code symbols."
-            width="640" height="560" fetchpriority="high" decoding="async" draggable="false">
+            width="577" height="433" fetchpriority="high" decoding="async" draggable="false">
         </div>
       </div>
     </section>
@@ -384,15 +413,16 @@
             <span class="stat-value">100%</span>
             <span class="stat-label">Open Source</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="stars">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
-            <span class="stat-value" id="statStars">—</span>
-            <span class="stat-label">Stars</span>
+            <span class="stat-value stat-loading" id="statStars" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading GitHub stars</span></span>
+            <span class="stat-label">GitHub Stars</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="commits">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 3v12" />
@@ -400,19 +430,80 @@
               <circle cx="6" cy="18" r="3" />
               <path d="M18 9a9 9 0 0 1-9 9" />
             </svg>
-            <span class="stat-value" id="statCommits">—</span>
+            <span class="stat-value stat-loading" id="statCommits" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading commit count</span></span>
             <span class="stat-label">Commits</span>
           </div>
+          <div class="stat" data-stat-card="contributors">
+            <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="stat-value stat-loading" id="statContributors" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading contributor count</span></span>
+            <span class="stat-label">Contributors</span>
+          </div>
         </div>
+        <p class="stats-note" data-stats-note hidden>Some live GitHub statistics could not be loaded right now.
+          <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub" target="_blank"
+            rel="noopener noreferrer">View them on GitHub</a>.</p>
       </div>
     </section>
 
     <!-- ============ 4 & 5. Filters + Projects ============ -->
     <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="section-title-row">
+              <img class="title-leaf" src="assets/icons/logo.png" alt="" width="28" height="28" loading="lazy"
+                decoding="async" draggable="false">
+              <h2 id="projects-heading">Explore Our Projects</h2>
+            </div>
+            <p class="section-sub">A collection of beginner-friendly and advanced JavaScript projects.</p>
+          </div>
+          <p class="head-note">
+            <img class="curved-arrow" src="assets/images/curved-arrow.svg" alt="" width="56" height="28"
+              loading="lazy" decoding="async" draggable="false">
+            <span>Open to contributions</span>
+          </p>
+        </div>
+
         <div class="filters">
+          <div class="filter-toolbar">
+            <div class="search" role="search" aria-label="Search projects">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="sr-only" for="project-search">Search projects</label>
+              <input id="project-search" type="search" name="q" placeholder="Search by name or tag..."
+                aria-controls="project-grid" aria-describedby="filter-status">
+              <button type="button" class="search-clear" data-search-clear hidden aria-label="Clear search" title="Clear search">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="clear-filters" data-clear-filters>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+              <span>Clear filters</span>
+            </button>
+          </div>
+
           <div class="filter-groups">
             <div class="filter-group" role="group" aria-label="Filter by difficulty">
+              <span class="filter-label" aria-hidden="true">Difficulty</span>
                             <button type="button" class="chip" data-filter="difficulty" data-value="" aria-pressed="true">All <span class="chip-count">18</span></button>
               <button type="button" class="chip" data-filter="difficulty" data-value="beginner" aria-pressed="false">Beginner <span class="chip-count">12</span></button>
               <button type="button" class="chip" data-filter="difficulty" data-value="intermediate" aria-pressed="false">Intermediate <span class="chip-count">6</span></button>
@@ -420,7 +511,8 @@
 
             <span class="filter-separator" aria-hidden="true"></span>
 
-            <div class="filter-group" role="group" aria-label="Filter by tag">
+            <div class="filter-group" role="group" aria-label="Filter by technology">
+              <span class="filter-label" aria-hidden="true">Technology</span>
                             <button type="button" class="chip" data-filter="tag" data-value="dom" aria-pressed="false">DOM <span class="chip-count">6</span></button>
               <button type="button" class="chip" data-filter="tag" data-value="localstorage" aria-pressed="false">localStorage <span class="chip-count">4</span></button>
               <button type="button" class="chip" data-filter="tag" data-value="calculator" aria-pressed="false">Calculator <span class="chip-count">3</span></button>
@@ -485,50 +577,20 @@
               </details>
             </div>
           </div>
-
-          <button type="button" class="clear-filters" data-clear-filters>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-            <span>Clear filters</span>
-          </button>
-
-          <div class="search" role="search" aria-label="Search projects">
-            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <label class="sr-only" for="project-search">Search projects</label>
-            <input id="project-search" type="search" name="q" placeholder="Search projects..." aria-controls="project-grid"
-              aria-describedby="filter-status">
-          </div>
         </div>
 
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="section-title-row">
-              <img class="title-leaf" src="assets/icons/logo.png" alt="" width="28" height="28" loading="lazy"
-                decoding="async" draggable="false">
-              <h2 id="projects-heading">Explore Our Projects</h2>
-            </div>
-            <p class="section-sub">A collection of beginner-friendly and advanced JavaScript projects.</p>
+        <div class="results-bar">
+          <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+          <div class="active-filters" data-active-filters hidden>
+            <span class="active-filters-label" id="active-filters-label">Active filters</span>
+            <ul class="active-filter-list" data-active-filter-list aria-labelledby="active-filters-label"></ul>
           </div>
-          <p class="head-note">
-            <img class="curved-arrow" src="assets/images/curved-arrow.svg" alt="" width="56" height="28"
-              loading="lazy" decoding="async" draggable="false">
-            <span>Open to contributions</span>
-          </p>
         </div>
-
-        <p class="filter-status sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
         <div class="project-grid" id="project-grid" data-project-grid>
                     <article class="project-card" data-project-card data-difficulty="beginner" data-tags="calculator math keyboard-events tailwind" data-search="neon calculator responsive calculator featuring a dual-line lcd display, expression evaluation, and neon glowing effects. calculator beginner calculator math keyboard-events tailwind">
             <div class="project-thumb">
-              <img src="assets/images/thumb-calculator.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-calculator.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -538,25 +600,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Responsive calculator featuring a dual-line LCD display, expression evaluation, and neon glowing effects.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Calculator</li><li class="project-tag">Math</li><li class="project-tag">Keyboard Events</li><li class="project-tag">Tailwind</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./calculator/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Neon Calculator">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/calculator" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Neon Calculator">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./calculator/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Neon Calculator">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/calculator" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Neon Calculator">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card" data-project-card data-difficulty="intermediate" data-tags="todo localstorage filtering dark-mode" data-search="advanced to-do app feature-packed to-do app with persistent storage, filter views (all, active, completed), and theme switching. todo-app intermediate todo localstorage filtering dark-mode">
             <div class="project-thumb">
-              <img src="assets/images/thumb-todo-app.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-todo-app.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -566,25 +628,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Feature-packed to-do app with persistent storage, filter views (All, Active, Completed), and theme switching.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Todo</li><li class="project-tag">localStorage</li><li class="project-tag">Filtering</li><li class="project-tag">Dark Mode</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./todo-app/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Advanced To-Do App">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/todo-app" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Advanced To-Do App">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./todo-app/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Advanced To-Do App">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/todo-app" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Advanced To-Do App">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card" data-project-card data-difficulty="beginner" data-tags="color dom random hex-code" data-search="color flipper switch between preset color themes or generate random hex codes with a single click. color-flipper beginner color dom random hex-code">
             <div class="project-thumb">
-              <img src="assets/images/thumb-color-flipper.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-color-flipper.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -594,25 +656,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Switch between preset color themes or generate random hex codes with a single click.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Color</li><li class="project-tag">DOM</li><li class="project-tag">Random</li><li class="project-tag">Hex Code</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./color-flipper/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Color Flipper">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/color-flipper" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Color Flipper">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./color-flipper/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Color Flipper">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/color-flipper" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Color Flipper">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card" data-project-card data-difficulty="beginner" data-tags="clock date setinterval time" data-search="digital clock clean digital clock displaying the current time with live updates every second. digital-clock beginner clock date setinterval time">
             <div class="project-thumb">
-              <img src="assets/images/thumb-digital-clock.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-digital-clock.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -622,25 +684,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Clean digital clock displaying the current time with live updates every second.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Clock</li><li class="project-tag">Date</li><li class="project-tag">setInterval</li><li class="project-tag">Time</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./digital-clock/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Digital Clock">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/digital-clock" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Digital Clock">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./digital-clock/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Digital Clock">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/digital-clock" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Digital Clock">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card" data-project-card data-difficulty="beginner" data-tags="game math-random conditionals inputs" data-search="number guessing game guessing game with random number generation, attempt tracking, and high/low feedback hints. number-guessing-game beginner game math-random conditionals inputs">
             <div class="project-thumb">
-              <img src="assets/images/thumb-number-guessing-game.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-number-guessing-game.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -650,25 +712,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Guessing game with random number generation, attempt tracking, and high/low feedback hints.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Game</li><li class="project-tag">Math Random</li><li class="project-tag">Conditionals</li><li class="project-tag">Inputs</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./number-guessing-game/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Number Guessing Game">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/number-guessing-game" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Number Guessing Game">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./number-guessing-game/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Number Guessing Game">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/number-guessing-game" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Number Guessing Game">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card" data-project-card data-difficulty="intermediate" data-tags="finance localstorage es-modules state" data-search="expense tracker track income and expenses with balance calculations, transaction history, and localstorage persistence. expense-tracker intermediate finance localstorage es-modules state">
             <div class="project-thumb">
-              <img src="assets/images/thumb-expense-tracker.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-expense-tracker.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -678,25 +740,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Track income and expenses with balance calculations, transaction history, and localStorage persistence.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Finance</li><li class="project-tag">localStorage</li><li class="project-tag">ES Modules</li><li class="project-tag">State</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./expense-tracker/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Expense Tracker">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/expense-tracker" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Expense Tracker">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./expense-tracker/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Expense Tracker">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/expense-tracker" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Expense Tracker">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="todo dom event-listener crud" data-search="basic to-do app simple to-do list with task creation, completion toggling, and deletion using direct dom manipulation. basic-todo-app beginner todo dom event-listener crud">
             <div class="project-thumb">
-              <img src="assets/images/thumb-placeholder.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-basic-todo-app.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -706,25 +768,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Simple to-do list with task creation, completion toggling, and deletion using direct DOM manipulation.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Todo</li><li class="project-tag">DOM</li><li class="project-tag">Event Listener</li><li class="project-tag">CRUD</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./basic-todo-app/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Basic To-Do App">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/basic-todo-app" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Basic To-Do App">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./basic-todo-app/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Basic To-Do App">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/basic-todo-app" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Basic To-Do App">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="calculator bmi forms validation" data-search="bmi calculator calculate body mass index with unit conversion, category gauge, and auto-reset after inactivity. bmi-calculator beginner calculator bmi forms validation">
             <div class="project-thumb">
-              <img src="assets/images/thumb-bmi-calculator.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-bmi-calculator.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -734,25 +796,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Calculate Body Mass Index with unit conversion, category gauge, and auto-reset after inactivity.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Calculator</li><li class="project-tag">BMI</li><li class="project-tag">Forms</li><li class="project-tag">Validation</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./bmi-calculator/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of BMI Calculator">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/bmi-calculator" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for BMI Calculator">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./bmi-calculator/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of BMI Calculator">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/bmi-calculator" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for BMI Calculator">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="intermediate" data-tags="habits tracker localstorage streaks goals" data-search="cadence habit tracker a weekly habit grid and consistency tracker with streaks, goal progress, and localstorage persistence. habit-tracker intermediate habits tracker localstorage streaks goals">
             <div class="project-thumb">
-              <img src="assets/images/thumb-placeholder.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-habit-tracker.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -762,25 +824,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/altamash00777" target="_blank" rel="noopener noreferrer">altamash00777</a></p>
               <p class="project-desc">A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Habits</li><li class="project-tag">Tracker</li><li class="project-tag">localStorage</li><li class="project-tag">Streaks</li><li class="project-tag">Goals</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./habit-tracker/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Cadence Habit Tracker">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/habit-tracker" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Cadence Habit Tracker">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./habit-tracker/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Cadence Habit Tracker">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/habit-tracker" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Cadence Habit Tracker">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="counter state dom click-events" data-search="counter app interactive number counter supporting increment, decrement, and reset with dynamic value-based colors. counter-app beginner counter state dom click-events">
             <div class="project-thumb">
-              <img src="assets/images/thumb-counter-app.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-counter-app.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -790,25 +852,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Interactive number counter supporting increment, decrement, and reset with dynamic value-based colors.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Counter</li><li class="project-tag">State</li><li class="project-tag">DOM</li><li class="project-tag">Click Events</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./counter-app/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Counter App">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/counter-app" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Counter App">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./counter-app/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Counter App">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/counter-app" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Counter App">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="form-validation regex auth tabs" data-search="login &amp; signup form interactive authentication ui featuring tab switching and real-time form validation with regex patterns. login-signup-form beginner form-validation regex auth tabs">
             <div class="project-thumb">
-              <img src="assets/images/thumb-login-signup-form.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-login-signup-form.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -818,25 +880,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Interactive authentication UI featuring tab switching and real-time form validation with regex patterns.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Form Validation</li><li class="project-tag">Regex</li><li class="project-tag">Auth</li><li class="project-tag">Tabs</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./login-signup-form/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Login &amp; Signup Form">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/login-signup-form" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Login &amp; Signup Form">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./login-signup-form/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Login &amp; Signup Form">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/login-signup-form" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Login &amp; Signup Form">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="timer dom date accessibility productivity" data-search="pomodoro focus timer a 25/5 pomodoro timer with start, pause, reset, and auto-switching between work and break sessions. pomodoro-timer beginner timer dom date accessibility productivity">
             <div class="project-thumb">
-              <img src="assets/images/thumb-pomodoro-timer.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-pomodoro-timer.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -846,25 +908,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/the-fahyan" target="_blank" rel="noopener noreferrer">the-fahyan</a></p>
               <p class="project-desc">A 25/5 Pomodoro timer with start, pause, reset, and auto-switching between work and break sessions.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Timer</li><li class="project-tag">DOM</li><li class="project-tag">Date</li><li class="project-tag">Accessibility</li><li class="project-tag">Productivity</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./pomodoro-timer/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Pomodoro Focus Timer">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/pomodoro-timer" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Pomodoro Focus Timer">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./pomodoro-timer/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Pomodoro Focus Timer">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/pomodoro-timer" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Pomodoro Focus Timer">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="colors random rgb background" data-search="random color generator generate random rgb or hex background colors with live interactive controls and code displays. random-color-generator beginner colors random rgb background">
             <div class="project-thumb">
-              <img src="assets/images/thumb-random-color-generator.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-random-color-generator.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -874,25 +936,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Generate random RGB or hex background colors with live interactive controls and code displays.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Colors</li><li class="project-tag">Random</li><li class="project-tag">RGB</li><li class="project-tag">Background</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./random-color-generator/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Random Color Generator">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/random-color-generator" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Random Color Generator">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./random-color-generator/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Random Color Generator">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/random-color-generator" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Random Color Generator">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="intermediate" data-tags="random localstorage animation web-audio" data-search="random number generator draw a number from your own range with a slot-reel lottery animation and saved limits. random-number-generator intermediate random localstorage animation web-audio">
             <div class="project-thumb">
-              <img src="assets/images/thumb-placeholder.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-random-number-generator.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -902,25 +964,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Mamtaa-dev" target="_blank" rel="noopener noreferrer">Mamtaa-dev</a></p>
               <p class="project-desc">Draw a number from your own range with a slot-reel lottery animation and saved limits.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Random</li><li class="project-tag">localStorage</li><li class="project-tag">Animation</li><li class="project-tag">Web Audio</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./random-number-generator/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Random Number Generator">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/random-number-generator" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Random Number Generator">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./random-number-generator/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Random Number Generator">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/random-number-generator" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Random Number Generator">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="game math-random state dom" data-search="rock paper scissors classic rock paper scissors game played against a computer with score tracking and round results. rock-paper-scissors beginner game math-random state dom">
             <div class="project-thumb">
-              <img src="assets/images/thumb-rock-paper-scissors.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-rock-paper-scissors.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -930,25 +992,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/Sarfarosh-0" target="_blank" rel="noopener noreferrer">Sarfarosh-0</a></p>
               <p class="project-desc">Classic Rock Paper Scissors game played against a computer with score tracking and round results.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Game</li><li class="project-tag">Math Random</li><li class="project-tag">State</li><li class="project-tag">DOM</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./rock-paper-scissors/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Rock Paper Scissors">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/rock-paper-scissors" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Rock Paper Scissors">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./rock-paper-scissors/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Rock Paper Scissors">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/rock-paper-scissors" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Rock Paper Scissors">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="beginner" data-tags="calculator tip forms dom" data-search="tip calculator calculate the tip and split the bill per person with preset or custom tip percentages. tip-calculator beginner calculator tip forms dom">
             <div class="project-thumb">
-              <img src="assets/images/thumb-placeholder.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-tip-calculator.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -958,25 +1020,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/mohdhamza-4" target="_blank" rel="noopener noreferrer">mohdhamza-4</a></p>
               <p class="project-desc">Calculate the tip and split the bill per person with preset or custom tip percentages.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Calculator</li><li class="project-tag">Tip</li><li class="project-tag">Forms</li><li class="project-tag">DOM</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./tip-calculator/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Tip Calculator">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/tip-calculator" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Tip Calculator">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./tip-calculator/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Tip Calculator">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/tip-calculator" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Tip Calculator">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="intermediate" data-tags="game arcade neon javascript" data-search="void runner neon arcade dodging game with touch controls. collect green orbs, avoid red squares, and survive as the pace picks up. void-runner intermediate game arcade neon javascript">
             <div class="project-thumb">
-              <img src="assets/images/thumb-placeholder.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-void-runner.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -986,25 +1048,25 @@
               <p class="project-author">by <a class="project-author-name" href="https://github.com/multiversiann" target="_blank" rel="noopener noreferrer">multiversiann</a></p>
               <p class="project-desc">Neon arcade dodging game with touch controls. Collect green orbs, avoid red squares, and survive as the pace picks up.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Game</li><li class="project-tag">Arcade</li><li class="project-tag">Neon</li><li class="project-tag">Javascript</li></ul>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./void-runner/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Void Runner">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/void-runner" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Void Runner">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./void-runner/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Void Runner">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/void-runner" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Void Runner">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card is-extra" data-project-card data-difficulty="intermediate" data-tags="weather api async-await fetch" data-search="weather app real-time weather dashboard with openweathermap api, dynamic weather backgrounds, and hourly forecasts. weather-app intermediate weather api async-await fetch">
             <div class="project-thumb">
-              <img src="assets/images/thumb-weather-app.svg" alt="" width="115" height="130" loading="lazy" decoding="async" draggable="false">
+              <img src="assets/images/thumb-weather-app.svg" alt="" width="120" height="140" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="project-body">
               <div class="project-title-row">
@@ -1015,19 +1077,19 @@
               <p class="project-desc">Real-time weather dashboard with OpenWeatherMap API, dynamic weather backgrounds, and hourly forecasts.</p>
               <ul class="project-tags" aria-label="Technologies"><li class="project-tag">Weather</li><li class="project-tag">APIs</li><li class="project-tag">Async/Await</li><li class="project-tag">Fetch</li></ul>
               <p class="project-note"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><span>API key required</span></p>
-              <span class="project-divider" aria-hidden="true"></span>
-              <div class="project-actions">
-                <a class="btn-card btn-card-primary" href="./weather-app/index.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="Live demo of Weather App">
-                  <span>Live Demo</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/weather-app" target="_blank"
-                  rel="noopener noreferrer" aria-label="View code for Weather App">
-                  <span>View Code</span>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-              </div>
+            </div>
+            <span class="project-divider" aria-hidden="true"></span>
+            <div class="project-actions">
+              <a class="btn-card btn-card-primary" href="./weather-app/index.html" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of Weather App">
+                <span>Live Demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a class="btn-card btn-card-outline" href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/tree/main/weather-app" target="_blank"
+                rel="noopener noreferrer" aria-label="View code for Weather App">
+                <span>View Code</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
             </div>
           </article>
         </div>
@@ -1063,18 +1125,88 @@
           </div>
           <div class="banner-copy">
             <h2 id="contribute-heading">Ready to Contribute?</h2>
-            <p>Help improve projects, fix issues, and build something new.</p>
+            <p>Choose a level that fits you, pick an issue, and open a pull request. Every contribution counts.</p>
           </div>
-          <a class="btn btn-primary banner-cta"
-            href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
-            rel="noopener noreferrer">
-            <span>Start Contributing</span>
-            <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
+          <div class="banner-cta banner-actions">
+            <a class="btn btn-primary"
+              href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
+              rel="noopener noreferrer">
+              <span>Start Contributing</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="issues.html">
+              <span>Browse Open Issues</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contribute-levels">
+          <article class="contribute-level" aria-labelledby="contribute-level-1">
+            <span class="contribute-level-badge">Level 1</span>
+            <h3 id="contribute-level-1">Quick Fixes</h3>
+            <p>Small, useful changes that need little context.</p>
+            <ul class="contribute-level-list">
+              <li>Fix typos and broken links</li>
+              <li>Add missing alt text or ARIA attributes</li>
+              <li>Improve documentation or screenshots</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-2">
+            <span class="contribute-level-badge">Level 2</span>
+            <h3 id="contribute-level-2">Improvements</h3>
+            <p>Work inside an existing project and make it better.</p>
+            <ul class="contribute-level-list">
+              <li>Fix bugs and edge cases</li>
+              <li>Improve responsive layouts</li>
+              <li>Optimize code or add small features</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-3">
+            <span class="contribute-level-badge">Level 3</span>
+            <h3 id="contribute-level-3">New Project</h3>
+            <p>Build a brand-new vanilla JS project for the hub.</p>
+            <ul class="contribute-level-list">
+              <li>Add one lowercase kebab-case folder</li>
+              <li>Include <code>index.html</code>, <code>README.md</code>, and <code>project.json</code></li>
+              <li>Keep it to one project per pull request</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="contribute-flow">
+          <h3 class="contribute-flow-title" id="contribute-flow-heading">Three steps to your first pull request</h3>
+          <ol class="contribute-steps" aria-labelledby="contribute-flow-heading">
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Find an issue</strong>
+                <span>Look for <code>good first issue</code> or <code>help wanted</code> labels, then comment to claim
+                  it. Claims expire after 7 days without a PR.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Make your change</strong>
+                <span>Fork the repository, create a descriptive branch, and keep your change focused on one issue or
+                  project.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Validate and open a PR</strong>
+                <span>Run <code>node scripts/validate.js</code> locally, then open a pull request with a clear
+                  summary.</span>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -1089,6 +1221,8 @@
           <span class="footer-brand-name">Vanilla JS<br>Projects Hub</span>
         </a>
         <p class="footer-tagline">Build. Learn. Grow.</p>
+        <p class="footer-blurb">A community collection of vanilla JavaScript projects for learning, building, and
+          contributing to open source.</p>
         <ul class="socials" aria-label="Social media">
           <li>
             <a class="social-link" href="https://github.com/sarfarosh-0" target="_blank" rel="noopener noreferrer"
@@ -1143,6 +1277,8 @@
               rel="noopener noreferrer">GitHub Repository</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
               rel="noopener noreferrer">Contribution Guide</a></li>
+          <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/first-contribution.md"
+              target="_blank" rel="noopener noreferrer">First Contribution Guide</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CODE_OF_CONDUCT.md"
               target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/LICENSE" target="_blank"
@@ -1173,6 +1309,15 @@
     <img class="footer-decor" src="assets/images/footer-leaves.png" alt="" width="420" height="170"
       aria-hidden="true" loading="lazy" decoding="async" draggable="false">
   </footer>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
   <script src="assets/js/site.js" defer></script>
 </body>
 

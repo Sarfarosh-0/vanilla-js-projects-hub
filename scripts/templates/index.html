@@ -46,7 +46,8 @@
   <!-- ============ 1. Navigation ============ -->
   <header class="site-header">
     <div class="container header-inner">
-      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu">
+      <input type="checkbox" id="nav-toggle" class="visually-hidden nav-toggle" aria-label="Toggle navigation menu"
+        aria-controls="primary-nav">
 
       <a class="brand" href="#home" aria-label="JS Vanilla JS Projects Hub — home">
         <span class="brand-logo" aria-hidden="true">JS</span>
@@ -56,7 +57,7 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
+      <nav class="main-nav" id="primary-nav" aria-label="Primary">
         <a class="nav-link is-active" href="#home" aria-current="page">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -166,11 +167,12 @@
           </h1>
 
           <p class="hero-lead">
-            Build projects, strengthen your JavaScript fundamentals, and contribute to open source.
+            Build projects, strengthen your JavaScript fundamentals, and contribute to open source — all with
+            plain HTML, CSS, and JavaScript.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
+            <a class="btn btn-primary hero-cta-primary" href="#projects">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
@@ -186,7 +188,7 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a class="btn btn-secondary" href="#contribute">
+            <a class="btn btn-secondary hero-cta-secondary" href="#contribute">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path
@@ -196,12 +198,39 @@
               <span>Contribute Now</span>
             </a>
           </div>
+
+          <ul class="hero-highlights" aria-label="Project highlights">
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+              </svg>
+              <span>{{PROJECT_COUNT}} projects</span>
+            </li>
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>100% open source</span>
+            </li>
+            <li class="hero-highlight">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Beginner friendly</span>
+            </li>
+          </ul>
         </div>
 
         <div class="hero-art">
           <img src="assets/images/hero-laptop.png"
             alt="An open laptop displaying JavaScript code, surrounded by green leaves and floating code symbols."
-            width="640" height="560" fetchpriority="high" decoding="async" draggable="false">
+            width="577" height="433" fetchpriority="high" decoding="async" draggable="false">
         </div>
       </div>
     </section>
@@ -230,15 +259,16 @@
             <span class="stat-value">100%</span>
             <span class="stat-label">Open Source</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="stars">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
-            <span class="stat-value" id="statStars">—</span>
-            <span class="stat-label">Stars</span>
+            <span class="stat-value stat-loading" id="statStars" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading GitHub stars</span></span>
+            <span class="stat-label">GitHub Stars</span>
           </div>
-          <div class="stat">
+          <div class="stat" data-stat-card="commits">
             <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 3v12" />
@@ -246,50 +276,32 @@
               <circle cx="6" cy="18" r="3" />
               <path d="M18 9a9 9 0 0 1-9 9" />
             </svg>
-            <span class="stat-value" id="statCommits">—</span>
+            <span class="stat-value stat-loading" id="statCommits" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading commit count</span></span>
             <span class="stat-label">Commits</span>
           </div>
+          <div class="stat" data-stat-card="contributors">
+            <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="stat-value stat-loading" id="statContributors" data-stat-value aria-busy="true"><span
+                class="sr-only">Loading contributor count</span></span>
+            <span class="stat-label">Contributors</span>
+          </div>
         </div>
+        <p class="stats-note" data-stats-note hidden>Some live GitHub statistics could not be loaded right now.
+          <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub" target="_blank"
+            rel="noopener noreferrer">View them on GitHub</a>.</p>
       </div>
     </section>
 
     <!-- ============ 4 & 5. Filters + Projects ============ -->
     <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="filters">
-          <div class="filter-groups">
-            <div class="filter-group" role="group" aria-label="Filter by difficulty">
-              {{DIFFICULTY_CHIPS}}
-            </div>
-
-            <span class="filter-separator" aria-hidden="true"></span>
-
-            <div class="filter-group" role="group" aria-label="Filter by tag">
-              {{TAG_CHIPS}}
-            </div>
-          </div>
-
-          <button type="button" class="clear-filters" data-clear-filters>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-            <span>Clear filters</span>
-          </button>
-
-          <div class="search" role="search" aria-label="Search projects">
-            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <label class="sr-only" for="project-search">Search projects</label>
-            <input id="project-search" type="search" name="q" placeholder="Search projects..." aria-controls="project-grid"
-              aria-describedby="filter-status">
-          </div>
-        </div>
-
         <div class="section-head">
           <div class="section-head-copy">
             <div class="section-title-row">
@@ -306,7 +318,57 @@
           </p>
         </div>
 
-        <p class="filter-status sr-only" id="filter-status" role="status" aria-live="polite"></p>
+        <div class="filters">
+          <div class="filter-toolbar">
+            <div class="search" role="search" aria-label="Search projects">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="sr-only" for="project-search">Search projects</label>
+              <input id="project-search" type="search" name="q" placeholder="Search by name or tag..."
+                aria-controls="project-grid" aria-describedby="filter-status">
+              <button type="button" class="search-clear" data-search-clear hidden aria-label="Clear search" title="Clear search">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="clear-filters" data-clear-filters>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+              <span>Clear filters</span>
+            </button>
+          </div>
+
+          <div class="filter-groups">
+            <div class="filter-group" role="group" aria-label="Filter by difficulty">
+              <span class="filter-label" aria-hidden="true">Difficulty</span>
+              {{DIFFICULTY_CHIPS}}
+            </div>
+
+            <span class="filter-separator" aria-hidden="true"></span>
+
+            <div class="filter-group" role="group" aria-label="Filter by technology">
+              <span class="filter-label" aria-hidden="true">Technology</span>
+              {{TAG_CHIPS}}
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+          <div class="active-filters" data-active-filters hidden>
+            <span class="active-filters-label" id="active-filters-label">Active filters</span>
+            <ul class="active-filter-list" data-active-filter-list aria-labelledby="active-filters-label"></ul>
+          </div>
+        </div>
 
         <div class="project-grid" id="project-grid" data-project-grid>
           {{PROJECT_CARDS}}
@@ -339,18 +401,88 @@
           </div>
           <div class="banner-copy">
             <h2 id="contribute-heading">Ready to Contribute?</h2>
-            <p>Help improve projects, fix issues, and build something new.</p>
+            <p>Choose a level that fits you, pick an issue, and open a pull request. Every contribution counts.</p>
           </div>
-          <a class="btn btn-primary banner-cta"
-            href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
-            rel="noopener noreferrer">
-            <span>Start Contributing</span>
-            <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
+          <div class="banner-cta banner-actions">
+            <a class="btn btn-primary"
+              href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
+              rel="noopener noreferrer">
+              <span>Start Contributing</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="issues.html">
+              <span>Browse Open Issues</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contribute-levels">
+          <article class="contribute-level" aria-labelledby="contribute-level-1">
+            <span class="contribute-level-badge">Level 1</span>
+            <h3 id="contribute-level-1">Quick Fixes</h3>
+            <p>Small, useful changes that need little context.</p>
+            <ul class="contribute-level-list">
+              <li>Fix typos and broken links</li>
+              <li>Add missing alt text or ARIA attributes</li>
+              <li>Improve documentation or screenshots</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-2">
+            <span class="contribute-level-badge">Level 2</span>
+            <h3 id="contribute-level-2">Improvements</h3>
+            <p>Work inside an existing project and make it better.</p>
+            <ul class="contribute-level-list">
+              <li>Fix bugs and edge cases</li>
+              <li>Improve responsive layouts</li>
+              <li>Optimize code or add small features</li>
+            </ul>
+          </article>
+
+          <article class="contribute-level" aria-labelledby="contribute-level-3">
+            <span class="contribute-level-badge">Level 3</span>
+            <h3 id="contribute-level-3">New Project</h3>
+            <p>Build a brand-new vanilla JS project for the hub.</p>
+            <ul class="contribute-level-list">
+              <li>Add one lowercase kebab-case folder</li>
+              <li>Include <code>index.html</code>, <code>README.md</code>, and <code>project.json</code></li>
+              <li>Keep it to one project per pull request</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="contribute-flow">
+          <h3 class="contribute-flow-title" id="contribute-flow-heading">Three steps to your first pull request</h3>
+          <ol class="contribute-steps" aria-labelledby="contribute-flow-heading">
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Find an issue</strong>
+                <span>Look for <code>good first issue</code> or <code>help wanted</code> labels, then comment to claim
+                  it. Claims expire after 7 days without a PR.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Make your change</strong>
+                <span>Fork the repository, create a descriptive branch, and keep your change focused on one issue or
+                  project.</span>
+              </div>
+            </li>
+            <li class="contribute-step">
+              <span class="contribute-step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Validate and open a PR</strong>
+                <span>Run <code>node scripts/validate.js</code> locally, then open a pull request with a clear
+                  summary.</span>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -365,6 +497,8 @@
           <span class="footer-brand-name">Vanilla JS<br>Projects Hub</span>
         </a>
         <p class="footer-tagline">Build. Learn. Grow.</p>
+        <p class="footer-blurb">A community collection of vanilla JavaScript projects for learning, building, and
+          contributing to open source.</p>
         <ul class="socials" aria-label="Social media">
           <li>
             <a class="social-link" href="https://github.com/sarfarosh-0" target="_blank" rel="noopener noreferrer"
@@ -419,6 +553,8 @@
               rel="noopener noreferrer">GitHub Repository</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CONTRIBUTING.md" target="_blank"
               rel="noopener noreferrer">Contribution Guide</a></li>
+          <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/first-contribution.md"
+              target="_blank" rel="noopener noreferrer">First Contribution Guide</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/CODE_OF_CONDUCT.md"
               target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
           <li><a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/blob/main/LICENSE" target="_blank"
@@ -449,6 +585,15 @@
     <img class="footer-decor" src="assets/images/footer-leaves.png" alt="" width="420" height="170"
       aria-hidden="true" loading="lazy" decoding="async" draggable="false">
   </footer>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
   <script src="assets/js/site.js" defer></script>
 </body>
 
