@@ -1,0 +1,6 @@
+{
+  "name": "Void Runner",
+  "description": "A neon arcade survival game.",
+  "entry": "index.html",
+  "version": "1.0.0"
+}
