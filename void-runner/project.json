@@ -1,0 +1,9 @@
+{
+  "name": "Void Runner",
+  "description": "Neon arcade dodging game with mouse and touch controls. Collect green orbs, avoid red squares, and survive as the pace picks up.",
+  "author": "multiversiann",
+  "difficulty": "intermediate",
+  "tags": ["game", "arcade", "neon", "javascript"],
+  "requiresApiKey": false,
+  "contributors": []
+}
