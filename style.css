@@ -1243,8 +1243,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 .project-thumb {
   grid-area: thumb;
   width: 104px;
-  aspect-ratio: 6 / 7;
-  align-self: start;
+  align-self: stretch;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
