@@ -125,6 +125,10 @@ function calculateResult(isFinalCommit = false) {
       } else {
         resultDisplay.textContent = evaluated;
       }
+    } else if (!Number.isFinite(evaluated)) {
+      // Division by zero gives Infinity or NaN: clear the stale preview and
+      // say why, instead of leaving the expression with no feedback.
+      resultDisplay.textContent = isFinalCommit ? "Cannot divide by zero" : "";
     }
   } catch (error) {
     resultDisplay.textContent = "";
