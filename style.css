@@ -1200,9 +1200,15 @@ html:not(.js) .view-all-wrap {
 }
 
 .project-card {
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas:
+    "thumb body"
+    "divider divider"
+    "actions actions";
+  align-items: start;
+  column-gap: 14px;
   min-width: 0;
   padding: 14px;
   border: 1px solid var(--color-border);
@@ -1231,13 +1237,14 @@ html.js .project-card.is-extra {
 
 html.js .project-grid.is-expanded .project-card.is-extra,
 html.js .project-grid.is-filtering .project-card.is-extra {
-  display: flex;
+  display: grid;
 }
 
 .project-thumb {
-  flex: 0 0 104px;
+  grid-area: thumb;
   width: 104px;
-  align-self: stretch;
+  aspect-ratio: 6 / 7;
+  align-self: start;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -1252,8 +1259,8 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 }
 
 .project-body {
+  grid-area: body;
   display: flex;
-  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
@@ -1314,16 +1321,11 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   align-items: center;
   gap: 5px;
   margin-top: 4px;
-  margin-bottom: 10px;
   color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.project-tags + .project-note {
-  margin-top: 0;
 }
 
 .project-note .icon {
@@ -1386,7 +1388,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .project-tag {
@@ -1403,15 +1405,18 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 }
 
 .project-divider {
+  grid-area: divider;
   height: 1px;
-  margin-top: auto;
+  margin-top: 12px;
   background: var(--color-border);
 }
 
 .project-actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding-top: 10px;
 }
@@ -2168,7 +2173,6 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .project-thumb {
-    flex-basis: 120px;
     width: 120px;
   }
 
@@ -2278,7 +2282,6 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .project-thumb {
-    flex-basis: 104px;
     width: 104px;
   }
 
@@ -2297,11 +2300,10 @@ html.js .project-grid.is-filtering .project-card.is-extra {
    stays compact. */
 @media (max-width: 520px) {
   .project-card {
-    gap: 12px;
+    column-gap: 12px;
   }
 
   .project-thumb {
-    flex-basis: 92px;
     width: 92px;
   }
 }
@@ -2323,12 +2325,11 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .project-card {
-    gap: 10px;
+    column-gap: 10px;
     padding: 12px;
   }
 
   .project-thumb {
-    flex-basis: 84px;
     width: 84px;
   }
 
