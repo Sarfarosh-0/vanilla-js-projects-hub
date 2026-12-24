@@ -424,13 +424,23 @@
     }
 
     if (status) {
-      status.textContent = filtering
-        ? "Showing " +
+      var totalLabel =
+        cards.length + (cards.length === 1 ? " project." : " projects.");
+
+      if (filtering) {
+        status.textContent = "Showing " + shown + " of " + totalLabel;
+      } else if (state.expanded || cards.length <= featuredCount) {
+        status.textContent = "Showing all " + totalLabel;
+      } else {
+        status.textContent =
+          "Showing " +
           shown +
+          " featured " +
+          (shown === 1 ? "project" : "projects") +
           " of " +
           cards.length +
-          (shown === 1 ? " project." : " projects.")
-        : "Showing all " + cards.length + " projects.";
+          ".";
+      }
     }
 
     if (searchClearButton) {
