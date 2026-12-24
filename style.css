@@ -1194,16 +1194,16 @@ html:not(.js) .view-all-wrap {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: start;
   gap: 18px;
 }
 
 .project-card {
   display: flex;
-  gap: 18px;
-  height: 100%;
+  align-items: flex-start;
+  gap: 14px;
   min-width: 0;
-  padding: 16px;
+  padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -1234,8 +1234,8 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 }
 
 .project-thumb {
-  flex: 0 0 120px;
-  width: 120px;
+  flex: 0 0 104px;
+  width: 104px;
   aspect-ratio: 6 / 7;
   align-self: flex-start;
   overflow: hidden;
@@ -1261,9 +1261,9 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 .project-title-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
 }
 
 .project-title {
@@ -1273,7 +1273,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   overflow-wrap: anywhere;
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.01em;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1291,11 +1291,11 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 }
 
 .project-author {
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--color-text-secondary);
   font-size: 12.5px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .project-author-name {
@@ -1313,7 +1313,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   display: flex;
   align-items: center;
   gap: 5px;
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 600;
@@ -1329,15 +1329,15 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 4px 10px;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 8px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 1.45;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
@@ -1369,24 +1369,24 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 }
 
 .project-desc {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--color-text-secondary);
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  gap: 4px;
+  margin-top: 8px;
+  margin-bottom: 0;
 }
 
 .project-tag {
   max-width: 100%;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface-muted);
@@ -1399,7 +1399,7 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 
 .project-divider {
   height: 1px;
-  margin-top: auto;
+  margin-top: 10px;
   background: var(--color-border);
 }
 
@@ -1408,16 +1408,17 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-top: 12px;
+  padding-top: 10px;
 }
 
 .btn-card {
   display: inline-flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 9px 13px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 8px 11px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-size: 12.5px;
@@ -2013,11 +2014,15 @@ html.js .project-grid.is-filtering .project-card.is-extra {
 /* --------------------------------------------------------------------------
    14. Responsive — tablet
    -------------------------------------------------------------------------- */
-@media (max-width: 1080px) {
+/* Three horizontal cards need the full container width, so drop to two
+   columns as soon as the viewport would otherwise crowd them. */
+@media (max-width: 1279px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media (max-width: 1080px) {
   .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2156,6 +2161,11 @@ html.js .project-grid.is-filtering .project-card.is-extra {
     grid-template-columns: 1fr;
   }
 
+  .project-thumb {
+    flex-basis: 120px;
+    width: 120px;
+  }
+
   .stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -2262,8 +2272,8 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .project-thumb {
-    flex-basis: 108px;
-    width: 108px;
+    flex-basis: 104px;
+    width: 104px;
   }
 
   .hero-actions .btn {
@@ -2276,17 +2286,17 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 }
 
-/* Below this width the side-by-side thumbnail leaves too little room for the
-   card copy, so let the thumbnail sit above the content. */
+/* On small screens keep the horizontal card layout and shrink the thumbnail
+   instead of stacking it, so the illustration stays uncropped and the card
+   stays compact. */
 @media (max-width: 520px) {
   .project-card {
-    flex-direction: column;
+    gap: 12px;
   }
 
   .project-thumb {
-    flex: none;
-    width: 100%;
-    aspect-ratio: 16 / 9;
+    flex-basis: 92px;
+    width: 92px;
   }
 }
 
@@ -2307,8 +2317,23 @@ html.js .project-grid.is-filtering .project-card.is-extra {
   }
 
   .project-card {
-    gap: 12px;
+    gap: 10px;
     padding: 12px;
+  }
+
+  .project-thumb {
+    flex-basis: 84px;
+    width: 84px;
+  }
+
+  .project-actions {
+    gap: 6px;
+  }
+
+  .btn-card {
+    gap: 4px;
+    padding: 8px 8px;
+    font-size: 12px;
   }
 
   .hero-actions {
