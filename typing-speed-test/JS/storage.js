@@ -96,12 +96,12 @@
     if (!config) return null;
 
     if (
-      !isValidNumber(raw.wpm, 0, 1000) ||
-      !isValidNumber(raw.rawWpm, 0, 1000) ||
+      !isValidNumber(raw.wpm, 0) ||
+      !isValidNumber(raw.rawWpm, 0) ||
       !isValidNumber(raw.accuracy, 0, 100) ||
       !isValidNumber(raw.durationSec, 0, 86400) ||
-      !isValidNumber(raw.correctChars, 0, 100000) ||
-      !isValidNumber(raw.totalKeystrokes, 0, 100000)
+      !isValidNumber(raw.correctChars, 0, 1000000) ||
+      !isValidNumber(raw.totalKeystrokes, 0, 1000000)
     ) {
       return null;
     }
@@ -141,8 +141,8 @@
     if (!config) return null;
 
     if (
-      !isValidNumber(raw.wpm, 0, 1000) ||
-      !isValidNumber(raw.rawWpm, 0, 1000) ||
+      !isValidNumber(raw.wpm, 0) ||
+      !isValidNumber(raw.rawWpm, 0) ||
       !isValidNumber(raw.accuracy, 0, 100)
     ) {
       return null;

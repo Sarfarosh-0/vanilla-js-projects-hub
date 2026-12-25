@@ -192,13 +192,13 @@
     appendWordElements(test.words);
   }
 
-  function renderWordState(wordIndex) {
+  function renderWordState(wordIndex, forceSubmitted) {
     const wordEl = dom.wordsList.children[wordIndex];
     const target = test.words[wordIndex];
     if (!wordEl || typeof target !== "string") return;
 
     const typed = test.typedWords[wordIndex] || "";
-    const isSubmitted = wordIndex < test.currentWordIndex;
+    const isSubmitted = Boolean(forceSubmitted) || wordIndex < test.currentWordIndex;
 
     while (wordEl.children.length > target.length) {
       wordEl.removeChild(wordEl.lastChild);
@@ -570,7 +570,7 @@
       triggerWordErrorFeedback(idx);
     }
 
-    renderWordState(idx);
+    renderWordState(idx, true);
 
     if (settings.mode !== "time" && idx === test.words.length - 1) {
       finishTest();
@@ -812,6 +812,9 @@
     dom.resultsSection.hidden = true;
     dom.resultsAnnouncement.textContent = "";
     dom.newBestBadge.hidden = true;
+    clearTimeout(test.pasteNoticeTimer);
+    dom.pasteNotice.hidden = true;
+    dom.pasteNotice.textContent = "";
 
     setState("idle");
     syncInputBuffer();
