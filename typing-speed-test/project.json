@@ -1,7 +1,7 @@
 {
   "name": "Typing Speed Test",
   "description": "Test your typing speed with timed, word and quote modes, live WPM and a results chart.",
-  "author": "sarfarosh-0",
+  "author": "lakrasumit",
   "difficulty": "intermediate",
   "tags": ["typing", "wpm", "localstorage", "animation", "svg"],
   "requiresApiKey": false,
