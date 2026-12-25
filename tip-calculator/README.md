@@ -3,6 +3,7 @@
 A simple tip calculator that works out the tip, the total bill, and what each person pays when the bill is split, updating live as you type.
 
 ## What it does
+- Lets you choose a display currency (USD `$`, EUR `€`, GBP `£`, INR `₹`) and remembers your choice across reloads (`tip-calculator:currency`).
 - Takes a bill amount and a tip percentage, using preset buttons (5%, 10%, 15%, 20%) or a custom value.
 - Splits the bill among any number of people.
 - Displays the tip amount, total bill, tip per person, and total per person, updated as you type.

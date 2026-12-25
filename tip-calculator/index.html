@@ -17,6 +17,16 @@
 
     <form id="calc-form" novalidate>
       <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="bill">Bill amount</label>
         <input id="bill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off" />
         <p class="error" id="bill-error" role="alert"></p>

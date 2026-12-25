@@ -94,7 +94,8 @@ legend {
   font-size: 0.95rem;
 }
 
-input[type="number"] {
+input[type="number"],
+select {
   width: 100%;
   padding: 12px 14px;
   font: inherit;
