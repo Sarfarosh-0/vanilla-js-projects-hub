@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Classic HTML5 Canvas Snake game with keyboard and touch controls, pause/resume, and persisted best score." />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Snake Game</h1>
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <strong id="score-value" class="stat-value">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <strong id="best-value" class="stat-value">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Speed</span>
+          <strong id="speed-value" class="stat-value">1.0x</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="Game board">
+      <canvas
+        id="game-canvas"
+        width="400"
+        height="400"
+        role="img"
+        aria-label="Snake game grid"
+      ></canvas>
+
+      <div id="overlay" class="overlay" role="dialog" aria-modal="false" aria-labelledby="overlay-title">
+        <h2 id="overlay-title">Ready to Play</h2>
+        <p id="overlay-subtitle">Use Arrow keys, WASD, or the directional pad below.</p>
+        <button type="button" id="overlay-action" class="btn btn-primary">Start Game</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="pause-btn" class="btn btn-secondary" disabled>Pause</button>
+      <button type="button" id="restart-btn" class="btn btn-secondary">Restart</button>
+    </div>
+
+    <nav class="dpad" aria-label="Touch directional controls">
+      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+      <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
+      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+    </nav>
+
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+    <p class="controls-hint">
+      Controls: <strong>Arrows / WASD</strong> to steer · <strong>P / Esc</strong> to pause
+    </p>
+  </main>
+
+  <script defer src="./JS/storage.js"></script>
+  <script defer src="./JS/input.js"></script>
+  <script defer src="./JS/game.js"></script>
+</body>
+</html>

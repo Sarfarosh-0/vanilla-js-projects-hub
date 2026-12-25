@@ -1,0 +1,9 @@
+{
+  "name": "Snake Game",
+  "description": "A canvas Snake game with keyboard controls, growing food, and a saved best score.",
+  "author": "Akash-C17",
+  "difficulty": "advanced",
+  "tags": ["game", "canvas", "keyboard", "collision"],
+  "requiresApiKey": false,
+  "contributors": []
+}
