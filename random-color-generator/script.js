@@ -147,23 +147,45 @@ const colors = [
   "#277DA1",
 ];
 
+let statusTimerId = null;
+
+function showCopyStatus(message, isError = false) {
+  const statusEl = document.getElementById("CopyStatus");
+  if (!statusEl) return;
+  statusEl.textContent = message;
+  statusEl.classList.toggle("is-error", isError);
+  statusEl.classList.toggle("is-success", !isError);
+  if (statusTimerId !== null) {
+    clearTimeout(statusTimerId);
+  }
+  statusTimerId = setTimeout(() => {
+    statusEl.textContent = "";
+    statusEl.classList.remove("is-error", "is-success");
+    statusTimerId = null;
+  }, 3000);
+}
+
 document
   .getElementById("GenerateBtn")
   .addEventListener("click", function RandomColor() {
     let color = Math.floor(Math.random() * colors.length);
     document.getElementById("PreviewBody").style.backgroundColor =
       colors[color];
-    // document.getElementById('CopyCode').style.backgroundColor = colors[color];
     document.getElementById("HEXCode").textContent = colors[color];
   });
 
 document
   .getElementById("CopyCode")
   .addEventListener("click", async function copyToClipboard() {
-    let HexCode = document.getElementById("HEXCode").textContent;
+    const hexCode = document.getElementById("HEXCode").textContent.trim();
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+      showCopyStatus("Copy failed — select the code and copy it manually.", true);
+      return;
+    }
     try {
-      await navigator.clipboard.writeText(HexCode);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
+      await navigator.clipboard.writeText(hexCode);
+      showCopyStatus(`Copied ${hexCode}`, false);
+    } catch {
+      showCopyStatus("Copy failed — select the code and copy it manually.", true);
     }
   });

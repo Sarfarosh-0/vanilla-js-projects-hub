@@ -174,3 +174,19 @@ footer {
         border-radius: 24px;
     }
 }
+
+.CopyStatus {
+    margin-top: 12px;
+    min-height: 1.4em;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #071330;
+}
+
+.CopyStatus.is-success {
+    color: #047857;
+}
+
+.CopyStatus.is-error {
+    color: #B91C1C;
+}
