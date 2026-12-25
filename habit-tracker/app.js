@@ -1,5 +1,6 @@
 (() => {
-  const STORAGE_KEY = "cadence_habit_tracker_v2";
+  const STORAGE_KEY = "habit-tracker:data";
+  const LEGACY_V2_STORAGE_KEY = "cadence_habit_tracker_v2";
   const LEGACY_STORAGE_KEY = "cadence_habit_tracker_v1";
   const LEGACY_SAMPLE_IDS = new Set(["h_water", "h_read", "h_move", "h_focus"]);
   const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -122,6 +123,25 @@
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
           completions: parsed.completions && typeof parsed.completions === "object" ? parsed.completions : {}
         };
+      }
+
+      // Move data saved under the pre-prefix v2 key to the scoped key, once
+      // Corrupt or non-object values are skipped so the v1 check below still runs
+      const legacyV2Raw = localStorage.getItem(LEGACY_V2_STORAGE_KEY);
+      let v2 = null;
+      try {
+        v2 = JSON.parse(legacyV2Raw);
+      } catch {
+        v2 = null;
+      }
+      if (v2 && typeof v2 === "object") {
+        const migratedV2 = {
+          habits: Array.isArray(v2.habits) ? v2.habits : [],
+          completions: v2.completions && typeof v2.completions === "object" ? v2.completions : {}
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migratedV2));
+        localStorage.removeItem(LEGACY_V2_STORAGE_KEY);
+        return migratedV2;
       }
 
       // Migrate any user-created habits from v1 while dropping seeded sample habits
