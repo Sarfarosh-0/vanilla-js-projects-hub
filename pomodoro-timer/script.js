@@ -6,15 +6,23 @@
 "use strict";
 
 // ── Constants ──────────────────────────────────────────────────────────
-const WORK_SECONDS = 25 * 60; // 25 minutes
-const BREAK_SECONDS = 5 * 60; //  5 minutes
+const DEFAULT_SETTINGS = {
+  workMinutes: 25,
+  breakMinutes: 5,
+  autoStart: false,
+};
+const WORK_MIN_RANGE = { min: 1, max: 60 };
+const BREAK_MIN_RANGE = { min: 1, max: 30 };
+const SETTINGS_KEY = "pomodoro-timer:settings";
+const SESSION_KEY = "pomodoro-timer:lastSession";
 const CIRCUMFERENCE = 2 * Math.PI * 88; // matches r="88" in SVG
 
 // ── State ──────────────────────────────────────────────────────────────
+let settings = { ...DEFAULT_SETTINGS };
 let mode = "work"; // 'work' | 'break'
 let running = false;
 let endTime = null; // Date.now() ms when current interval ends
-let remaining = WORK_SECONDS;
+let remaining = settings.workMinutes * 60;
 let tickId = null;
 let pomodorosDone = 0; // completed work sessions this cycle (0-3)
 
@@ -26,12 +34,72 @@ const btnStartPause = document.getElementById("btn-start-pause");
 const btnReset = document.getElementById("btn-reset");
 const srStatus = document.getElementById("sr-status");
 const dots = Array.from(document.querySelectorAll(".dot"));
+const workMinutesInput = document.getElementById("work-minutes");
+const breakMinutesInput = document.getElementById("break-minutes");
+const autoStartInput = document.getElementById("auto-start");
+const settingsStatus = document.getElementById("settings-status");
 
 // ── Ring SVG setup ────────────────────────────────────────────────────
 ringCircle.style.strokeDasharray = CIRCUMFERENCE;
 ringCircle.style.strokeDashoffset = 0;
 
 // ── Utility helpers ───────────────────────────────────────────────────
+
+function getTotalSeconds(forMode = mode) {
+  return (forMode === "work" ? settings.workMinutes : settings.breakMinutes) * 60;
+}
+
+function clampMinutes(value, { min, max }, fallback) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || !Number.isInteger(num) || num < min || num > max) {
+    return fallback;
+  }
+  return num;
+}
+
+function sanitizeSettings(raw) {
+  if (!raw || typeof raw !== "object") return { ...DEFAULT_SETTINGS };
+  return {
+    workMinutes: clampMinutes(raw.workMinutes, WORK_MIN_RANGE, DEFAULT_SETTINGS.workMinutes),
+    breakMinutes: clampMinutes(raw.breakMinutes, BREAK_MIN_RANGE, DEFAULT_SETTINGS.breakMinutes),
+    autoStart: typeof raw.autoStart === "boolean" ? raw.autoStart : DEFAULT_SETTINGS.autoStart,
+  };
+}
+
+function syncSettingsInputs() {
+  if (workMinutesInput) workMinutesInput.value = String(settings.workMinutes);
+  if (breakMinutesInput) breakMinutesInput.value = String(settings.breakMinutes);
+  if (autoStartInput) autoStartInput.checked = settings.autoStart;
+}
+
+function setSettingsStatus(msg) {
+  if (settingsStatus) settingsStatus.textContent = msg;
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    return true;
+  } catch (_) {
+    setSettingsStatus("Settings applied for this session (storage unavailable).");
+    return false;
+  }
+}
+
+function saveSession() {
+  try {
+    localStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({
+        savedMode: mode,
+        savedRemaining: remaining,
+        savedPomodoros: pomodorosDone,
+      }),
+    );
+  } catch (_) {
+    /* storage unavailable — no-op */
+  }
+}
 
 /** Format seconds → "MM:SS" */
 function formatTime(secs) {
@@ -42,8 +110,8 @@ function formatTime(secs) {
 
 /** Update all visual elements to match current state */
 function render() {
-  const total = mode === "work" ? WORK_SECONDS : BREAK_SECONDS;
-  const fraction = remaining / total; // 1 → 0
+  const total = getTotalSeconds();
+  const fraction = Math.min(1, Math.max(0, remaining / total)); // 1 → 0
   const offset = CIRCUMFERENCE * (1 - fraction);
 
   // Ring colour + dashoffset
@@ -120,24 +188,35 @@ function onSessionEnd() {
   clearInterval(tickId);
   tickId = null;
   running = false;
+  endTime = null;
 
   if (mode === "work") {
     pomodorosDone = (pomodorosDone + 1) % 4; // cycle 0-3
     mode = "break";
-    remaining = BREAK_SECONDS;
+    remaining = getTotalSeconds("break");
     announce(
-      "Work session complete! Take a 5-minute break. Press Start when you are ready.",
+      settings.autoStart
+        ? `Work session complete! Starting ${settings.breakMinutes}-minute break.`
+        : `Work session complete! Take a ${settings.breakMinutes}-minute break. Press Start when you are ready.`,
     );
   } else {
     mode = "work";
-    remaining = WORK_SECONDS;
-    announce("Break over. Press Start to begin a new work session.");
+    remaining = getTotalSeconds("work");
+    announce(
+      settings.autoStart
+        ? `Break over. Starting ${settings.workMinutes}-minute work session.`
+        : "Break over. Press Start to begin a new work session.",
+    );
   }
 
   render();
+  saveSession();
+  if (settings.autoStart) {
+    startTicking();
+  }
 }
 
-// ── Button handlers ───────────────────────────────────────────────────
+// ── Button & settings handlers ────────────────────────────────────────
 
 btnStartPause.addEventListener("click", () => {
   if (btnStartPause.getAttribute("aria-disabled") === "true") return;
@@ -152,26 +231,87 @@ btnReset.addEventListener("click", () => {
   clearInterval(tickId);
   tickId = null;
   running = false;
+  endTime = null;
   mode = "work";
-  remaining = WORK_SECONDS;
+  remaining = getTotalSeconds("work");
+  setSettingsStatus("");
   render();
+  saveSession();
   announce("Timer reset. Ready to start a new work session.");
 });
 
-// ── Keyboard: Space / Enter on focused buttons ─────────────────────────
-// <button> elements natively handle Enter; Space is also standard for buttons.
-// No extra keydown handler needed — browser does it.
+function handleDurationChange(prevWorkSecs, prevBreakSecs) {
+  const nextWork = clampMinutes(
+    Math.round(Number(workMinutesInput.value)),
+    WORK_MIN_RANGE,
+    settings.workMinutes,
+  );
+  const nextBreak = clampMinutes(
+    Math.round(Number(breakMinutesInput.value)),
+    BREAK_MIN_RANGE,
+    settings.breakMinutes,
+  );
+  settings = {
+    workMinutes: nextWork,
+    breakMinutes: nextBreak,
+    autoStart: Boolean(autoStartInput?.checked),
+  };
+  syncSettingsInputs();
+  const savedOk = saveSettings();
 
-// ── Restore last session from localStorage (optional persistence) ──────
-(function restoreSession() {
+  const expectedIdle = mode === "work" ? prevWorkSecs : prevBreakSecs;
+  const isIdleAtFull = !running && endTime === null && remaining === expectedIdle;
+  if (isIdleAtFull) {
+    remaining = getTotalSeconds();
+    if (savedOk) setSettingsStatus("");
+    render();
+    saveSession();
+  } else if (savedOk) {
+    setSettingsStatus("Saved — new durations apply on next session or Reset.");
+  }
+}
+
+if (workMinutesInput && breakMinutesInput && autoStartInput) {
+  const onDurationInput = () => {
+    const prevWork = settings.workMinutes * 60;
+    const prevBreak = settings.breakMinutes * 60;
+    handleDurationChange(prevWork, prevBreak);
+  };
+  workMinutesInput.addEventListener("change", onDurationInput);
+  breakMinutesInput.addEventListener("change", onDurationInput);
+  autoStartInput.addEventListener("change", () => {
+    settings.autoStart = Boolean(autoStartInput.checked);
+    if (saveSettings()) setSettingsStatus("");
+  });
+}
+
+// ── Restore settings & last session from localStorage ─────────────────
+(function restoreState() {
   try {
-    const saved = localStorage.getItem("pomodoro-timer:lastSession");
+    const rawSettings = localStorage.getItem(SETTINGS_KEY);
+    if (rawSettings) {
+      settings = sanitizeSettings(JSON.parse(rawSettings));
+    }
+  } catch (_) {
+    settings = { ...DEFAULT_SETTINGS };
+  }
+  syncSettingsInputs();
+  remaining = getTotalSeconds("work");
+
+  try {
+    const saved = localStorage.getItem(SESSION_KEY);
     if (!saved) return;
     const { savedMode, savedRemaining, savedPomodoros } = JSON.parse(saved);
-    if (typeof savedMode === "string" && typeof savedRemaining === "number") {
+    if (
+      (savedMode === "work" || savedMode === "break") &&
+      typeof savedRemaining === "number" &&
+      Number.isFinite(savedRemaining) &&
+      savedRemaining > 0
+    ) {
       mode = savedMode;
-      remaining = savedRemaining;
-      pomodorosDone = savedPomodoros || 0;
+      const maxSecs = getTotalSeconds(savedMode);
+      remaining = Math.min(savedRemaining, maxSecs);
+      pomodorosDone = Number.isInteger(savedPomodoros) ? savedPomodoros % 4 : 0;
     }
   } catch (_) {
     /* ignore corrupt data */
@@ -179,20 +319,7 @@ btnReset.addEventListener("click", () => {
 })();
 
 // Persist state periodically so a page refresh doesn't lose progress
-setInterval(() => {
-  try {
-    localStorage.setItem(
-      "pomodoro-timer:lastSession",
-      JSON.stringify({
-        savedMode: mode,
-        savedRemaining: remaining,
-        savedPomodoros: pomodorosDone,
-      }),
-    );
-  } catch (_) {
-    /* storage unavailable — no-op */
-  }
-}, 5000);
+setInterval(saveSession, 5000);
 
 // ── Initial render ─────────────────────────────────────────────────────
 render();

@@ -49,6 +49,25 @@
       <span class="dot" aria-hidden="true"></span>
       <span class="dot" aria-hidden="true"></span>
     </div>
+
+    <!-- Configurable durations & auto-start settings -->
+    <section class="settings" aria-label="Timer settings">
+      <div class="settings-grid">
+        <div class="setting-field">
+          <label for="work-minutes">Work (min)</label>
+          <input id="work-minutes" type="number" min="1" max="60" step="1" value="25">
+        </div>
+        <div class="setting-field">
+          <label for="break-minutes">Break (min)</label>
+          <input id="break-minutes" type="number" min="1" max="30" step="1" value="5">
+        </div>
+      </div>
+      <label class="toggle-row" for="auto-start">
+        <input id="auto-start" type="checkbox">
+        <span>Auto-start next session</span>
+      </label>
+      <p id="settings-status" class="settings-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
 
   <footer>
