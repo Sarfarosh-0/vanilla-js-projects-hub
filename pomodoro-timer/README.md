@@ -4,7 +4,8 @@ A clean, accessible Pomodoro Focus Timer built with pure vanilla HTML, CSS, and 
 
 ## Features
 
-- ⏱️ **25-minute work** and **5-minute break** intervals
+- ⏱️ **Configurable work (1–60 min) and break (1–30 min) intervals** (defaults: 25 and 5 minutes)
+- 🔁 **Optional auto-start** — automatically start the next Work/Break session on transition, or wait for manual Start
 - ▶️ **Start**, ⏸️ **Pause**, and 🔄 **Reset** controls
 - 🔄 **Auto-switches** from Work → Break (and Break → Work) when the timer reaches zero; waits for you to press Start before counting
 - 🎯 **Timestamp-based accuracy** — uses `Date.now()` end-timestamps instead of naive "subtract 1 second" ticks, so the display stays accurate even when the tab is backgrounded
