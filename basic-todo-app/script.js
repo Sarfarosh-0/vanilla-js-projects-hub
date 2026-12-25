@@ -4,6 +4,7 @@ const btn = document.getElementById("addBtn");
 const taskInput = document.getElementById("task");
 const taskList = document.getElementById("taskList");
 const noTask = document.getElementById("noTask");
+const saveStatus = document.getElementById("saveStatus");
 
 function loadTasks() {
   try {
@@ -17,7 +18,12 @@ function loadTasks() {
 let tasks = loadTasks();
 
 function saveTasks() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    saveStatus.textContent = "";
+  } catch (error) {
+    saveStatus.textContent = "Changes couldn't be saved. They may be lost if you reload.";
+  }
 }
 
 function updateEmptyState() {
