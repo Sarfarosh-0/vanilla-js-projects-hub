@@ -106,54 +106,15 @@
     return formatModeLabel(settings.mode) + " · " + len + " · " + formatDifficultyLabel(settings.difficulty);
   }
 
-  function computeFallbackStats(elapsedMs) {
-    let correctChars = 0;
-    const limit = Math.min(test.currentWordIndex, test.words.length - 1);
-    for (let i = 0; i <= limit; i++) {
-      const target = test.words[i] || "";
-      const typed = test.typedWords[i] || "";
-      const compareLen = Math.min(target.length, typed.length);
-      for (let j = 0; j < compareLen; j++) {
-        if (typed[j] === target[j]) {
-          correctChars++;
-        }
-      }
-      if (i < test.currentWordIndex && typed === target) {
-        correctChars++;
-      }
-    }
-
-    const safeMs = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
-    const minutes = safeMs / 60000;
-    const wpm = minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
-    const rawWpm = minutes > 0 ? Math.round((test.totalKeystrokes / 5) / minutes) : 0;
-    const accuracy =
-      test.totalKeystrokes > 0
-        ? Math.max(0, Math.min(100, Math.round((test.correctKeystrokes / test.totalKeystrokes) * 100)))
-        : 100;
-
-    return {
-      correctChars: correctChars,
+  function calculateCurrentStats(elapsedMs) {
+    return app.stats.computeSnapshot({
+      words: test.words,
+      typedWords: test.typedWords,
+      currentWordIndex: test.currentWordIndex,
       totalKeystrokes: test.totalKeystrokes,
       correctKeystrokes: test.correctKeystrokes,
-      wpm: Number.isFinite(wpm) ? wpm : 0,
-      rawWpm: Number.isFinite(rawWpm) ? rawWpm : 0,
-      accuracy: Number.isFinite(accuracy) ? accuracy : 100
-    };
-  }
-
-  function calculateCurrentStats(elapsedMs) {
-    if (app.stats && typeof app.stats.computeSnapshot === "function") {
-      return app.stats.computeSnapshot({
-        words: test.words,
-        typedWords: test.typedWords,
-        currentWordIndex: test.currentWordIndex,
-        totalKeystrokes: test.totalKeystrokes,
-        correctKeystrokes: test.correctKeystrokes,
-        elapsedMs: elapsedMs
-      });
-    }
-    return computeFallbackStats(elapsedMs);
+      elapsedMs: elapsedMs
+    });
   }
 
   function setState(nextState) {
@@ -436,14 +397,8 @@
     const snapshot = calculateCurrentStats(elapsedMs);
     for (let sec = test.lastRecordedSecond + 1; sec <= cappedTarget; sec++) {
       const secMs = sec * 1000;
-      const wpmAtSec =
-        app.stats && typeof app.stats.calculateWpm === "function"
-          ? app.stats.calculateWpm(snapshot.correctChars, secMs)
-          : Math.round((snapshot.correctChars / 5) / (secMs / 60000));
-      const rawAtSec =
-        app.stats && typeof app.stats.calculateRawWpm === "function"
-          ? app.stats.calculateRawWpm(snapshot.totalKeystrokes, secMs)
-          : Math.round((snapshot.totalKeystrokes / 5) / (secMs / 60000));
+      const wpmAtSec = app.stats.calculateWpm(snapshot.correctChars, secMs);
+      const rawAtSec = app.stats.calculateRawWpm(snapshot.totalKeystrokes, secMs);
 
       test.secondSnapshots.push({
         second: sec,
@@ -568,17 +523,9 @@
       ]);
     }
 
-    if (app.effects && typeof app.effects.renderWpmChart === "function") {
-      const summary =
-        app.stats && typeof app.stats.summarizeSeries === "function"
-          ? app.stats.summarizeSeries(test.secondSnapshots, finalStats)
-          : "";
-      app.effects.renderWpmChart(dom.chartContainer, test.secondSnapshots);
-      dom.chartSummary.textContent = summary;
-    } else {
-      dom.chartSummary.textContent =
-        "Speed: " + finalStats.wpm + " WPM · Raw: " + finalStats.rawWpm + " WPM · Accuracy: " + finalStats.accuracy + "%";
-    }
+    const summary = app.stats.summarizeSeries(test.secondSnapshots, finalStats);
+    app.effects.renderWpmChart(dom.chartContainer, test.secondSnapshots);
+    dom.chartSummary.textContent = summary;
 
     if (isNewBest && app.effects && typeof app.effects.launchConfetti === "function") {
       app.effects.launchConfetti();
