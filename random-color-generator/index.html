@@ -29,15 +29,16 @@
                 <h2 id="HEXCode">#FFFFFF</h2>
             </div>
             <div class="Options">
-                <button id="GenerateBtn">
-                    <img src="https://img.icons8.com/glyph-neue/64/000000/shuffle.png" alt="Random" draggable="false">
+                <button type="button" id="GenerateBtn" aria-label="Generate random color">
+                    <img src="https://img.icons8.com/glyph-neue/64/000000/shuffle.png" alt="" aria-hidden="true" draggable="false">
                     Generate Color
                 </button>
-                <button id="CopyCode">
-                    <img src="https://img.icons8.com/deco-glyph/48/000000/copy.png" alt="Copy" draggable="false">
+                <button type="button" id="CopyCode" aria-label="Copy HEX color code">
+                    <img src="https://img.icons8.com/deco-glyph/48/000000/copy.png" alt="" aria-hidden="true" draggable="false">
                     Copy Code
                 </button>
             </div>
+            <p id="CopyStatus" class="CopyStatus" role="status" aria-live="polite"></p>
         </div>
     </Main>
     <Footer>
