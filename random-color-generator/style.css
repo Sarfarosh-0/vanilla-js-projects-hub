@@ -51,7 +51,7 @@ header {
 .MainBody {
     margin: 15px;
     padding: 20px;
-    width: 100vw;
+    width: calc(100% - 30px);
     max-width: 600px;
 
     background: white;
