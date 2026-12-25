@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test</title>
+  <meta name="description" content="Test your typing speed with timed, word and quote modes, live WPM, and a results chart.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171a23'/%3E%3Cpath d='M8 11h16M16 11v12' stroke='%23f5b841' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div>
+          <h1 class="brand-title">Typing Speed Test</h1>
+          <p class="brand-subtitle">Measure WPM, raw speed, and accuracy</p>
+        </div>
+      </div>
+      <div class="state-pill" aria-hidden="true">
+        <span id="stateIndicator" class="state-dot" data-state="idle"></span>
+        <span id="stateLabel">Ready</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Mode, length, and difficulty toolbar -->
+      <section class="controls-bar" aria-label="Test configuration">
+        <div class="control-group" role="group" aria-label="Test mode">
+          <span class="control-label" id="modeGroupLabel">Mode</span>
+          <div class="segmented" aria-labelledby="modeGroupLabel">
+            <button type="button" class="seg-btn is-active" data-mode="time" aria-pressed="true">Time</button>
+            <button type="button" class="seg-btn" data-mode="words" aria-pressed="false">Words</button>
+            <button type="button" class="seg-btn" data-mode="quote" aria-pressed="false">Quote</button>
+          </div>
+        </div>
+
+        <div id="lengthGroup" class="control-group" role="group" aria-label="Test length">
+          <span class="control-label" id="lengthGroupLabel">Time</span>
+          <div id="timeLengthOptions" class="segmented" aria-labelledby="lengthGroupLabel">
+            <button type="button" class="seg-btn" data-length="15" aria-pressed="false">15s</button>
+            <button type="button" class="seg-btn is-active" data-length="30" aria-pressed="true">30s</button>
+            <button type="button" class="seg-btn" data-length="60" aria-pressed="false">60s</button>
+          </div>
+          <div id="wordLengthOptions" class="segmented" aria-labelledby="lengthGroupLabel" hidden>
+            <button type="button" class="seg-btn" data-length="25" aria-pressed="false">25</button>
+            <button type="button" class="seg-btn" data-length="50" aria-pressed="false">50</button>
+            <button type="button" class="seg-btn" data-length="100" aria-pressed="false">100</button>
+          </div>
+        </div>
+
+        <div id="difficultyGroup" class="control-group" role="group" aria-label="Difficulty">
+          <span class="control-label" id="difficultyGroupLabel">Difficulty</span>
+          <div class="segmented" aria-labelledby="difficultyGroupLabel">
+            <button type="button" class="seg-btn is-active" data-difficulty="easy" aria-pressed="true">Easy</button>
+            <button type="button" class="seg-btn" data-difficulty="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="seg-btn" data-difficulty="hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live HUD -->
+      <section class="hud" aria-label="Live metrics">
+        <div class="hud-item">
+          <span class="hud-label">WPM</span>
+          <span id="liveWpm" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Accuracy</span>
+          <span id="liveAccuracy" class="hud-value">100%</span>
+        </div>
+        <div class="hud-item">
+          <span id="liveRemainingLabel" class="hud-label">Time Left</span>
+          <span id="liveRemaining" class="hud-value hud-accent">30s</span>
+        </div>
+      </section>
+
+      <!-- Typing Arena -->
+      <section id="typingSection" class="typing-section" aria-label="Typing prompt">
+        <div id="typingBox" class="typing-box" data-state="idle">
+          <p id="promptText" class="sr-only"></p>
+          <input
+            id="typingInput"
+            class="typing-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Typing input"
+            aria-describedby="promptText"
+          >
+
+          <div id="wordsViewport" class="words-viewport" aria-hidden="true">
+            <div id="wordsTrack" class="words-track">
+              <div id="caret" class="caret"></div>
+              <div id="wordsList" class="words-list">
+                <span class="word"><span class="char">t</span><span class="char">y</span><span class="char">p</span><span class="char">e</span></span>
+                <span class="word"><span class="char">t</span><span class="char">o</span></span>
+                <span class="word"><span class="char">b</span><span class="char">e</span><span class="char">g</span><span class="char">i</span><span class="char">n</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="focusPrompt" class="focus-prompt" aria-hidden="true">
+            Click here and start typing
+          </div>
+          <div id="pasteNotice" class="paste-notice" aria-hidden="true" hidden></div>
+        </div>
+
+        <div class="typing-footer">
+          <p id="quoteAttribution" class="quote-attribution" hidden></p>
+          <div class="action-row">
+            <button id="restartBtn" type="button" class="btn btn-secondary">
+              Restart <kbd aria-hidden="true">Esc</kbd>
+            </button>
+            <p class="shortcut-hint">
+              <kbd>Tab</kbd> focus restart &middot; <kbd>Esc</kbd> restart
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Panel -->
+      <section id="resultsSection" class="results-section" aria-label="Test results" hidden>
+        <div id="resultsAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="results-header">
+          <div>
+            <h2 class="section-title">Test Complete</h2>
+            <p id="resultsMeta" class="section-subtitle">Time &middot; 30s &middot; Easy</p>
+          </div>
+          <span id="newBestBadge" class="best-badge" hidden>New Personal Best</span>
+        </div>
+
+        <div class="results-grid">
+          <article class="metric-card metric-card-primary">
+            <span class="metric-label">WPM</span>
+            <span id="resultWpm" class="metric-value">0</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Raw WPM</span>
+            <span id="resultRawWpm" class="metric-value">0</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Accuracy</span>
+            <span id="resultAccuracy" class="metric-value">0%</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Characters</span>
+            <span id="resultChars" class="metric-value metric-value-sm">0 / 0</span>
+          </article>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">WPM Over Time</h3>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch legend-wpm"></span>WPM</span>
+              <span class="legend-item"><span class="legend-swatch legend-raw"></span>Raw</span>
+            </div>
+          </div>
+          <div id="chartContainer" class="chart-container"></div>
+          <p id="chartSummary" class="chart-summary"></p>
+        </div>
+
+        <div class="results-actions">
+          <button id="tryAgainBtn" type="button" class="btn btn-primary">
+            Try Again <kbd aria-hidden="true">Esc</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- Personal Bests & History -->
+      <section id="historySection" class="history-section" aria-label="Personal bests and history">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Personal Bests</h2>
+            <p class="section-subtitle">Highest WPM per mode, length, and difficulty</p>
+          </div>
+          <button id="clearHistoryBtn" type="button" class="btn btn-danger-ghost">Clear</button>
+        </div>
+
+        <div id="bestScoresGrid" class="best-scores-grid">
+          <p class="empty-note">No personal bests yet.</p>
+        </div>
+
+        <div class="history-list-block">
+          <h3 class="subsection-title">Recent Tests (Last 20)</h3>
+          <div id="historyList" class="history-list">
+            <p class="empty-note">Complete a test to save your score.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="JS/words.js"></script>
+  <script src="JS/stats.js"></script>
+  <script src="JS/storage.js"></script>
+  <script src="JS/effects.js"></script>
+  <script src="JS/main.js"></script>
+</body>
+</html>
