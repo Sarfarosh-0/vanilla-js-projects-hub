@@ -77,6 +77,8 @@ function ChangeComputerChoiceName(CompChoice) {
 
 // IF THE PLAYER PLAYS ROCK
 Rock.addEventListener("click", function PlayRock() {
+  if (isGameOver) return;
+
   const PlayerChoice = document.getElementById("PlayerChoice");
   PlayerChoice.src = "photo1.webp";
   const PlayerChoiceName = document.getElementById("PlayerChoiceName");
@@ -122,6 +124,8 @@ Rock.addEventListener("click", function PlayRock() {
 
 // IF THE PLAYER CHOSES PAPER
 Paper.addEventListener("click", function PlayPaper() {
+  if (isGameOver) return;
+
   const PlayerChoice = document.getElementById("PlayerChoice");
   PlayerChoice.src = "photo2.webp";
   const PlayerChoiceName = document.getElementById("PlayerChoiceName");
@@ -167,6 +171,8 @@ Paper.addEventListener("click", function PlayPaper() {
 
 // IF THE PLAYER CHOSES SCISSORS
 Scissors.addEventListener("click", function PlayScissors() {
+  if (isGameOver) return;
+
   const PlayerChoice = document.getElementById("PlayerChoice");
   PlayerChoice.src = "photo3.webp";
   const PlayerChoiceName = document.getElementById("PlayerChoiceName");
