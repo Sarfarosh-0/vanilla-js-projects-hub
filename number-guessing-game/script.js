@@ -48,10 +48,12 @@ function checkAnswer() {
   const hintElement = document.getElementById("hintMessage");
   const attemptElement = document.getElementById("attemptLeft");
 
+  // Digits only: parseInt alone would turn 50.9 into 50 and 1e2 into 1.
+  const isWholeNumber = /^\d+$/.test(inputElement.value);
   const userGuess = parseInt(inputElement.value, 10);
 
-  if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
-    hintElement.textContent = "Sorry Invalid Number";
+  if (!isWholeNumber || userGuess < 1 || userGuess > 100) {
+    hintElement.textContent = "Enter a whole number between 1 and 100";
     inputElement.value = "";
     return;
   }
