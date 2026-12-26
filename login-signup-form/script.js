@@ -95,6 +95,30 @@ document.getElementById("userPassword").addEventListener("input", function () {
   document.getElementById("passwordHint").textContent = "";
 });
 
+const cnfInput = document.getElementById("cnfUserPassword");
+const cnfHint = document.getElementById("cnfPasswordHint");
+
+if (cnfInput && cnfHint) {
+  cnfInput.addEventListener("input", function () {
+    const hadMatchResult =
+      cnfHint.textContent === "Password Does not Match" ||
+      cnfHint.textContent === "Password Match";
+
+    this.style.borderColor = "var(--border-color)";
+    cnfHint.textContent = "";
+
+    // A match result is already on screen: recheck it against the current input
+    if (hadMatchResult) {
+      const passwordValue = document.getElementById("userPassword").value;
+      if (this.value === passwordValue) {
+        showSuccess(this, cnfHint, "Password Match");
+      } else {
+        showError(this, cnfHint, "Password Does not Match");
+      }
+    }
+  });
+}
+
 const showButton = document.getElementById("showPassword");
 const passwordIn = document.getElementById("userPassword");
 const cnfPassword = document.getElementById("cnfUserPassword");
@@ -107,5 +131,9 @@ if (showButton && passwordIn) {
     if (cnfPassword) cnfPassword.type = isPassword ? "text" : "password";
 
     showButton.textContent = isPassword ? "Hide" : "Show";
+    showButton.setAttribute(
+      "aria-label",
+      isPassword ? "Hide password" : "Show password",
+    );
   });
 }
