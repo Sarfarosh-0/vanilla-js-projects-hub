@@ -1,24 +1,14 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from "react";
-import { ArrowDown, ArrowRight, Github, Pause, Play } from "lucide-react";
+import { lazy, Suspense, useCallback, useState } from "react";
+import { ArrowDown, ArrowRight, Github } from "lucide-react";
 import { useAfterFirstPaint } from "../../hooks/useAfterFirstPaint";
 import { useIsDesktop, useReducedMotion } from "../../hooks/useMediaQuery";
 import { useTheme } from "../../hooks/useTheme";
-import { REPO_URL, withBase } from "../../lib/base";
+import { REPO_URL } from "../../lib/base";
 import { cx } from "../../lib/cx";
-import DriftWall, {
-  type DriftWallItem,
-} from "../reactbits/Components/DriftWall/DriftWall";
 import { buttonClasses } from "../ui/Button";
-
-interface HeroProject {
-  folder: string;
-  name: string;
-  thumbnail: string;
-}
 
 interface HeroProps {
   count: number;
-  projects: HeroProject[];
 }
 
 // The newline is kept in the string so both the real heading and WarpText
@@ -39,14 +29,13 @@ interface WarpState {
   status: "ready" | "failed";
 }
 
-export function Hero({ count, projects }: HeroProps) {
+export function Hero({ count }: HeroProps) {
   const theme = useTheme();
   const reducedMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
   const afterFirstPaint = useAfterFirstPaint();
 
   const [warpState, setWarpState] = useState<WarpState | null>(null);
-  const [playing, setPlaying] = useState(true);
 
   const webglAllowed = afterFirstPaint && isDesktop && !reducedMotion;
   // A ready state only applies to the current WebGL eligibility generation,
@@ -56,7 +45,6 @@ export function Hero({ count, projects }: HeroProps) {
   const warpFailed =
     warpState?.key === warpKey && warpState.status === "failed";
   const heroTextColor = theme === "dark" ? "#fafafa" : "#18181b";
-  const canPlay = playing && !reducedMotion;
 
   const handleWarpReady = useCallback(
     () => setWarpState({ key: warpKey, status: "ready" }),
@@ -65,15 +53,6 @@ export function Hero({ count, projects }: HeroProps) {
   const handleWarpFailed = useCallback(
     () => setWarpState({ key: warpKey, status: "failed" }),
     [warpKey],
-  );
-
-  const wallItems = useMemo<DriftWallItem[]>(
-    () =>
-      projects.map((project) => ({
-        image: withBase(project.thumbnail),
-        title: project.name,
-      })),
-    [projects],
   );
 
   const asciiColors =
@@ -228,74 +207,6 @@ export function Hero({ count, projects }: HeroProps) {
               projects · 100% open source · Contributions welcome
             </span>
           </p>
-        </div>
-
-        <div className="mt-[clamp(40px,2rem+3vw,64px)]">
-          <div className="flex items-center justify-between gap-4">
-            <p className="font-mono text-eyebrow leading-[1.3] font-medium tracking-[0.08em] text-text-muted uppercase">
-              Project wall
-            </p>
-            <button
-              type="button"
-              onClick={() => setPlaying((current) => !current)}
-              disabled={reducedMotion}
-              aria-label={
-                reducedMotion
-                  ? "Autoplay is disabled because reduced motion is enabled"
-                  : canPlay
-                    ? "Pause project wall animation"
-                    : "Play project wall animation"
-              }
-              className="inline-flex min-h-11 items-center gap-2 rounded-control border border-secondary-border bg-secondary-bg px-3 text-label leading-[1.3] font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {canPlay ? (
-                <Pause
-                  className="size-4 shrink-0"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              ) : (
-                <Play
-                  className="size-4 shrink-0"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              )}
-              <span>{canPlay ? "Pause" : "Play"}</span>
-            </button>
-          </div>
-
-          <div className="relative mt-3 overflow-hidden rounded-card border border-line bg-surface">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,var(--dot-grid)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]"
-            />
-            <div className="relative h-[clamp(320px,44vw,500px)]">
-              <DriftWall
-                items={wallItems}
-                columns={isDesktop ? 5 : 4}
-                tileWidth={isDesktop ? 198 : 138}
-                tileHeight={isDesktop ? 132 : 92}
-                gap={isDesktop ? 18 : 12}
-                radius={12}
-                tilt={16}
-                turn={-14}
-                perspective={1100}
-                depth={100}
-                speed={36}
-                direction="up"
-                variance={0.45}
-                parallax={0.6}
-                lift={48}
-                fade={0.62}
-                dim={0.6}
-                grayscale
-                overlayColor="#101012"
-                paused={!playing}
-                decorative
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>

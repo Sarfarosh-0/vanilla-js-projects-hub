@@ -77,12 +77,12 @@ function LiveStatCell({
       className={SPOTLIGHT_CARD_CLASS}
       style={SPOTLIGHT_CARD_STYLE}
     >
-      <div className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4">
+      <div className="flex min-h-24 flex-col items-center justify-center gap-2 px-5 py-4 text-center">
         <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
           {label}
         </span>
         <span
-          className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums"
+          className="flex min-h-8 items-center justify-center font-mono text-metric leading-none font-medium text-text tabular-nums"
           data-stat-value
         >
           {card.loading ? (
@@ -118,11 +118,11 @@ export function StatsStrip({ projectCount }: StatsStripProps) {
           className={SPOTLIGHT_CARD_CLASS.replace("hidden ", "")}
           style={SPOTLIGHT_CARD_STYLE}
         >
-          <div className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4">
+          <div className="flex min-h-24 flex-col items-center justify-center gap-2 px-5 py-4 text-center">
             <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
               Projects
             </span>
-            <span className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums">
+            <span className="flex min-h-8 items-center justify-center font-mono text-metric leading-none font-medium text-text tabular-nums">
               <AnimatedValue value={projectCount.toLocaleString("en")} />
             </span>
           </div>
@@ -142,12 +142,12 @@ export function StatsStrip({ projectCount }: StatsStripProps) {
           href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-24 flex-col justify-center gap-2 rounded-card border border-line bg-surface px-5 py-4 transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring [html.js_&]:hidden"
+          className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-line bg-surface px-5 py-4 text-center transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring [html.js_&]:hidden"
         >
           <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
             GitHub
           </span>
-          <span className="flex min-h-8 items-center gap-1.5 text-body-sm leading-[1.2] font-medium text-text">
+          <span className="flex min-h-8 items-center justify-center gap-1.5 text-body-sm leading-[1.2] font-medium text-text">
             View stars, commits and contributors
             <ArrowUpRight
               className="size-4 shrink-0"

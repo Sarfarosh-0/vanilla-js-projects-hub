@@ -200,7 +200,7 @@ export default function HomeRoute() {
 
   return (
     <main id="main">
-      <Hero count={homeData.projects.length} projects={homeData.projects} />
+      <Hero count={homeData.projects.length} />
       <Reveal>
         <StatsStrip projectCount={homeData.projects.length} />
       </Reveal>
