@@ -3,7 +3,6 @@ import { Link, type MetaDescriptor } from "react-router";
 import {
   AlertCircle,
   CalendarDays,
-  Check,
   ChevronDown,
   ChevronUp,
   Github,
@@ -27,6 +26,7 @@ import {
   Avatar,
   ProfileLink,
 } from "../components/leaderboard/ContributorIdentity";
+import JellyRadio from "../components/reactbits/Micro/JellyRadio/JellyRadio";
 import { buttonClasses } from "../components/ui/Button";
 
 const BUILD_PROJECT_URL =
@@ -593,38 +593,20 @@ export default function LeaderboardRoute() {
           <h2 className="font-sans text-subsection leading-[1.3] font-semibold tracking-[-0.01em] text-text">
             Top contributors
           </h2>
-          <div
-            className="flex w-full rounded-control border border-line bg-surface p-1 sm:w-auto"
-            role="group"
-            aria-label="Leaderboard time range"
-          >
-            {RANGE_OPTIONS.map((option) => {
-              const selected = currentRange === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  className={cx(
-                    "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-control px-4 text-label leading-[1.3] font-medium whitespace-nowrap transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:flex-none",
-                    selected
-                      ? "bg-primary-bg text-primary-fg"
-                      : "text-text-secondary hover:bg-ghost-hover hover:text-text",
-                  )}
-                  data-range={option.value}
-                  aria-pressed={selected}
-                  onClick={() => handleRangeClick(option.value)}
-                >
-                  {selected ? (
-                    <Check
-                      className="size-4 shrink-0"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  {option.label}
-                </button>
-              );
-            })}
+          <div className="flex shrink-0 items-center sm:justify-end">
+            <JellyRadio
+              items={RANGE_OPTIONS}
+              value={currentRange}
+              onChange={(next) => {
+                if (next === "all" || next === "30d") handleRangeClick(next);
+              }}
+              ariaLabel="Leaderboard time range"
+              size="md"
+              chipColor="var(--surface-muted)"
+              activeColor="var(--primary-bg)"
+              textColor="var(--text)"
+              activeTextColor="var(--primary-fg)"
+            />
           </div>
         </div>
 
