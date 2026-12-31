@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { MetaDescriptor } from "react-router";
 import { ArrowDown, SearchX, X } from "lucide-react";
 import homeData from "virtual:projects-data";
@@ -98,6 +98,35 @@ export default function HomeRoute() {
     topicOptions,
     queryInput,
   );
+
+  // "/" jumps to project search unless the user is typing, holding a modifier
+  // key, or the mobile menu dialog is open.
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const mobileMenu = document.getElementById("mobile-nav-sheet");
+      if (mobileMenu?.closest("details")?.open) return;
+      const input = searchInputRef.current;
+      if (!input || input.getClientRects().length === 0) return;
+      event.preventDefault();
+      input.focus();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const focusNextFrame = (callback: () => void) => {
     window.requestAnimationFrame(callback);

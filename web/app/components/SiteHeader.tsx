@@ -2,13 +2,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Github, Menu, X } from "lucide-react";
 import { useStarCount } from "../hooks/useGitHubStats";
+import { useTheme } from "../hooks/useTheme";
 import { REPO_URL } from "../lib/base";
 import { cx } from "../lib/cx";
 import { scrollToHash } from "../lib/navigation";
+import GlareHover from "./reactbits/Animations/GlareHover/GlareHover";
 import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { buttonClasses } from "./ui/Button";
 import { Sheet } from "./ui/Sheet";
+
+const STAR_ICON_CLASS =
+  "size-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(.2,0,0,1)] group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100";
 
 type HomeSection = "home" | "projects";
 
@@ -61,10 +66,10 @@ function StarLink({
         }
         title="Star on GitHub"
         onClick={onNavigate}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control border border-secondary-border bg-secondary-bg px-2.5 text-caption font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className="group inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control border border-secondary-border bg-secondary-bg px-2.5 text-caption font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       >
         <Github
-          className="size-4 shrink-0"
+          className={STAR_ICON_CLASS}
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -84,12 +89,12 @@ function StarLink({
       rel="noopener noreferrer"
       onClick={onNavigate}
       className={cx(
-        "inline-flex h-11 items-center justify-center gap-2 rounded-control border border-secondary-border bg-secondary-bg px-3 text-label leading-[1.3] font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+        "group inline-flex h-11 items-center justify-center gap-2 rounded-control border border-secondary-border bg-secondary-bg px-3 text-label leading-[1.3] font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
         fullWidth ? "w-full" : "min-w-[136px]",
       )}
     >
       <Github
-        className="size-4 shrink-0"
+        className={STAR_ICON_CLASS}
         strokeWidth={1.75}
         aria-hidden="true"
       />
@@ -120,6 +125,7 @@ function StarLink({
 
 export function SiteHeader() {
   const location = useLocation();
+  const theme = useTheme();
   const pathname = normalizePath(location.pathname);
   const isHome = pathname === "/" || pathname === "";
   const isLeaderboard = pathname === "/leaderboard";
@@ -380,17 +386,29 @@ export function SiteHeader() {
             <StarLink includeFullStats={isHome} compact />
           </div>
           <ThemeToggle />
-          <a
-            href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClasses({
-              variant: "primary",
-              className: "max-lg:hidden",
-            })}
+          <GlareHover
+            className="max-lg:hidden rounded-control"
+            style={{ borderWidth: 0 }}
+            borderRadius="8px"
+            glareColor={theme === "dark" ? "#0b0b0c" : "#ffffff"}
+            glareOpacity={0.34}
+            glareSize={42}
+            transitionDuration={560}
+            blendMode="normal"
+            mode="hover"
           >
-            Contribute
-          </a>
+            <a
+              href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({
+                variant: "primary",
+                className: "focus-visible:outline-offset-[-2px]!",
+              })}
+            >
+              Contribute
+            </a>
+          </GlareHover>
           <Sheet
             open={sheetOpen}
             onOpenChange={openSheet}
@@ -427,7 +445,10 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <nav aria-label="Mobile primary" className="mt-4 flex flex-col">
+            <nav
+              aria-label="Mobile primary"
+              className="sheet-nav mt-4 flex flex-col"
+            >
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.key);
                 const className = cx(
@@ -471,19 +492,31 @@ export function SiteHeader() {
                 fullWidth
                 onNavigate={() => closeSheet(false)}
               />
-              <a
-                href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => closeSheet(false)}
-                className={buttonClasses({
-                  variant: "primary",
-                  size: "lg",
-                  className: "w-full",
-                })}
+              <GlareHover
+                className="w-full rounded-control"
+                style={{ borderWidth: 0 }}
+                borderRadius="8px"
+                glareColor={theme === "dark" ? "#0b0b0c" : "#ffffff"}
+                glareOpacity={0.34}
+                glareSize={42}
+                transitionDuration={560}
+                blendMode="normal"
+                mode="hover"
               >
-                Contribute
-              </a>
+                <a
+                  href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => closeSheet(false)}
+                  className={buttonClasses({
+                    variant: "primary",
+                    size: "lg",
+                    className: "w-full focus-visible:outline-offset-[-2px]!",
+                  })}
+                >
+                  Contribute
+                </a>
+              </GlareHover>
             </div>
           </Sheet>
         </div>

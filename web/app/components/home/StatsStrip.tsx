@@ -1,10 +1,14 @@
+import type { CSSProperties } from "react";
 import { AlertCircle, ArrowUpRight } from "lucide-react";
+import { useCountUp } from "../../hooks/useCountUp";
 import {
   useGitHubStats,
   type GitHubStatsView,
 } from "../../hooks/useGitHubStats";
+import { useTheme } from "../../hooks/useTheme";
 import { REPO_URL } from "../../lib/base";
 import type { StatKey } from "../../lib/githubStats";
+import SpotlightCard from "../reactbits/Components/SpotlightCard/SpotlightCard";
 
 interface StatsStripProps {
   projectCount: number;
@@ -23,65 +27,106 @@ const LOADING_LABELS: Record<StatKey, string> = {
   contributors: "Loading contributor count",
 };
 
+// Let the React Bits card use the hub's own surfaces, radius and borders.
+const SPOTLIGHT_CARD_STYLE = {
+  "--spotlight-card-surface": "var(--surface)",
+  "--spotlight-card-shadow": "none",
+  "--spotlight-card-border": "var(--line)",
+  borderRadius: "var(--radius-card)",
+  padding: 0,
+} as CSSProperties;
+
+const SPOTLIGHT_CARD_CLASS =
+  "hidden min-h-24 min-w-0 flex-col justify-center [html.js_&]:flex";
+
+function AnimatedValue({ value }: { value: string }) {
+  const numeric = Number(value.replace(/,/g, ""));
+  const animated = useCountUp(Number.isFinite(numeric) ? numeric : null);
+  const text =
+    animated === null
+      ? value
+      : animated.toLocaleString("en", { maximumFractionDigits: 0 });
+
+  return (
+    <>
+      <span aria-hidden="true">{text}</span>
+      <span className="sr-only">{value}</span>
+    </>
+  );
+}
+
 function LiveStatCell({
   statKey,
   label,
   view,
+  theme,
 }: {
   statKey: StatKey;
   label: string;
   view: GitHubStatsView;
+  theme: "dark" | "light";
 }) {
   const card = view.cards[statKey];
 
   return (
-    <div
+    <SpotlightCard
+      theme={theme}
       data-stat-card={statKey}
       hidden={card.hidden}
       aria-busy={card.loading ? "true" : undefined}
-      className="hidden min-h-24 flex-col justify-center gap-2 px-5 py-4 [html.js_&]:flex"
+      className={SPOTLIGHT_CARD_CLASS}
+      style={SPOTLIGHT_CARD_STYLE}
     >
-      <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
-        {label}
-      </span>
-      <span
-        className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums"
-        data-stat-value
-      >
-        {card.loading ? (
-          <>
-            <span
-              className="inline-block h-6 w-16 rounded-control bg-surface-muted"
-              aria-hidden="true"
-            />
-            <span className="sr-only">{LOADING_LABELS[statKey]}</span>
-          </>
-        ) : (
-          card.value
-        )}
-      </span>
-    </div>
+      <div className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4">
+        <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
+          {label}
+        </span>
+        <span
+          className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums"
+          data-stat-value
+        >
+          {card.loading ? (
+            <>
+              <span
+                className="inline-block h-6 w-16 rounded-control bg-surface-muted"
+                aria-hidden="true"
+              />
+              <span className="sr-only">{LOADING_LABELS[statKey]}</span>
+            </>
+          ) : card.value !== null ? (
+            <AnimatedValue value={card.value} />
+          ) : null}
+        </span>
+      </div>
+    </SpotlightCard>
   );
 }
 
 /** Repository stats strip under the home hero stage. */
 export function StatsStrip({ projectCount }: StatsStripProps) {
   const statsView = useGitHubStats();
+  const theme = useTheme();
 
   return (
     <section
       aria-label="Repository statistics"
       className="mx-auto mt-6 w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px]"
     >
-      <div className="grid grid-cols-2 overflow-hidden rounded-card border border-line bg-surface md:grid-cols-4 [&>*]:min-w-0 [&>*]:border-b [&>*]:border-line [&>*:nth-child(even)]:border-l [&>*:nth-child(odd)]:border-l-0 [&>*:nth-child(-n+2)]:border-t-0 md:[&>*]:border-b-0 md:[&>*:not(:first-child)]:border-l">
-        <div className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4">
-          <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
-            Projects
-          </span>
-          <span className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums">
-            {projectCount}
-          </span>
-        </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <SpotlightCard
+          theme={theme}
+          className={SPOTLIGHT_CARD_CLASS.replace("hidden ", "")}
+          style={SPOTLIGHT_CARD_STYLE}
+        >
+          <div className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4">
+            <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
+              Projects
+            </span>
+            <span className="flex min-h-8 items-center font-mono text-metric leading-none font-medium text-text tabular-nums">
+              <AnimatedValue value={projectCount.toLocaleString("en")} />
+            </span>
+          </div>
+        </SpotlightCard>
 
         {LIVE_STATS.map(({ key, label }) => (
           <LiveStatCell
@@ -89,6 +134,7 @@ export function StatsStrip({ projectCount }: StatsStripProps) {
             statKey={key}
             label={label}
             view={statsView}
+            theme={theme}
           />
         ))}
 
@@ -96,7 +142,7 @@ export function StatsStrip({ projectCount }: StatsStripProps) {
           href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-24 flex-col justify-center gap-2 px-5 py-4 transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring [html.js_&]:hidden"
+          className="flex min-h-24 flex-col justify-center gap-2 rounded-card border border-line bg-surface px-5 py-4 transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring [html.js_&]:hidden"
         >
           <span className="font-mono text-eyebrow leading-[1.3] tracking-[0.08em] text-text-muted uppercase">
             GitHub
