@@ -181,13 +181,12 @@ Project folders need only a browser. Node.js is required for the gallery and rep
 
 ### Run a project
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Sarfarosh-0/vanilla-js-projects-hub.git
-   cd vanilla-js-projects-hub
-   ```
-2. Open any project's `index.html` directly in your browser, or serve the folder with a local server such as VS Code Live Server.
-3. Projects that require an API key (for example, Weather App) read it from a placeholder constant in their JavaScript file. Replace the placeholder with your own key before running; never commit real keys.
+```bash
+git clone https://github.com/Sarfarosh-0/vanilla-js-projects-hub.git
+cd vanilla-js-projects-hub
+```
+
+Open any project's `index.html` directly in your browser, or serve the folder with a local server such as VS Code Live Server. Projects that need an API key (for example, Weather App) read it from a placeholder constant in their JavaScript file—replace it with your own key and never commit real keys.
 
 ### Run the gallery website
 
@@ -197,17 +196,7 @@ npm ci
 npm run dev
 ```
 
-Other useful scripts from [`web/package.json`](./web/package.json):
-
-| Command | What it does |
-|:--|:--|
-| `npm run build` | Creates the production build and prerendered routes in `web/build/client/vanilla-js-projects-hub/` |
-| `npm run typecheck` | Generates route types and runs TypeScript checks |
-| `npm run lint` | Runs ESLint |
-| `npm test` | Runs the Vitest test suite |
-| `npm run format:check` | Checks formatting with Prettier |
-
-Running `npm run build` inside `web/` writes the prerendered pages to `web/build/client/vanilla-js-projects-hub/`. The GitHub Pages workflow assembles `_site/` from that output, the root `sitemap.xml` and `robots.txt`, and every project folder. Project contributors do not need to install or build `web/` to add or improve a project.
+`npm run build` creates the production build and prerendered routes in `web/build/client/vanilla-js-projects-hub/`. See [`web/package.json`](./web/package.json) for all scripts (`build`, `typecheck`, `lint`, `test`, `format:check`) and [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution checks. Project contributors do not need to install or build `web/` to add or improve a project.
 
 ### Regenerate the project index
 
