@@ -6,6 +6,7 @@ import { ContributionSection } from "../components/home/ContributionSection";
 import { Hero } from "../components/home/Hero";
 import { StatsStrip } from "../components/home/StatsStrip";
 import { ProjectCard, projectDemoUrl } from "../components/ProjectCard";
+import CurvedLoop from "../components/reactbits/TextAnimations/CurvedLoop/CurvedLoop";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/ui/Button";
 import JellyRadio, {
@@ -250,11 +251,31 @@ export default function HomeRoute() {
         <StatsStrip projectCount={homeData.projects.length} />
       </Reveal>
 
+      <div
+        aria-hidden="true"
+        className="mx-auto mt-[clamp(20px,1rem+1.2vw,40px)] w-full max-w-[1440px]"
+      >
+        <CurvedLoop
+          marqueeText="Vanilla JS Projects Hub"
+          separator="•"
+          separatorColor="var(--text)"
+          color="var(--text-muted)"
+          shape="arc"
+          curveAmount={160}
+          speed={1.6}
+          fontSize={92}
+          fontWeight={600}
+          letterSpacing={-2}
+          edgeFade={0.08}
+          scrollBoost={0.6}
+        />
+      </div>
+
       <Reveal>
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="mx-auto mt-[clamp(48px,2rem+4vw,96px)] w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px]"
+          className="mx-auto mt-[clamp(12px,0.5rem+1vw,24px)] w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px]"
         >
           <div className="max-w-[640px]">
             <p className="font-mono text-eyebrow leading-[1.3] font-medium tracking-[0.08em] text-text-muted uppercase">
