@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta charset="viewport" content="width=device-width, intial-scale=1.0">
+        <title>Hangman Game</title>
+        <link rel="stylesheet" href="./style.css">
+    
+    </head>
+
+    <body>
+        <main>
+            <h1>Hangman </h1>
+            <p>Category: <strong id="category"></strong></p>
+            <p>Chances left: <strong id="chances"></strong></p>
+
+           <div class="stick" role="img" aria-label="Hangman Drawing">
+            <span class="Base"></span>
+            <span class="Pole"></span>
+            <span class="Beam"></span>
+            <span class="rope"></span>
+            <span class="part head"></span>
+            <span class="part body"></span>
+            <span class="part arm right"></span>
+            <span class="part arm left"></span>
+            <span class="part leg left"></span>
+            <span class="part leg right"></span>
+           </div>
+
+           <div id="word" aria-hidden="true"></div>
+           <p id="word-text" class="sr-only"></p>
+
+           <p>Wrong letters: <span id="wrong-letters"></span></p>
+           <p id="status" role="status"></p>
+
+           <div id="keyboard" role="group" aria-label="Letters"></div>
+           <button type="button" id="play-again">Play Again</button>
+
+        </main>
+        <script src="./JS/word.js"></script>
+        <script src="./JS/script.js"></script>
+        
+    </body>
+</html>
