@@ -48,10 +48,11 @@ function checkAnswer() {
   const hintElement = document.getElementById("hintMessage");
   const attemptElement = document.getElementById("attemptLeft");
 
-  const userGuess = parseInt(inputElement.value, 10);
+  const rawValue = inputElement.value.trim();
+  const userGuess = /^\d+$/.test(rawValue) ? Number(rawValue) : NaN;
 
-  if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
-    hintElement.textContent = "Sorry Invalid Number";
+  if (!Number.isInteger(userGuess) || userGuess < 1 || userGuess > 100) {
+    hintElement.textContent = "Enter a whole number between 1 and 100";
     inputElement.value = "";
     return;
   }
