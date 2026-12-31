@@ -22,6 +22,11 @@ import {
 import { REPO_URL, withBase } from "../lib/base";
 import { cx } from "../lib/cx";
 import { buildPageMeta } from "../lib/seo";
+import { ContributorPodium } from "../components/leaderboard/ContributorPodium";
+import {
+  Avatar,
+  ProfileLink,
+} from "../components/leaderboard/ContributorIdentity";
 import { buttonClasses } from "../components/ui/Button";
 
 const BUILD_PROJECT_URL =
@@ -58,62 +63,6 @@ function writeRangeToUrl(range: RangeKey): void {
   const url = new URL(window.location.href);
   const nextSearch = updateRangeSearch(url.search, range);
   window.history.replaceState(null, "", url.pathname + nextSearch + url.hash);
-}
-
-function Avatar({ login }: { login: string }) {
-  const [failed, setFailed] = useState(false);
-  const safeLogin = login.trim();
-  const showFallback = !safeLogin || failed;
-
-  return (
-    <span className="relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-muted">
-      <img
-        alt=""
-        width={32}
-        height={32}
-        loading="lazy"
-        decoding="async"
-        hidden={showFallback}
-        src={
-          safeLogin
-            ? `https://github.com/${encodeURIComponent(safeLogin)}.png?size=80`
-            : undefined
-        }
-        onError={() => setFailed(true)}
-        className="size-8 rounded-full object-cover"
-      />
-      <span
-        className="font-mono text-caption leading-none font-medium text-text-secondary uppercase"
-        aria-hidden="true"
-        hidden={!showFallback}
-      >
-        {(safeLogin.charAt(0) || "?").toUpperCase()}
-      </span>
-    </span>
-  );
-}
-
-function ProfileLink({
-  login,
-  className,
-}: {
-  login: string;
-  className?: string;
-}) {
-  const safeLogin = login.trim();
-  return (
-    <a
-      className={cx(
-        "rounded-control text-accent transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:text-accent-hover hover:underline hover:underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-        className,
-      )}
-      href={`https://github.com/${encodeURIComponent(safeLogin)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {safeLogin || "unknown"}
-    </a>
-  );
 }
 
 function ProjectList({ projects }: { projects: LeaderboardProject[] }) {
@@ -763,18 +712,24 @@ export default function LeaderboardRoute() {
 
           {rangeData && contributors.length > 0 ? (
             <>
-              <ContributorTable
+              <ContributorPodium
                 contributors={contributors}
                 rangeLabel={rangeLabel}
-                expanded={expanded}
-                onToggle={toggleExpanded}
               />
-              <ContributorCards
-                contributors={contributors}
-                rangeLabel={rangeLabel}
-                expanded={expanded}
-                onToggle={toggleExpanded}
-              />
+              <div className="mt-6">
+                <ContributorTable
+                  contributors={contributors}
+                  rangeLabel={rangeLabel}
+                  expanded={expanded}
+                  onToggle={toggleExpanded}
+                />
+                <ContributorCards
+                  contributors={contributors}
+                  rangeLabel={rangeLabel}
+                  expanded={expanded}
+                  onToggle={toggleExpanded}
+                />
+              </div>
             </>
           ) : null}
         </div>
