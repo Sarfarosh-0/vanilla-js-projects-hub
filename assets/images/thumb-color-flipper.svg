@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Color flipper swatches illustration</title>
-  <rect width="400" height="300" fill="#F7F7F5"/>
-  <rect x="72" y="86" width="120" height="120" rx="20" fill="#1B1B1F" transform="rotate(-8 132 146)"/>
-  <rect x="128" y="76" width="120" height="120" rx="20" fill="#F26B5B" transform="rotate(4 188 136)"/>
-  <rect x="184" y="90" width="120" height="120" rx="20" fill="#5B8DEF" transform="rotate(16 244 150)"/>
-  <path d="M258 168l16 62 14-24 28 4z" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-color-flipper">
+  <title id="t-color-flipper">Color flipper swatches illustration</title>
+  <rect width="400" height="300" fill="#F2B84B"/>
+  <g transform="translate(-1 -9)"><g transform="translate(8 8)" opacity=".18"><rect x="80" y="88" width="112" height="128" rx="16" transform="rotate(-10 136 152)" fill="#1B1B1F"/></g><rect x="80" y="88" width="112" height="128" rx="16" transform="rotate(-10 136 152)" fill="#2A9D8F" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="140" y="72" width="112" height="128" rx="16" transform="rotate(0 196 136)" fill="#1B1B1F"/></g><rect x="140" y="72" width="112" height="128" rx="16" transform="rotate(0 196 136)" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="200" y="88" width="112" height="128" rx="16" transform="rotate(10 256 152)" fill="#1B1B1F"/></g><rect x="200" y="88" width="112" height="128" rx="16" transform="rotate(10 256 152)" fill="#5B8DEF" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><path d="M262 166l12 72 18-28 32-2Z" fill="#1B1B1F"/></g><path d="M262 166l12 72 18-28 32-2Z" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/></g>
 </svg>

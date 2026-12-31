@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Stacked project cards placeholder</title>
-  <rect width="400" height="300" fill="#1B1B1F"/>
-  <rect x="118" y="76" width="164" height="112" rx="14" fill="#F7F7F5" fill-opacity="0.35" transform="rotate(-7 200 150)"/>
-  <rect x="118" y="92" width="164" height="112" rx="14" fill="#F7F7F5" fill-opacity="0.65" transform="rotate(-2 200 150)"/>
-  <rect x="100" y="104" width="200" height="128" rx="16" fill="#F7F7F5"/>
-  <g transform="translate(122 128) scale(1.5)" fill="none" stroke="#1B1B1F" stroke-width="2" stroke-linecap="square">
-    <path d="M13 8H8v16h5"/><path d="M19 8h5v16h-5"/>
-  </g>
-  <rect transform="translate(122 128) scale(1.5)" x="13" y="13" width="6" height="6" fill="#1B1B1F"/>
-  <circle cx="250" cy="140" r="16" fill="#5B8DEF"/>
-  <rect x="236" y="176" width="32" height="32" rx="6" fill="#F2B84B"/>
-  <line x1="128" y1="252" x2="272" y2="252" stroke="#F7F7F5" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-placeholder">
+  <title id="t-placeholder">Stacked project cards placeholder</title>
+  <rect width="400" height="300" fill="#B69DF8"/>
+  <g transform="translate(-4 7)"><g transform="translate(8 8)" opacity=".18"><rect x="120" y="56" width="160" height="120" rx="16" transform="rotate(-8 200 116)" fill="#1B1B1F"/></g><rect x="120" y="56" width="160" height="120" rx="16" transform="rotate(-8 200 116)" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="112" y="72" width="176" height="120" rx="16" transform="rotate(-3 200 132)" fill="#1B1B1F"/></g><rect x="112" y="72" width="176" height="120" rx="16" transform="rotate(-3 200 132)" fill="#2A9D8F" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="96" y="96" width="208" height="136" rx="16" fill="#1B1B1F"/></g><rect x="96" y="96" width="208" height="136" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M150 140l-22 24 22 24M250 140l22 24-22 24M212 134l-24 60" fill="none" stroke="#1B1B1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

@@ -38,13 +38,13 @@ describe("seo", () => {
     });
 
     expect(OG_IMAGE_URL).toBe(
-      "https://sarfarosh-0.github.io/vanilla-js-projects-hub/assets/images/og-default.png",
+      "https://sarfarosh-0.github.io/vanilla-js-projects-hub/og-image-v2.png",
     );
     expect(OG_IMAGE_TYPE).toBe("image/png");
     expect(OG_IMAGE_WIDTH).toBe("1200");
     expect(OG_IMAGE_HEIGHT).toBe("630");
     expect(OG_IMAGE_ALT).toBe(
-      "Vanilla JS Projects Hub — practical open-source JavaScript projects",
+      "Vanilla JS Projects Hub — learn, build, and contribute with open-source JavaScript projects",
     );
 
     expect(findDescriptor(descriptors, "property", "og:image")?.content).toBe(

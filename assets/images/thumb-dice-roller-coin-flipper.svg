@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Dice and coin illustration</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-dice-roller-coin-flipper">
+  <title id="t-dice-roller-coin-flipper">Dice and coin illustration</title>
   <rect width="400" height="300" fill="#F26B5B"/>
-  <rect x="76" y="90" width="116" height="116" rx="20" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <g fill="#1B1B1F"><circle cx="104" cy="118" r="8"/><circle cx="164" cy="118" r="8"/><circle cx="134" cy="148" r="8"/><circle cx="104" cy="178" r="8"/><circle cx="164" cy="178" r="8"/></g>
-  <rect x="214" y="122" width="98" height="98" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <g fill="#1B1B1F"><circle cx="240" cy="148" r="7"/><circle cx="286" cy="194" r="7"/><circle cx="263" cy="171" r="7"/></g>
-  <circle cx="320" cy="80" r="42" fill="#C7DD73" stroke="#1B1B1F" stroke-width="4"/>
-  <path d="M320 56l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#1B1B1F"/>
+  <g transform="translate(-6 12)"><g transform="translate(8 8)" opacity=".18"><rect x="64" y="112" width="108" height="108" rx="16" fill="#1B1B1F"/></g><rect x="64" y="112" width="108" height="108" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><circle cx="92" cy="140" r="8" fill="#1B1B1F"/><circle cx="144" cy="140" r="8" fill="#1B1B1F"/><circle cx="118" cy="166" r="8" fill="#1B1B1F"/><circle cx="92" cy="192" r="8" fill="#1B1B1F"/><circle cx="144" cy="192" r="8" fill="#1B1B1F"/><g transform="translate(8 8)" opacity=".18"><rect x="188" y="120" width="108" height="108" rx="16" fill="#1B1B1F"/></g><rect x="188" y="120" width="108" height="108" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><circle cx="216" cy="148" r="8" fill="#1B1B1F"/><circle cx="242" cy="174" r="8" fill="#1B1B1F"/><circle cx="268" cy="200" r="8" fill="#1B1B1F"/><g transform="translate(8 8)" opacity=".18"><circle cx="300" cy="80" r="40" fill="#1B1B1F"/></g><circle cx="300" cy="80" r="40" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M300 58l6 15 16 1-12 11 4 16-14-9-14 9 4-16-12-11 16-1Z" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/></g>
 </svg>

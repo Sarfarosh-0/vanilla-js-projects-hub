@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Counter app illustration</title>
-  <rect width="400" height="300" fill="#1B1B1F"/>
-  <rect x="44" y="106" width="76" height="88" rx="12" fill="#2A9D8F"/>
-  <rect x="280" y="106" width="76" height="88" rx="12" fill="#2A9D8F"/>
-  <rect x="72" y="146" width="20" height="8" rx="2" fill="#F7F7F5"/>
-  <rect x="308" y="146" width="20" height="8" rx="2" fill="#F7F7F5"/>
-  <rect x="314" y="140" width="8" height="20" rx="2" fill="#F7F7F5"/>
-  <text x="200" y="176" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="84" font-weight="500" fill="#F2B84B">07</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-counter-app">
+  <title id="t-counter-app">Counter app illustration</title>
+  <rect width="400" height="300" fill="#B69DF8"/>
+  <g transform="translate(-4 -4)"><g transform="translate(8 8)" opacity=".18"><rect x="112" y="80" width="176" height="140" rx="16" fill="#1B1B1F"/></g><rect x="112" y="80" width="176" height="140" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g fill="#1B1B1F" transform="translate(152.0 176) scale(0.0800 -0.0800)"><path transform="translate(0 0)" d="M127 111 393 606 473 599 207 104ZM300 -16Q221 -16 164 29Q107 74 76 157Q46 240 46 354Q46 469 76 552Q107 635 164 680Q221 726 300 726Q380 726 436 680Q493 635 524 552Q554 469 554 354Q554 240 524 157Q493 74 436 29Q380 -16 300 -16ZM300 96Q340 96 368 126Q396 155 411 213Q426 271 426 354Q426 439 411 496Q396 554 368 584Q340 614 300 614Q261 614 232 584Q204 554 189 496Q174 439 174 354Q174 271 189 213Q204 155 232 126Q261 96 300 96Z"/><path transform="translate(600 0)" d="M175 0Q175 108 204 212Q234 316 288 412Q343 509 418 596H56V710H544V603Q481 532 436 462Q390 392 362 320Q333 249 320 170Q306 91 306 0Z"/></g><g transform="translate(8 8)" opacity=".18"><circle cx="84" cy="150" r="32" fill="#1B1B1F"/></g><circle cx="84" cy="150" r="32" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><circle cx="316" cy="150" r="32" fill="#1B1B1F"/></g><circle cx="316" cy="150" r="32" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M72 150h24M304 150h24M316 138v24" fill="none" stroke="#1B1B1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

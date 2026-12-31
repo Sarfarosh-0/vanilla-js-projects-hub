@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Pomodoro focus timer illustration</title>
-  <rect width="400" height="300" fill="#F7F7F5"/>
-  <circle cx="200" cy="150" r="96" fill="none" stroke="#1B1B1F" stroke-opacity="0.12" stroke-width="20"/>
-  <circle cx="200" cy="150" r="96" fill="none" stroke="#2A9D8F" stroke-width="20" stroke-linecap="round" stroke-dasharray="150 452" transform="rotate(-90 200 150)"/>
-  <circle cx="200" cy="54" r="10" fill="#F2B84B"/>
-  <text x="200" y="172" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="64" font-weight="500" fill="#1B1B1F">25</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-pomodoro-timer">
+  <title id="t-pomodoro-timer">Pomodoro focus timer illustration</title>
+  <rect width="400" height="300" fill="#F26B5B"/>
+  <g transform="translate(-4 -4)"><g transform="translate(8 8)" opacity=".18"><circle cx="200" cy="150" r="108" fill="#1B1B1F"/></g><circle cx="200" cy="150" r="108" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><circle cx="200" cy="150" r="80" fill="none" stroke="#1B1B1F" stroke-opacity=".12" stroke-width="16"/><path d="M200 70a80 80 0 0 1 80 80" fill="none" stroke="#2A9D8F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="70" r="12" fill="#F2B84B"/><g fill="#1B1B1F" transform="translate(164.0 172) scale(0.0600 -0.0600)"><path transform="translate(0 0)" d="M46 0Q46 83 69 146Q92 210 149 264Q206 319 308 372Q348 393 374 412Q400 431 413 454Q426 477 426 511Q426 542 414 565Q401 588 376 601Q351 614 314 614Q253 614 220 581Q187 548 178 486L49 493Q60 600 128 663Q196 726 316 726Q393 726 446 700Q499 674 526 626Q553 579 553 517Q553 461 535 420Q517 380 476 346Q434 311 363 273Q303 241 266 212Q228 184 210 160Q192 135 190 114H554V0Z"/><path transform="translate(600 0)" d="M299 -16Q226 -16 172 10Q119 37 88 83Q57 129 52 187L180 195Q187 146 218 121Q248 96 299 96Q355 96 388 131Q420 166 420 231Q420 274 406 305Q391 336 364 352Q337 368 300 368Q264 368 234 350Q204 332 191 301L62 306L107 710H512V596H211L184 368L158 382Q174 412 199 432Q224 452 256 462Q287 473 320 473Q390 473 441 442Q492 410 520 356Q548 301 548 231Q548 158 517 102Q486 46 430 15Q373 -16 299 -16Z"/></g></g>
 </svg>

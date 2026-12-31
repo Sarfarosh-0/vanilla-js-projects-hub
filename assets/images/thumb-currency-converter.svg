@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Currency converter illustration</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-currency-converter">
+  <title id="t-currency-converter">Currency converter illustration</title>
   <rect width="400" height="300" fill="#2A9D8F"/>
-  <circle cx="126" cy="138" r="62" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <text x="126" y="160" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="64" font-weight="500" fill="#1B1B1F">$</text>
-  <circle cx="252" cy="184" r="46" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4"/>
-  <text x="252" y="200" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="48" font-weight="500" fill="#1B1B1F">€</text>
-  <path d="M250 64c36 16 58 48 58 86" fill="none" stroke="#1B1B1F" stroke-width="6" stroke-linecap="square"/>
-  <path d="M296 132l12 22 18-18z" fill="#1B1B1F"/>
-  <path d="M84 232c30 14 64 14 96 0" fill="none" stroke="#F7F7F5" stroke-width="6" stroke-linecap="square"/>
-  <path d="M88 214l-12 18 20 8z" fill="#F7F7F5"/>
+  <g transform="translate(-4 0)"><g transform="translate(8 8)" opacity=".18"><circle cx="132" cy="150" r="64" fill="#1B1B1F"/></g><circle cx="132" cy="150" r="64" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g fill="#1B1B1F" transform="translate(112.8 173) scale(0.0640 -0.0640)"><path transform="translate(0 0)" d="M262 -90V802H341V-90ZM307 -12Q229 -12 172 18Q114 48 81 104Q48 159 42 236L164 243Q171 194 190 162Q208 129 238 112Q269 96 311 96Q354 96 382 106Q411 116 426 136Q440 156 440 184Q440 214 426 236Q412 257 374 274Q337 291 265 308Q196 326 150 352Q104 378 82 417Q59 456 59 510Q59 572 88 617Q116 662 170 687Q223 712 299 712Q374 712 427 685Q480 658 510 607Q541 556 548 486L426 480Q421 519 406 547Q391 575 364 590Q337 604 295 604Q238 604 206 580Q175 557 175 516Q175 487 188 468Q201 449 234 434Q268 420 330 404Q416 381 466 352Q515 324 536 284Q558 244 558 187Q558 126 527 81Q496 36 440 12Q384 -12 307 -12Z"/></g><g transform="translate(8 8)" opacity=".18"><circle cx="268" cy="150" r="64" fill="#1B1B1F"/></g><circle cx="268" cy="150" r="64" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g fill="#1B1B1F" transform="translate(248.8 173) scale(0.0640 -0.0640)"><path transform="translate(0 0)" d="M6 387V465H375L364 387ZM6 235V313H355L344 235ZM317 -16Q231 -16 173 29Q115 74 86 157Q57 240 57 354Q57 469 86 552Q115 635 173 680Q231 726 317 726Q417 726 484 660Q551 594 570 473L443 467Q430 539 396 576Q363 614 317 614Q271 614 242 584Q213 553 199 495Q185 437 185 354Q185 272 199 214Q213 156 242 126Q271 96 317 96Q366 96 400 136Q435 177 447 255L574 250Q556 124 488 54Q421 -16 317 -16Z"/></g><path d="M160 70q40-28 80 0M224 68l16 2-2-16" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 230q-40 28-80 0M176 232l-16-2 2 16" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

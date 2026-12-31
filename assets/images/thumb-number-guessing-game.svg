@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Number guessing illustration</title>
-  <rect width="400" height="300" fill="#1B1B1F"/>
-  <rect x="48" y="80" width="126" height="140" rx="20" fill="#F7F7F5"/>
-  <text x="111" y="182" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="96" font-weight="500" fill="#F26B5B">?</text>
-  <path d="M246 92l32 48h-64z" fill="#C7DD73"/>
-  <path d="M246 208l32-48h-64z" fill="#F26B5B"/>
-  <path d="M214 250a76 76 0 0 1 152 0" fill="none" stroke="#C7DD73" stroke-width="10" stroke-linecap="round"/>
-  <line x1="290" y1="250" x2="322" y2="204" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="290" cy="250" r="10" fill="#F7F7F5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-number-guessing-game">
+  <title id="t-number-guessing-game">Number guessing illustration</title>
+  <rect width="400" height="300" fill="#2A9D8F"/>
+  <g transform="translate(-4 -4)"><g transform="translate(8 8)" opacity=".18"><rect x="72" y="72" width="144" height="156" rx="16" fill="#1B1B1F"/></g><rect x="72" y="72" width="144" height="156" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g fill="#F26B5B" transform="translate(115.2 184) scale(0.0960 -0.0960)"><path transform="translate(0 0)" d="M242 209Q242 285 262 330Q283 375 336 405Q371 426 390 442Q408 458 414 476Q421 494 421 520Q421 561 394 589Q368 617 312 617Q250 617 218 586Q187 555 180 494L56 501Q62 566 94 617Q126 668 181 697Q236 726 312 726Q384 726 436 700Q489 674 516 628Q544 582 544 522Q544 480 532 449Q519 418 492 393Q466 368 425 342Q396 325 380 307Q365 289 359 266Q353 243 353 209ZM226 0V141H372V0Z"/></g><g transform="translate(8 8)" opacity=".18"><path d="M288 76l40 56h-80Z" fill="#1B1B1F"/></g><path d="M288 76l40 56h-80Z" fill="#C7DD73" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><path d="M288 224l40-56h-80Z" fill="#1B1B1F"/></g><path d="M288 224l40-56h-80Z" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/></g>
 </svg>
