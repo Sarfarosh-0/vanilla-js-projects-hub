@@ -47,6 +47,7 @@ Running `npm run build` inside `web/` writes the prerendered pages to `web/build
 | [Dice Roller and Coin Flipper](./dice-roller-coin-flipper/index.html) | An interactive dice roller and coin flipper with smooth CSS animations and result history. | Beginner | `dice` `coin-flipper` `game` `random` `css-animation` |
 | [Digital Clock](./digital-clock/index.html) | Clean digital clock displaying the current time with live updates every second. | Beginner | `clock` `date` `setinterval` `time` |
 | [Expense Tracker](./expense-tracker/index.html) | Track income and expenses with balance calculations, transaction history, and localStorage persistence. | Intermediate | `finance` `localstorage` `es-modules` `state` |
+| [Hangman Game](./hangman/index.html) | A word-guessing Hangman game with an on-screen keyboard and limited wrong guesses. | Intermediate | `game` `hangman` `keyboard` `state` |
 | [Login & Signup Form](./login-signup-form/index.html) | Interactive authentication UI featuring tab switching and real-time form validation with regex patterns. | Beginner | `form-validation` `regex` `auth` `tabs` |
 | [Memory Match Card Game](./memory-card-game/index.html) | A memory matching game where players flip cards to find eight matching pairs. | Beginner | `game` `memory` `cards` `javascript` `dom-manipulation` |
 | [Neon Calculator](./calculator/index.html) | Responsive calculator featuring a dual-line LCD display, expression evaluation, and neon glowing effects. | Beginner | `calculator` `math` `keyboard-events` `tailwind` |

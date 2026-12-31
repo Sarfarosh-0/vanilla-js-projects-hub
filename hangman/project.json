@@ -1,0 +1,14 @@
+{
+  "name": "Hangman Game",
+  "description": "A word-guessing Hangman game with an on-screen keyboard and limited wrong guesses.",
+  "author": "vaibhav-162006",
+  "difficulty": "intermediate",
+  "tags": [
+    "game",
+    "hangman",
+    "keyboard",
+    "state"
+  ],
+  "requiresApiKey": false,
+  "contributors": []
+}
