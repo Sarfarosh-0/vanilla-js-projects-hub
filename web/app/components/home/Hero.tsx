@@ -199,7 +199,7 @@ export function Hero({ count }: HeroProps) {
 
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-body-sm leading-[1.55] text-text-secondary">
             <span
-              className="inline-block size-2 shrink-0 rounded-full bg-success"
+              className="inline-block size-2 shrink-0 rounded-full bg-success max-sm:hidden"
               aria-hidden="true"
             />
             <span>
