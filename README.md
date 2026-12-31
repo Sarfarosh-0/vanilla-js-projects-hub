@@ -12,6 +12,21 @@
   <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/forks"><img src="https://img.shields.io/github/forks/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=git&logoColor=white&label=Forks&color=2563EB&labelColor=1F2937" alt="Forks" /></a>
   <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors"><img src="https://img.shields.io/github/contributors/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=github&label=Contributors&color=059669&labelColor=1F2937" alt="Contributors" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=opensourceinitiative&logoColor=white&label=License&color=7C3AED&labelColor=1F2937" alt="MIT License" /></a>
+  <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-4F46E5?style=for-the-badge&logo=git&logoColor=white&labelColor=1F2937" alt="Pull requests welcome" /></a>
+</p>
+
+<p align="center">
+  <a href="#what-is-this">What is this?</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#leaderboard">Leaderboard</a> ·
+  <a href="#how-it-works">How It Works</a> ·<br />
+  <a href="#projects">Projects</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#running-locally">Running Locally</a> ·
+  <a href="#contributing">Contributing</a> ·<br />
+  <a href="#contributors">Contributors</a> ·
+  <a href="#maintainer">Maintainer</a> ·
+  <a href="#license">License</a>
 </p>
 
 <p align="center">
@@ -24,23 +39,16 @@
 
 Vanilla JS Projects Hub is a curated collection of self-contained browser projects and a gallery site that showcases them. Each project folder is built with **HTML5**, **CSS3**, and **ES6+ JavaScript**—no JavaScript framework and no build step—so you can open its `index.html` and start reading or experimenting immediately. The gallery in [`web/`](./web) is a separate React + Vite application that indexes the projects, tracks contributors, and explains the contribution workflow.
 
+### Start here
+
+- **Want to learn or build?** [Browse the live hub](https://sarfarosh-0.github.io/vanilla-js-projects-hub/) or open any project's `index.html` directly.
+- **Want to contribute?** Read [CONTRIBUTING.md](./CONTRIBUTING.md) and pick an open issue or propose a new project. New to Git and GitHub? Start with [first-contribution.md](./first-contribution.md).
+
 It is for:
 
 - **Beginners** who want small, readable examples of DOM manipulation, events, storage, canvas, and browser APIs.
 - **Contributors** who want a focused repository to practice issues, forks, branches, pull requests, and code review.
 - **Experienced developers** looking for a lightweight place to polish ideas or mentor newer contributors.
-
----
-
-## Technologies Used
-
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-C2410C?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-</p>
-
-These core browser technologies power every standalone project folder. The gallery site in [`web/`](./web) is built separately—see [Tech Stack](#tech-stack) for the full breakdown.
 
 ---
 
@@ -139,23 +147,6 @@ The repository has two separate layers with different stacks:
 
 ### Gallery website (`web/`)
 
-- **React 19** and **React Router 8** with **TypeScript**
-- **Vite 8** for development and production builds, with prerendered HTML routes
-- **Tailwind CSS 4** for styling
-- Deployed to **GitHub Pages** under `/vanilla-js-projects-hub/`
-
-See [`web/package.json`](./web/package.json) for the full dependency list and scripts.
-
-### Project folders
-
-- **HTML5**, **CSS3**, and **vanilla JavaScript (ES6+)** with standard browser APIs
-- **No JavaScript framework, no build step, no `node_modules`** — each project opens directly from `index.html`
-- Optional approved CDN libraries only, such as Tailwind CSS, Chart.js, Google Fonts, and icon sets; see the rules in [CONTRIBUTING.md](./CONTRIBUTING.md)
-
----
-
-## Built Using
-
 <p align="center">
   <img src="https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/React_Router_8-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white" alt="React Router 8" />
@@ -165,7 +156,24 @@ See [`web/package.json`](./web/package.json) for the full dependency list and sc
   <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages" />
 </p>
 
-The gallery website in [`web/`](./web) is built using this stack and deployed to GitHub Pages. See [Tech Stack](#tech-stack) for the full breakdown.
+- **React 19** and **React Router 8** with **TypeScript**
+- **Vite 8** for development and production builds, with prerendered HTML routes
+- **Tailwind CSS 4** for styling
+- Deployed to **GitHub Pages** under `/vanilla-js-projects-hub/`
+
+See [`web/package.json`](./web/package.json) for the full dependency list and scripts.
+
+### Project folders
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-C2410C?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
+
+- **HTML5**, **CSS3**, and **vanilla JavaScript (ES6+)** with standard browser APIs
+- **No JavaScript framework, no build step, no `node_modules`** — each project opens directly from `index.html`
+- Optional approved CDN libraries only, such as Tailwind CSS, Chart.js, Google Fonts, and icon sets; see the rules in [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---
 
@@ -221,11 +229,17 @@ Contributions of all sizes are welcome, and you can choose the level that fits y
 
 Read the [Contributing Guide](./CONTRIBUTING.md) for project rules, the `project.json` specification, review expectations, and the stale policy. If you are new to Git and GitHub, start with the [First Contribution Guide](./first-contribution.md). By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and all contributions are licensed under the MIT License.
 
+---
+
+## Contributors
+
 <p align="center">
   <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=Sarfarosh-0/vanilla-js-projects-hub" alt="Contributors to Vanilla JS Projects Hub" />
+    <img src="https://contrib.rocks/image?repo=Sarfarosh-0/vanilla-js-projects-hub" alt="Contributors to Vanilla JS Projects Hub" width="800" />
   </a>
 </p>
+
+Thanks to everyone who has contributed projects, fixes, documentation, and ideas to the hub.
 
 ---
 
@@ -243,13 +257,19 @@ Read the [Contributing Guide](./CONTRIBUTING.md) for project rules, the `project
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sarfarosh-0"><img src="https://img.shields.io/badge/GitHub-Sarfarosh--0-181717?style=for-the-badge&logo=github&logoColor=white" alt="Sarfarosh-0 on GitHub" /></a>
+  <a href="https://github.com/Sarfarosh-0"><img src="https://img.shields.io/badge/GitHub-Sarfarosh--0-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=1F2937" alt="Sarfarosh-0 on GitHub" /></a>
   <a href="https://github.com/Sarfarosh-0?tab=followers"><img src="https://img.shields.io/github/followers/Sarfarosh-0?style=for-the-badge&logo=github&label=Followers&color=4F46E5&labelColor=1F2937" alt="GitHub followers of Sarfarosh-0" /></a>
-  <img src="https://img.shields.io/badge/Review_Goal-7_Days-2563EB?style=for-the-badge&logo=git&logoColor=white" alt="Review goal: 7 days" />
+  <img src="https://img.shields.io/badge/Review_Goal-7_Days-2563EB?style=for-the-badge&logo=git&logoColor=white&labelColor=1F2937" alt="Review goal: 7 days" />
 </p>
 
 <p align="center">
   Reviews are best-effort, with a goal of reviewing pull requests within 7 days.
+</p>
+
+---
+
+<p align="center">
+  <strong>If this hub helps you learn or build, consider <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/stargazers">starring the repository ⭐</a>.</strong>
 </p>
 
 ---
