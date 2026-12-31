@@ -11,8 +11,8 @@ import { Button } from "../components/ui/Button";
 import JellyRadio, {
   type JellyRadioItem,
 } from "../components/reactbits/Micro/JellyRadio/JellyRadio";
+import GlideSelect from "../components/reactbits/Micro/GlideSelect/GlideSelect";
 import { SearchField } from "../components/ui/SearchField";
-import { SelectMenu } from "../components/ui/SelectMenu";
 import { SITE_URL, withBase } from "../lib/base";
 import { cx } from "../lib/cx";
 import { buildCuratedTopicOptions } from "../lib/curatedTopics";
@@ -112,6 +112,20 @@ export default function HomeRoute() {
       },
       ...homeData.difficulties,
     ],
+    [],
+  );
+  const difficultySelectOptions = useMemo(
+    () =>
+      difficultyOptions.map((option) => ({
+        value: option.value,
+        label: option.label,
+        tag:
+          typeof option.count === "number" ? String(option.count) : undefined,
+      })),
+    [difficultyOptions],
+  );
+  const sortSelectOptions = useMemo(
+    () => PROJECT_SORT_OPTIONS.map((option) => ({ ...option })),
     [],
   );
 
@@ -271,24 +285,41 @@ export default function HomeRoute() {
                 describedBy="filter-status"
                 controls="project-grid"
               />
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <SelectMenu
-                  label="Difficulty"
-                  options={difficultyOptions}
+              <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
+                <GlideSelect
+                  options={difficultySelectOptions}
                   value={filters.difficulty}
                   onChange={(value) =>
                     setFilters((current) => ({ ...current, difficulty: value }))
                   }
+                  ariaLabel="Difficulty"
+                  showLabel
                   triggerId="difficulty-filter"
-                  className="w-full sm:w-60 sm:shrink-0"
+                  size="lg"
+                  radius={8}
+                  menuWidth={196}
+                  surfaceColor="var(--surface-muted)"
+                  highlightColor="color-mix(in srgb, var(--text) 10%, var(--surface-muted))"
+                  textColor="var(--text)"
+                  accentColor="var(--primary-bg)"
+                  className="min-w-0 max-w-full"
                 />
-                <SelectMenu
-                  label="Sort"
-                  options={[...PROJECT_SORT_OPTIONS]}
+                <GlideSelect
+                  options={sortSelectOptions}
                   value={sort}
                   onChange={(value) => setSort(value as ProjectSortKey)}
+                  ariaLabel="Sort"
+                  showLabel
                   triggerId="project-sort"
-                  className="w-full sm:w-48 sm:shrink-0"
+                  align="right"
+                  size="lg"
+                  radius={8}
+                  menuWidth={148}
+                  surfaceColor="var(--surface-muted)"
+                  highlightColor="color-mix(in srgb, var(--text) 10%, var(--surface-muted))"
+                  textColor="var(--text)"
+                  accentColor="var(--primary-bg)"
+                  className="min-w-0 max-w-full"
                 />
               </div>
             </div>
