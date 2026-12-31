@@ -2,12 +2,12 @@ import type { MetaDescriptor } from "react-router";
 import { siteUrl } from "./base";
 
 export const SITE_NAME = "Vanilla JS Projects Hub";
-export const OG_IMAGE_URL = siteUrl("assets/images/og-default.png");
+export const OG_IMAGE_URL = siteUrl("og-image-v2.png");
 export const OG_IMAGE_TYPE = "image/png";
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
 export const OG_IMAGE_ALT =
-  "Vanilla JS Projects Hub — practical open-source JavaScript projects";
+  "Vanilla JS Projects Hub — learn, build, and contribute with open-source JavaScript projects";
 
 export const NOT_FOUND_TITLE = "Page not found — Vanilla JS Projects Hub";
 export const NOT_FOUND_DESCRIPTION =
