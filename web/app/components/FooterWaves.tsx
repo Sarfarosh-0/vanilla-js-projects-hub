@@ -12,9 +12,9 @@ import { cx } from "../lib/cx";
 
 const FONT_STACK = 'Geist, "Geist Sans", system-ui, sans-serif';
 const WORD = "Vanilla JS";
-const SHOWN = 0.6;
+const SHOWN = 1.15;
 const CAP = 0.9;
-const FADE = 0.4;
+const FADE = 0;
 const TAU = Math.PI * 2;
 
 const useIsoLayoutEffect =
@@ -188,7 +188,7 @@ export function FooterWaves() {
     });
     if (!maskContext) return undefined;
     maskContext.font = `600 ${layout.font}px ${FONT_STACK}`;
-    maskContext.textAlign = "center";
+    maskContext.textAlign = "left";
     maskContext.textBaseline = "alphabetic";
     maskContext.fillStyle = "#ffffff";
     maskContext.fillText(WORD, layout.x, layout.y);
@@ -495,7 +495,7 @@ export function FooterWaves() {
               <text
                 x={layout.x}
                 y={layout.y}
-                textAnchor="middle"
+                textAnchor="start"
                 fill="black"
                 fontFamily={FONT_STACK}
                 fontWeight="600"
