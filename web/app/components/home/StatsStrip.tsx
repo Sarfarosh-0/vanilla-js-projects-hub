@@ -112,7 +112,7 @@ export function StatsStrip({ projectCount }: StatsStripProps) {
       aria-label="Repository statistics"
       className="mx-auto mt-6 w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px]"
     >
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="flex flex-wrap gap-3 *:flex-1 *:basis-40">
         <SpotlightCard
           theme={theme}
           className={SPOTLIGHT_CARD_CLASS.replace("hidden ", "")}
