@@ -18,6 +18,7 @@ export interface JellyRadioItem {
   label: ReactNode;
   icon?: ReactNode;
   disabled?: boolean;
+  data?: Record<`data-${string}`, string>;
 }
 
 export type JellyRadioItemInput = string | JellyRadioItem;
@@ -456,6 +457,7 @@ export default function JellyRadio({
             chipRefs.current[index] = el;
             motion.setElement(index, el);
           }}
+          {...item.data}
           type="button"
           role="radio"
           aria-checked={index === at}

@@ -8,7 +8,9 @@ import { StatsStrip } from "../components/home/StatsStrip";
 import { ProjectCard, projectDemoUrl } from "../components/ProjectCard";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/ui/Button";
-import { FilterChip } from "../components/ui/FilterChip";
+import JellyRadio, {
+  type JellyRadioItem,
+} from "../components/reactbits/Micro/JellyRadio/JellyRadio";
 import { SearchField } from "../components/ui/SearchField";
 import { SelectMenu } from "../components/ui/SelectMenu";
 import { SITE_URL, withBase } from "../lib/base";
@@ -71,6 +73,35 @@ export default function HomeRoute() {
   const topicOptions = useMemo(
     () => buildCuratedTopicOptions(homeData.projects),
     [],
+  );
+  const topicRadioItems = useMemo<JellyRadioItem[]>(
+    () => [
+      {
+        value: "",
+        label: (
+          <span className="inline-flex items-baseline gap-1.5">
+            <span>All</span>
+            <span className="font-mono text-[0.75rem] tabular-nums opacity-60">
+              {homeData.projects.length}
+            </span>
+          </span>
+        ),
+        data: { "data-filter": "tag", "data-value": "" },
+      },
+      ...topicOptions.map((option) => ({
+        value: option.value,
+        label: (
+          <span className="inline-flex items-baseline gap-1.5">
+            <span>{option.label}</span>
+            <span className="font-mono text-[0.75rem] tabular-nums opacity-60">
+              {option.count}
+            </span>
+          </span>
+        ),
+        data: { "data-filter": "tag", "data-value": option.value },
+      })),
+    ],
+    [topicOptions],
   );
   const difficultyOptions = useMemo(
     () => [
@@ -262,37 +293,30 @@ export default function HomeRoute() {
               </div>
             </div>
 
-            <div
-              className="mt-4 flex flex-wrap items-center gap-2"
-              role="group"
-              aria-label="Filter by topic"
-            >
+            <div className="mt-4 flex items-center gap-2">
               <span
-                className="mr-1 font-mono text-eyebrow leading-[1.3] font-medium tracking-[0.08em] text-text-muted uppercase"
+                className="shrink-0 font-mono text-eyebrow leading-[1.3] font-medium tracking-[0.08em] text-text-muted uppercase"
                 aria-hidden="true"
               >
                 Topic
               </span>
-              {topicOptions.map((option) => {
-                const active = filters.tag === option.value;
-                return (
-                  <FilterChip
-                    key={option.value}
-                    selected={active}
-                    count={option.count}
-                    data-filter="tag"
-                    data-value={option.value}
-                    onClick={() =>
-                      setFilters((current) => ({
-                        ...current,
-                        tag: current.tag === option.value ? "" : option.value,
-                      }))
+              <div className="-my-1 min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex w-max items-center">
+                  <JellyRadio
+                    items={topicRadioItems}
+                    value={filters.tag}
+                    onChange={(next) =>
+                      setFilters((current) => ({ ...current, tag: next }))
                     }
-                  >
-                    {option.label}
-                  </FilterChip>
-                );
-              })}
+                    ariaLabel="Filter by topic"
+                    size="md"
+                    chipColor="var(--surface-muted)"
+                    activeColor="var(--primary-bg)"
+                    textColor="var(--text)"
+                    activeTextColor="var(--primary-fg)"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
