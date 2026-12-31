@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Memory matching cards illustration</title>
-  <rect width="400" height="300" fill="#F7F7F5"/>
-  <rect x="96" y="48" width="96" height="92" rx="14" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <circle cx="144" cy="94" r="22" fill="#F26B5B"/>
-  <rect x="208" y="48" width="96" height="92" rx="14" fill="#1B1B1F"/>
-  <path d="M232 70l24 24m0-24l-24 24" stroke="#C7DD73" stroke-width="6" stroke-linecap="square"/>
-  <rect x="96" y="160" width="96" height="92" rx="14" fill="#1B1B1F"/>
-  <path d="M120 182l24 24m0-24l-24 24" stroke="#C7DD73" stroke-width="6" stroke-linecap="square"/>
-  <rect x="208" y="160" width="96" height="92" rx="14" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <circle cx="256" cy="206" r="22" fill="#F26B5B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-memory-card-game">
+  <title id="t-memory-card-game">Memory matching cards illustration</title>
+  <rect width="400" height="300" fill="#B69DF8"/>
+  <g transform="translate(-4 -2)"><g transform="translate(8 8)" opacity=".18"><rect x="96" y="44" width="96" height="96" rx="16" fill="#1B1B1F"/></g><rect x="96" y="44" width="96" height="96" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><circle cx="144" cy="92" r="22" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="208" y="44" width="96" height="96" rx="16" fill="#1B1B1F"/></g><rect x="208" y="44" width="96" height="96" rx="16" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M244 80l24 24M268 80l-24 24" fill="none" stroke="#C7DD73" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="96" y="156" width="96" height="96" rx="16" fill="#1B1B1F"/></g><rect x="96" y="156" width="96" height="96" rx="16" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M132 192l24 24M156 192l-24 24" fill="none" stroke="#C7DD73" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="208" y="156" width="96" height="96" rx="16" fill="#1B1B1F"/></g><rect x="208" y="156" width="96" height="96" rx="16" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><circle cx="256" cy="204" r="22" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/></g>
 </svg>

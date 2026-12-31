@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Analog clock illustration</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-analog-clock">
+  <title id="t-analog-clock">Analog clock illustration</title>
   <rect width="400" height="300" fill="#F2B84B"/>
-  <circle cx="200" cy="150" r="104" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <g stroke="#1B1B1F" stroke-width="4">
-    <line x1="200" y1="60" x2="200" y2="76"/><line x1="200" y1="224" x2="200" y2="240"/>
-    <line x1="110" y1="150" x2="126" y2="150"/><line x1="274" y1="150" x2="290" y2="150"/>
-  </g>
-  <g stroke="#1B1B1F" stroke-width="6" stroke-linecap="round">
-    <line x1="200" y1="150" x2="200" y2="92"/><line x1="200" y1="150" x2="244" y2="174"/>
-  </g>
-  <line x1="200" y1="150" x2="162" y2="212" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="200" cy="150" r="8" fill="#1B1B1F"/>
+  <g transform="translate(-4 -4)"><g transform="translate(8 8)" opacity=".18"><circle cx="200" cy="150" r="104" fill="#1B1B1F"/></g><circle cx="200" cy="150" r="104" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M200 62v12M200 226v12M112 150h12M276 150h12" fill="none" stroke="#1B1B1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 150V92M200 150l42 24" fill="none" stroke="#1B1B1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 150l-34 56" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="150" r="10" fill="#1B1B1F"/></g>
 </svg>

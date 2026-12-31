@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Audio player illustration</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-audio-player">
+  <title id="t-audio-player">Audio player illustration</title>
   <rect width="400" height="300" fill="#B69DF8"/>
-  <path d="M110 170v-26a90 90 0 0 1 180 0v26" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round"/>
-  <rect x="88" y="150" width="38" height="66" rx="14" fill="#1B1B1F"/>
-  <rect x="274" y="150" width="38" height="66" rx="14" fill="#1B1B1F"/>
-  <circle cx="200" cy="168" r="56" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4"/>
-  <polygon points="188,144 188,192 226,168" fill="#F26B5B"/>
-  <g stroke="#1B1B1F" stroke-width="8" stroke-linecap="round">
-    <line x1="166" y1="256" x2="166" y2="270"/><line x1="200" y1="248" x2="200" y2="270"/><line x1="234" y1="256" x2="234" y2="270"/>
-  </g>
+  <g transform="translate(-4 -3)"><path d="M104 164v-20a96 96 0 0 1 192 0v20" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="80" y="148" width="40" height="80" rx="16" fill="#1B1B1F"/></g><rect x="80" y="148" width="40" height="80" rx="16" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><rect x="280" y="148" width="40" height="80" rx="16" fill="#1B1B1F"/></g><rect x="280" y="148" width="40" height="80" rx="16" fill="#F2B84B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><g transform="translate(8 8)" opacity=".18"><circle cx="200" cy="164" r="52" fill="#1B1B1F"/></g><circle cx="200" cy="164" r="52" fill="#F7F7F5" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M186.6 142L224 164L186.6 186Z" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M168 238v12M200 230v28M232 238v12" fill="none" stroke="#1B1B1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

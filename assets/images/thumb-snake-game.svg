@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
-  <title id="t">Snake game illustration</title>
-  <rect width="400" height="300" fill="#1B1B1F"/>
-  <g stroke="#F7F7F5" stroke-opacity="0.14" stroke-width="1">
-    <path d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M300 0v300M350 0v300"/>
-    <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400"/>
-  </g>
-  <path d="M60 240V190h70V120h120v70h70" fill="none" stroke="#C7DD73" stroke-width="24" stroke-linejoin="miter"/>
-  <rect x="292" y="168" width="32" height="32" rx="6" fill="#C7DD73"/>
-  <rect x="312" y="232" width="38" height="38" rx="8" fill="#F26B5B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t-snake-game">
+  <title id="t-snake-game">Snake game illustration</title>
+  <rect width="400" height="300" fill="#C7DD73"/>
+  <g transform="translate(-4 -4)"><g transform="translate(8 8)" opacity=".18"><rect x="56" y="44" width="288" height="212" rx="16" fill="#1B1B1F"/></g><rect x="56" y="44" width="288" height="212" rx="16" fill="#1B1B1F" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/><path d="M96 212v-48h64V92h80v72h24" fill="none" stroke="#C7DD73" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="264" cy="164" r="4" fill="#1B1B1F"/><rect x="292" y="192" width="28" height="28" rx="8" fill="#F26B5B" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round"/></g>
 </svg>
