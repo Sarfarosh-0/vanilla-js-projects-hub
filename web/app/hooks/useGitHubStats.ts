@@ -124,7 +124,7 @@ function ensureAllStats(): Promise<void> {
     publish({
       stats: merged,
       allLoaded: true,
-      starsLoaded: hasStatValue(merged.stars),
+      starsLoaded: true,
     });
   })().finally(() => {
     pendingAll = null;
