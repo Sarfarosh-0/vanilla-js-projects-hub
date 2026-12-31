@@ -20,6 +20,11 @@ import {
   type ActiveFilter,
   type FilterState,
 } from "../lib/projectFilters";
+import {
+  PROJECT_SORT_OPTIONS,
+  sortProjects,
+  type ProjectSortKey,
+} from "../lib/projectSort";
 import { buildPageMeta } from "../lib/seo";
 
 export function meta(): MetaDescriptor[] {
@@ -58,6 +63,7 @@ const DIFFICULTY_ALL_LABEL = "All levels";
 
 export default function HomeRoute() {
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTER_STATE);
+  const [sort, setSort] = useState<ProjectSortKey>("default");
   const [queryInput, setQueryInput] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -77,9 +83,13 @@ export default function HomeRoute() {
     [],
   );
 
+  const sortedProjects = useMemo(
+    () => sortProjects(homeData.projects, sort),
+    [sort],
+  );
   const view = useMemo(
-    () => computeHomeView(homeData.projects, filters, homeData.featuredCount),
-    [filters],
+    () => computeHomeView(sortedProjects, filters, homeData.featuredCount),
+    [sortedProjects, filters],
   );
   const activeFilters = getActiveFilters(
     filters,
@@ -196,16 +206,26 @@ export default function HomeRoute() {
               describedBy="filter-status"
               controls="project-grid"
             />
-            <SelectMenu
-              label="Difficulty"
-              options={difficultyOptions}
-              value={filters.difficulty}
-              onChange={(value) =>
-                setFilters((current) => ({ ...current, difficulty: value }))
-              }
-              triggerId="difficulty-filter"
-              className="w-full md:w-60 md:shrink-0"
-            />
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <SelectMenu
+                label="Difficulty"
+                options={difficultyOptions}
+                value={filters.difficulty}
+                onChange={(value) =>
+                  setFilters((current) => ({ ...current, difficulty: value }))
+                }
+                triggerId="difficulty-filter"
+                className="w-full sm:w-60 sm:shrink-0"
+              />
+              <SelectMenu
+                label="Sort"
+                options={[...PROJECT_SORT_OPTIONS]}
+                value={sort}
+                onChange={(value) => setSort(value as ProjectSortKey)}
+                triggerId="project-sort"
+                className="w-full sm:w-48 sm:shrink-0"
+              />
+            </div>
           </div>
 
           <div
@@ -303,7 +323,7 @@ export default function HomeRoute() {
           id="project-grid"
           data-project-grid
         >
-          {homeData.projects.map((project, index) => (
+          {sortedProjects.map((project, index) => (
             <ProjectCard
               key={project.folder}
               project={project}
