@@ -1,35 +1,84 @@
-# 🚀 Vanilla JS Projects Hub
+<h1 align="center">Vanilla JS Projects Hub</h1>
 
-A curated collection of vanilla JavaScript projects built for beginners and developers to learn, build, and master open-source contributions.
+<p align="center">
+  <strong>Practical, open-source JavaScript projects for learning, building, and contributing.</strong><br />
+  <a href="https://sarfarosh-0.github.io/vanilla-js-projects-hub/"><strong>Browse the live hub →</strong></a>
+</p>
 
-**[Browse the live hub →](https://sarfarosh-0.github.io/vanilla-js-projects-hub/)**
+<p align="center">
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/stargazers"><img src="https://img.shields.io/github/stars/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=stars" alt="GitHub stars for Vanilla JS Projects Hub" /></a>
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/forks"><img src="https://img.shields.io/github/forks/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=forks" alt="GitHub forks of Vanilla JS Projects Hub" /></a>
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors"><img src="https://img.shields.io/github/contributors/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=contributors" alt="GitHub contributors to Vanilla JS Projects Hub" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=license" alt="MIT License" /></a>
+</p>
 
-Every project in the hub is pure **HTML5**, **CSS3 / Tailwind**, and **ES6+ JavaScript**—no framework or build step is needed to run it.
-
----
-
-## 🎯 Purpose of This Hub
-
-1. **Learn by Building**: Explore real-world vanilla JavaScript projects ranging from beginner DOM widgets to intermediate stateful apps.
-2. **Learn Open Source**: Practice the complete GitHub open source workflow—forking, branching, coding to specification, submitting PRs, and participating in code reviews.
-
----
-
-## 🌐 The Hub Website
-
-The gallery site (home, leaderboard, and how-it-works pages) lives in [`web/`](./web) and is built with React Router, Vite, and TypeScript. It is a client-rendered SPA with prerendered HTML routes, deployed under `/vanilla-js-projects-hub/`.
-
-```bash
-cd web
-npm ci
-npm run dev
-```
-
-Running `npm run build` inside `web/` writes the prerendered pages to `web/build/client/vanilla-js-projects-hub/`. The GitHub Pages workflow assembles `_site/` from that output, the root `sitemap.xml`/`robots.txt`, and every project folder. Project contributors do not need to install or build `web/` to add a project.
+<p align="center">
+  <img src="assets/screenshots/Vanilla-JS-Project-Hub.gif" alt="Animated scroll through the Vanilla JS Projects Hub home page, showing the hero, navigation, project gallery, and footer" width="800" />
+</p>
 
 ---
 
-## 📂 Projects
+## What is this?
+
+Vanilla JS Projects Hub is a curated collection of self-contained browser projects and a gallery site that showcases them. Each project folder is built with **HTML5**, **CSS3**, and **ES6+ JavaScript**—no JavaScript framework and no build step—so you can open its `index.html` and start reading or experimenting immediately. The gallery in [`web/`](./web) is a separate React + Vite application that indexes the projects, tracks contributors, and explains the contribution workflow.
+
+It is for:
+
+- **Beginners** who want small, readable examples of DOM manipulation, events, storage, canvas, and browser APIs.
+- **Contributors** who want a focused repository to practice issues, forks, branches, pull requests, and code review.
+- **Experienced developers** looking for a lightweight place to polish ideas or mentor newer contributors.
+
+---
+
+## Features
+
+- **Self-contained project folders** — open any project's `index.html` directly; no install or build step is required.
+- **Progressive difficulty** — projects are marked Beginner, Intermediate, or Advanced and tagged with up to five topics.
+- **Gallery with search and filters** — browse, search, filter, and sort projects on the live site.
+- **Contributor leaderboard** — recognizes builders by authored projects, surviving lines of code, and commits, with all-time and last-30-day views.
+- **Transparent contribution workflow** — the How It Works page and `CONTRIBUTING.md` document project rules, validation, review expectations, and the path from pull request to live project card.
+- **Automated maintenance** — project metadata generates the project table in this README and `sitemap.xml`, while `scripts/validate.js` checks project structure and metadata locally.
+
+---
+
+## How It Works
+
+<p align="center">
+  <img src="assets/screenshots/how-it-works.png" alt="How It Works page explaining the hub's contribution flow, project rules, and review process" width="800" />
+</p>
+
+The [How It Works page](https://sarfarosh-0.github.io/vanilla-js-projects-hub/how-it-works/) walks through the full lifecycle. In short:
+
+1. **Find or create an issue.** Pick an open issue labelled `good first issue` or `help wanted`, or propose a new project. Issue claims expire after 7 days if no pull request is opened.
+2. **Fork and branch.** Fork the repository, clone your fork, and create a descriptive branch.
+3. **Build inside one project folder.** A new project needs `index.html`, `README.md` with a "What I learned" section, and `project.json`. Use relative paths and follow the technology, security, and accessibility rules.
+4. **Regenerate the project index.** If you added or changed `project.json`, run `node scripts/build-index.mts` and commit the updated README project table and `sitemap.xml`.
+5. **Validate locally.** Run `node scripts/validate.js` and check the project in a browser with no console errors.
+6. **Open a pull request.** Commit and push your branch, then open a PR against `main` using the pull request template (including the AI disclosure). A maintainer aims to review within 7 days.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the complete rules and workflow, or start with [first-contribution.md](./first-contribution.md) if you are new to Git and GitHub.
+
+---
+
+## Leaderboard
+
+<p align="center">
+  <img src="assets/screenshots/leaderboard.png" alt="Contributor leaderboard showing top contributors ranked by projects, lines of code, and commits" width="800" />
+</p>
+
+The [leaderboard](https://sarfarosh-0.github.io/vanilla-js-projects-hub/leaderboard/) rewards building projects. Only contributors with at least one authored project in the selected range appear. Rows are ordered by **projects** (descending), then **lines of code** (descending), then **commits** (descending), then **GitHub username A–Z** (case-insensitive).
+
+- **Projects:** A top-level folder with a valid `project.json`. Credit goes only to the `author` field (GitHub usernames are compared case-insensitively; `contributors` is ignored). A project's date is when its `project.json` was first added to the repository; renamed folders keep their original date.
+- **Lines of code:** Surviving, non-blank lines from `git blame` in tracked `.js`, `.html`, and `.css` files inside project folders. `*.min.js`, `*.min.css`, and anything under `vendor/` or `lib/` are excluded.
+- **Commits:** Non-merge commits touching a current project folder, mapped to GitHub logins through the GitHub API. Bots are excluded, commits without a login are skipped, and `Co-authored-by` lines are ignored.
+- **Last 30 days:** Applies the same rules to projects added, commits authored, and surviving lines authored in the last 30 days.
+- **Maintainer:** `Sarfarosh-0` is excluded from the ranking and shown separately with the same statistics.
+
+---
+
+## Projects
+
+Each project is self-contained and runs directly from its `index.html`. Browse the live gallery or open any project below.
 
 <!-- PROJECTS-TABLE-START -->
 
@@ -66,56 +115,108 @@ Running `npm run build` inside `web/` writes the prerendered pages to `web/build
 
 <!-- PROJECTS-TABLE-END -->
 
-> The project table above and [`sitemap.xml`](./sitemap.xml) are generated from each project's `project.json`. Run `node scripts/build-index.mts` after changing project metadata and commit both files. The hub website reads the same project data during its build.
+> The project table above and [`sitemap.xml`](./sitemap.xml) are generated from each project's `project.json`. Do not edit them by hand. Run `node scripts/build-index.mts` (Node.js 24+) after changing project metadata and commit the regenerated files. The gallery site reads the same project data during its build.
 
 ---
 
-## 🧗 Contribution Ladder
+## Tech Stack
 
-We welcome contributors of all experience levels! You can climb the ladder at your own pace:
+The repository has two separate layers with different stacks:
 
-- **Level 1 — Quick Fixes**: Fix typos, improve documentation, add accessibility tags, or submit screenshots.
-- **Level 2 — Enhancements**: Fix bugs, add responsive touches, or introduce new features to existing projects.
-- **Level 3 — New Project**: Build a brand-new vanilla JS project and add it to the hub!
+### Gallery website (`web/`)
 
-Check out our [Contributing Guide](CONTRIBUTING.md) and [First Contribution Guide](first-contribution.md) to get started!
+- **React 19** and **React Router 8** with **TypeScript**
+- **Vite 8** for development and production builds, with prerendered HTML routes
+- **Tailwind CSS 4** for styling
+- Deployed to **GitHub Pages** under `/vanilla-js-projects-hub/`
 
----
+See [`web/package.json`](./web/package.json) for the full dependency list and scripts.
 
-## 🏆 Leaderboard: How Ranking Works
+### Project folders
 
-The [leaderboard](https://sarfarosh-0.github.io/vanilla-js-projects-hub/leaderboard/) rewards building projects. Only contributors with at least one authored project in the selected range appear. Rows are ordered by **projects** (descending), then **lines of code** (descending), then **commits** (descending), then **GitHub username A–Z** (case-insensitive).
-
-- **Projects:** A top-level folder with a valid `project.json`. Credit goes only to the `author` field (GitHub usernames are compared case-insensitively; `contributors` is ignored). A project's date is when its `project.json` was first committed; renamed folders keep their original date.
-- **Lines of code:** Surviving, non-blank lines from `git blame` in tracked `.js`, `.html`, and `.css` files inside project folders. `*.min.js`, `*.min.css`, and anything under `vendor/` or `lib/` are excluded.
-- **Commits:** Non-merge commits touching a current project folder, mapped to GitHub logins through the GitHub API. Bots are excluded, commits without a login are skipped, and `Co-authored-by` lines are ignored.
-- **Last 30 days:** Applies the same rules to projects added, commits authored, and surviving lines authored in the last 30 days.
-- **Maintainer:** `Sarfarosh-0` is excluded from the ranking and shown separately with the same statistics.
+- **HTML5**, **CSS3**, and **vanilla JavaScript (ES6+)** with standard browser APIs
+- **No JavaScript framework, no build step, no `node_modules`** — each project opens directly from `index.html`
+- Optional approved CDN libraries only, such as Tailwind CSS, Chart.js, Google Fonts, and icon sets; see the rules in [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---
 
-## 🚀 Running Projects Locally
+## Running Locally
+
+### Prerequisites
+
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) **24 or newer** (used by the repository scripts and gallery build)
+- A modern browser
+
+Project folders need only a browser. Node.js is required for the gallery and repository tooling.
+
+### Run a project
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/Sarfarosh-0/vanilla-js-projects-hub.git
    cd vanilla-js-projects-hub
    ```
-2. Navigate into any project folder and open its `index.html` directly in your browser, or use a local dev server such as VS Code's Live Server.
-3. *Note for projects requiring an API key (e.g. Weather App):* Set your key in the project's designated JS placeholder constant before running.
+2. Open any project's `index.html` directly in your browser, or serve the folder with a local server such as VS Code Live Server.
+3. Projects that require an API key (for example, Weather App) read it from a placeholder constant in their JavaScript file. Replace the placeholder with your own key before running; never commit real keys.
+
+### Run the gallery website
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Other useful scripts from [`web/package.json`](./web/package.json):
+
+| Command | What it does |
+|:--|:--|
+| `npm run build` | Creates the production build and prerendered routes in `web/build/client/vanilla-js-projects-hub/` |
+| `npm run typecheck` | Generates route types and runs TypeScript checks |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs the Vitest test suite |
+| `npm run format:check` | Checks formatting with Prettier |
+
+Running `npm run build` inside `web/` writes the prerendered pages to `web/build/client/vanilla-js-projects-hub/`. The GitHub Pages workflow assembles `_site/` from that output, the root `sitemap.xml` and `robots.txt`, and every project folder. Project contributors do not need to install or build `web/` to add or improve a project.
+
+### Regenerate the project index
+
+From the repository root, after changing any `project.json`:
+
+```bash
+node scripts/build-index.mts
+node scripts/validate.js
+```
+
+The first command updates the project table in this README and `sitemap.xml`; the second validates project folders and metadata.
 
 ---
 
-## 👥 Contributors
+## Contributing
 
-Thanks goes to these wonderful people:
+Contributions of all sizes are welcome, and you can choose the level that fits your experience:
 
-<a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Sarfarosh-0/vanilla-js-projects-hub" alt="Contributors" />
-</a>
+- **Level 1 — Quick Fixes:** typos, documentation, accessibility attributes, or screenshots.
+- **Level 2 — Improvements:** bug fixes, responsive design, or small enhancements to existing projects.
+- **Level 3 — New Project:** a new self-contained vanilla JavaScript project.
+
+Read the [Contributing Guide](./CONTRIBUTING.md) for project rules, the `project.json` specification, review expectations, and the stale policy. If you are new to Git and GitHub, start with the [First Contribution Guide](./first-contribution.md). By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and all contributions are licensed under the MIT License.
+
+<p align="center">
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Sarfarosh-0/vanilla-js-projects-hub" alt="Contributors to Vanilla JS Projects Hub" />
+  </a>
+</p>
 
 ---
 
-## 📄 License
+## Maintainer
 
-This repository is licensed under the [MIT License](LICENSE).
+Maintained by [Sarfarosh-0](https://github.com/Sarfarosh-0). Reviews are best-effort, with a goal of reviewing pull requests within 7 days.
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
