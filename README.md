@@ -55,6 +55,22 @@ These core browser technologies power every standalone project folder. The galle
 
 ---
 
+## Leaderboard
+
+<p align="center">
+  <img src="assets/screenshots/leaderboard.png" alt="Contributor leaderboard showing top contributors ranked by projects, lines of code, and commits" width="800" />
+</p>
+
+The [leaderboard](https://sarfarosh-0.github.io/vanilla-js-projects-hub/leaderboard/) rewards building projects. Only contributors with at least one authored project in the selected range appear. Rows are ordered by **projects** (descending), then **lines of code** (descending), then **commits** (descending), then **GitHub username A–Z** (case-insensitive).
+
+- **Projects:** A top-level folder with a valid `project.json`. Credit goes only to the `author` field (GitHub usernames are compared case-insensitively; `contributors` is ignored). A project's date is when its `project.json` was first added to the repository; renamed folders keep their original date.
+- **Lines of code:** Surviving, non-blank lines from `git blame` in tracked `.js`, `.html`, and `.css` files inside project folders. `*.min.js`, `*.min.css`, and anything under `vendor/` or `lib/` are excluded.
+- **Commits:** Non-merge commits touching a current project folder, mapped to GitHub logins through the GitHub API. Bots are excluded, commits without a login are skipped, and `Co-authored-by` lines are ignored.
+- **Last 30 days:** Applies the same rules to projects added, commits authored, and surviving lines authored in the last 30 days.
+- **Maintainer:** `Sarfarosh-0` is excluded from the ranking and shown separately with the same statistics.
+
+---
+
 ## How It Works
 
 <p align="center">
@@ -71,22 +87,6 @@ The [How It Works page](https://sarfarosh-0.github.io/vanilla-js-projects-hub/ho
 6. **Open a pull request.** Commit and push your branch, then open a PR against `main` using the pull request template (including the AI disclosure). A maintainer aims to review within 7 days.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the complete rules and workflow, or start with [first-contribution.md](./first-contribution.md) if you are new to Git and GitHub.
-
----
-
-## Leaderboard
-
-<p align="center">
-  <img src="assets/screenshots/leaderboard.png" alt="Contributor leaderboard showing top contributors ranked by projects, lines of code, and commits" width="800" />
-</p>
-
-The [leaderboard](https://sarfarosh-0.github.io/vanilla-js-projects-hub/leaderboard/) rewards building projects. Only contributors with at least one authored project in the selected range appear. Rows are ordered by **projects** (descending), then **lines of code** (descending), then **commits** (descending), then **GitHub username A–Z** (case-insensitive).
-
-- **Projects:** A top-level folder with a valid `project.json`. Credit goes only to the `author` field (GitHub usernames are compared case-insensitively; `contributors` is ignored). A project's date is when its `project.json` was first added to the repository; renamed folders keep their original date.
-- **Lines of code:** Surviving, non-blank lines from `git blame` in tracked `.js`, `.html`, and `.css` files inside project folders. `*.min.js`, `*.min.css`, and anything under `vendor/` or `lib/` are excluded.
-- **Commits:** Non-merge commits touching a current project folder, mapped to GitHub logins through the GitHub API. Bots are excluded, commits without a login are skipped, and `Co-authored-by` lines are ignored.
-- **Last 30 days:** Applies the same rules to projects added, commits authored, and surviving lines authored in the last 30 days.
-- **Maintainer:** `Sarfarosh-0` is excluded from the ranking and shown separately with the same statistics.
 
 ---
 
