@@ -87,6 +87,7 @@ export function SiteFooter() {
               </a>
               <Link
                 to={{ pathname: "/", hash: "#projects" }}
+                viewTransition
                 className={buttonClasses({
                   variant: "secondary",
                   size: "lg",
@@ -103,6 +104,7 @@ export function SiteFooter() {
           <div className="min-w-0">
             <Link
               to={{ pathname: "/", hash: "#home" }}
+              viewTransition
               aria-label="Vanilla JS Projects Hub — home"
               className="inline-flex min-h-11 items-center gap-3 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
@@ -133,6 +135,7 @@ export function SiteFooter() {
                       {"to" in link ? (
                         <Link
                           to={link.to}
+                          viewTransition
                           aria-current={
                             (link.to === "/leaderboard" && isLeaderboard) ||
                             (link.to === "/how-it-works" && isHowItWorks)

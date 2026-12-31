@@ -786,6 +786,7 @@ export default function LeaderboardRoute() {
               project on the{" "}
               <Link
                 to="/"
+                viewTransition
                 className="font-medium text-accent underline underline-offset-2 hover:text-accent-hover"
               >
                 home page

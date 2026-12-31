@@ -311,6 +311,7 @@ export function SiteHeader() {
       <div className="relative z-10 mx-auto flex h-full w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px] items-center gap-3 lg:gap-4">
         <Link
           to={{ pathname: "/", hash: "#home" }}
+          viewTransition
           aria-label="Vanilla JS Projects Hub — home"
           data-brand
           onClick={() => handleHashClick("home")}
@@ -347,6 +348,7 @@ export function SiteHeader() {
                 <Link
                   key={item.key}
                   to={{ pathname: "/", hash: item.href.hash ?? "" }}
+                  viewTransition
                   className={className}
                   aria-current={active ? "location" : undefined}
                   onClick={() => handleHashClick(item.key as HomeSection)}
@@ -359,6 +361,7 @@ export function SiteHeader() {
               <Link
                 key={item.key}
                 to={item.href as string}
+                viewTransition
                 className={className}
                 aria-current={active ? "page" : undefined}
                 onClick={() => closeSheet(false)}
@@ -438,6 +441,7 @@ export function SiteHeader() {
                     <Link
                       key={item.key}
                       to={{ pathname: "/", hash: item.href.hash ?? "" }}
+                      viewTransition
                       className={className}
                       aria-current={active ? "location" : undefined}
                       onClick={() => handleHashClick(item.key as HomeSection)}
@@ -450,6 +454,7 @@ export function SiteHeader() {
                   <Link
                     key={item.key}
                     to={item.href as string}
+                    viewTransition
                     className={className}
                     aria-current={active ? "page" : undefined}
                     onClick={() => closeSheet(false)}
