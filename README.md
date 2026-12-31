@@ -16,16 +16,26 @@
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-4F46E5?style=for-the-badge&logo=git&logoColor=white&labelColor=1F2937" alt="Pull requests welcome" /></a>
 </p>
 
-| Explore | Build | Community |
-|:--:|:--:|:--:|
-| [What is this?](#what-is-this) | [Projects](#projects) | [Contributing](#contributing) |
-| [Features](#features) | [Tech Stack](#tech-stack) | [Contributors](#contributors) |
-| [Leaderboard](#leaderboard) | [Running Locally](#running-locally) | [Maintainer](#maintainer) |
-| [How It Works](#how-it-works) | [Live Site ↗](https://sarfarosh-0.github.io/vanilla-js-projects-hub/) | [License](#license) |
-
 <p align="center">
   <img src="assets/screenshots/Vanilla-JS-Project-Hub.gif" alt="Animated scroll through the Vanilla JS Projects Hub home page, showing the hero, navigation, project gallery, and footer" width="800" />
 </p>
+
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [What is this?](#what-is-this)
+- [Features](#features)
+- [Leaderboard](#leaderboard)
+- [How It Works](#how-it-works)
+- [Projects](#projects)
+- [Tech Stack](#tech-stack)
+- [Running Locally](#running-locally)
+- [Contributing](#contributing)
+- [Contributors](#contributors)
+- [Maintainer](#maintainer)
+- [License](#license)
+
+</details>
 
 ---
 
