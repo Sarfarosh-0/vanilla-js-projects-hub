@@ -58,7 +58,7 @@ export function ThemeToggle() {
 
   return (
     <button
-      className="inline-flex size-11 shrink-0 items-center justify-center rounded-control text-text-secondary transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+      className="group inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] border border-line bg-surface text-text-muted shadow-[0_1px_2px_rgb(9_9_11/0.06)] transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(.23,1,.32,1)] hover:bg-ghost-hover hover:text-text active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none motion-reduce:active:scale-100 [html[data-theme=dark]_&]:border-transparent [html[data-theme=dark]_&]:shadow-none"
       id="theme-toggle"
       type="button"
       aria-label={label}
@@ -66,9 +66,17 @@ export function ThemeToggle() {
       onClick={toggleTheme}
     >
       {isDark ? (
-        <Sun className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        <Sun
+          className="size-4 transition-transform duration-300 ease-[cubic-bezier(.2,0,0,1)] group-hover:rotate-45 group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
       ) : (
-        <Moon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        <Moon
+          className="size-4 transition-transform duration-300 ease-[cubic-bezier(.2,0,0,1)] group-hover:-rotate-12 group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
       )}
     </button>
   );

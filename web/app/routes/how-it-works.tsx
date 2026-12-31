@@ -14,6 +14,10 @@ import {
   KeyRound,
   Users,
 } from "lucide-react";
+import BranchedMenu, {
+  type BranchedMenuChild,
+  type BranchedMenuItem,
+} from "../components/reactbits/Micro/BranchedMenu/BranchedMenu";
 import { ButtonLink } from "../components/ui/Button";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import { REPO_URL } from "../lib/base";
@@ -409,6 +413,27 @@ const REVIEW_TIMELINE = [
 const NUMBER_SQUARE =
   "relative z-10 flex size-8 items-center justify-center rounded-control border border-line bg-surface-muted font-mono text-caption leading-none font-medium text-text-secondary tabular-nums";
 
+function tocMenuChild(id: string): BranchedMenuChild {
+  const label = HIW_TOC_ITEMS.find((item) => item.id === id)?.label ?? id;
+  return { value: id, label, href: `#${id}` };
+}
+
+// Branch groups mirror the documentation order but keep related sections together.
+const TOC_MENU_ITEMS: BranchedMenuItem[] = [
+  {
+    label: "Start here",
+    children: ["intro", "overview"].map(tocMenuChild),
+  },
+  {
+    label: "Contribute",
+    children: ["flow", "ladder", "structure", "rules"].map(tocMenuChild),
+  },
+  {
+    label: "Behind the scenes",
+    children: ["automation", "review", "why", "faq"].map(tocMenuChild),
+  },
+];
+
 export default function HowItWorksRoute() {
   const [activeId, setActiveId] = useState("");
   const currentIdRef = useRef("");
@@ -448,9 +473,12 @@ export default function HowItWorksRoute() {
     return undefined;
   }, []);
 
-  const handleTocClick = (id: string, event: MouseEvent<HTMLAnchorElement>) => {
+  const handleTocClick = (
+    id: string,
+    event?: MouseEvent<HTMLAnchorElement>,
+  ) => {
     setActiveId(id);
-    const details = event.currentTarget.closest("details");
+    const details = event?.currentTarget.closest("details");
     if (details) details.open = false;
   };
 
@@ -538,13 +566,26 @@ export default function HowItWorksRoute() {
           </div>
         </header>
 
-        <div className="mt-10 lg:mx-auto lg:mt-14 lg:grid lg:max-w-[1056px] lg:grid-cols-[232px_minmax(0,760px)] lg:gap-16">
+        <div className="mt-10 lg:mx-auto lg:mt-14 lg:grid lg:max-w-[1064px] lg:grid-cols-[256px_minmax(0,760px)] lg:gap-12">
           <aside className="hidden lg:block">
-            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
+            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <p className={EYEBROW}>On this page</p>
-              <nav className="mt-3" aria-label="Table of contents">
-                <TocLinks activeId={activeId} onNavigate={handleTocClick} />
-              </nav>
+              <BranchedMenu
+                items={TOC_MENU_ITEMS}
+                active={activeId}
+                defaultOpen={[0, 1, 2]}
+                ariaLabel="Table of contents"
+                className="mt-3"
+                color="var(--text)"
+                accentColor="var(--accent)"
+                lineColor="var(--line-strong)"
+                width={256}
+                rowHeight={36}
+                indent={32}
+                trunk={12}
+                fontSize={14}
+                onSelect={(value) => handleTocClick(value)}
+              />
             </div>
           </aside>
 

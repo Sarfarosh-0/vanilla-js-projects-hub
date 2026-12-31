@@ -19,6 +19,35 @@ export function scrollToHash(hash: string): boolean {
   return true;
 }
 
+/** Move focus to the project search field, scrolling it into view if needed. */
+export function focusProjectSearch(): void {
+  const started = performance.now();
+  const attempt = () => {
+    const input = document.getElementById("project-search");
+    if (
+      input instanceof HTMLInputElement &&
+      input.getClientRects().length > 0
+    ) {
+      const rect = input.getBoundingClientRect();
+      if (rect.top < 96 || rect.bottom > window.innerHeight - 24) {
+        input.scrollIntoView({
+          block: "center",
+          behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
+      }
+      input.focus({ preventScroll: true });
+      return;
+    }
+    if (performance.now() - started < 2500) {
+      window.requestAnimationFrame(attempt);
+    }
+  };
+  window.requestAnimationFrame(attempt);
+}
+
 /** Keep hash links working after client-side route transitions. */
 export function useHashScroll(): void {
   const location = useLocation();

@@ -103,6 +103,7 @@ export function ContributionSection() {
             />
           </a>
           <Link
+            viewTransition
             className={buttonClasses({
               variant: "secondary",
               size: "lg",

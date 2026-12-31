@@ -12,6 +12,7 @@ export function NotFoundScreen() {
     >
       <Link
         to="/"
+        viewTransition
         className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
       >
         <ArrowLeft
@@ -23,6 +24,7 @@ export function NotFoundScreen() {
       </Link>
       <Link
         to="/#projects"
+        viewTransition
         className={buttonClasses({
           variant: "secondary",
           size: "lg",
@@ -56,6 +58,7 @@ export function ErrorScreen() {
       </Button>
       <Link
         to="/"
+        viewTransition
         className={buttonClasses({
           variant: "secondary",
           size: "lg",
