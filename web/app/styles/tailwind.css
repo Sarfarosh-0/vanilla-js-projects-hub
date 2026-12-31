@@ -236,15 +236,6 @@
     background: var(--selection);
   }
 
-  @keyframes hero-band-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
   @keyframes sheet-fade {
     from {
       opacity: 0;

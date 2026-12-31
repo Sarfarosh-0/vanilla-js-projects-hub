@@ -1,25 +1,13 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { ArrowDown, ArrowRight, Github, Pause, Play } from "lucide-react";
 import { useAfterFirstPaint } from "../../hooks/useAfterFirstPaint";
 import { useIsDesktop, useReducedMotion } from "../../hooks/useMediaQuery";
 import { useTheme } from "../../hooks/useTheme";
 import { REPO_URL, withBase } from "../../lib/base";
 import { cx } from "../../lib/cx";
-import CircularCarousel, {
-  type CircularCarouselItem,
-} from "../reactbits/Components/CircularCarousel/CircularCarousel";
-import {
-  ChromaGrid,
-  type ChromaItem,
-} from "../reactbits/Components/ChromaGrid/ChromaGrid";
+import DriftWall, {
+  type DriftWallItem,
+} from "../reactbits/Components/DriftWall/DriftWall";
 import { buttonClasses } from "../ui/Button";
 
 interface HeroProject {
@@ -59,9 +47,6 @@ export function Hero({ count, projects }: HeroProps) {
 
   const [warpState, setWarpState] = useState<WarpState | null>(null);
   const [playing, setPlaying] = useState(true);
-  const [pageVisible, setPageVisible] = useState(true);
-  const [bandVisible, setBandVisible] = useState(true);
-  const bandRef = useRef<HTMLDivElement>(null);
 
   const webglAllowed = afterFirstPaint && isDesktop && !reducedMotion;
   // A ready state only applies to the current WebGL eligibility generation,
@@ -72,7 +57,6 @@ export function Hero({ count, projects }: HeroProps) {
     warpState?.key === warpKey && warpState.status === "failed";
   const heroTextColor = theme === "dark" ? "#fafafa" : "#18181b";
   const canPlay = playing && !reducedMotion;
-  const bandRunning = canPlay && bandVisible && pageVisible;
 
   const handleWarpReady = useCallback(
     () => setWarpState({ key: warpKey, status: "ready" }),
@@ -83,43 +67,11 @@ export function Hero({ count, projects }: HeroProps) {
     [warpKey],
   );
 
-  // Pause the thumbnail band when the tab is hidden.
-  useEffect(() => {
-    const update = () => setPageVisible(!document.hidden);
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
-
-  // Pause the thumbnail band while it is offscreen.
-  useEffect(() => {
-    const node = bandRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setBandVisible(entry.isIntersecting),
-      { rootMargin: "120px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const carouselItems = useMemo<CircularCarouselItem[]>(
-    () =>
-      projects.map((project) => ({
-        src: withBase(project.thumbnail),
-        alt: project.name,
-        title: project.name,
-      })),
-    [projects],
-  );
-
-  const bandItems = useMemo<ChromaItem[]>(
+  const wallItems = useMemo<DriftWallItem[]>(
     () =>
       projects.map((project) => ({
         image: withBase(project.thumbnail),
-        alt: "",
-        accent: "#6366f1",
+        title: project.name,
       })),
     [projects],
   );
@@ -128,11 +80,6 @@ export function Hero({ count, projects }: HeroProps) {
     theme === "dark"
       ? ["#a1a1aa", "#818cf8", "#6366f1", "#d4d4d8"]
       : ["#71717a", "#4f46e5", "#6366f1", "#a1a1aa"];
-
-  const bandDuration = Math.max(42, projects.length * 2.2);
-  // Each copy is n cards plus the gaps between them; the trailing gap is
-  // padding so both loop copies have identical width.
-  const bandCopyWidth = `calc(${projects.length} * var(--band-card) + (${projects.length} - 1) * var(--band-gap))`;
 
   return (
     <section
@@ -286,7 +233,7 @@ export function Hero({ count, projects }: HeroProps) {
         <div className="mt-[clamp(40px,2rem+3vw,64px)]">
           <div className="flex items-center justify-between gap-4">
             <p className="font-mono text-eyebrow leading-[1.3] font-medium tracking-[0.08em] text-text-muted uppercase">
-              Project previews
+              Project wall
             </p>
             <button
               type="button"
@@ -296,8 +243,8 @@ export function Hero({ count, projects }: HeroProps) {
                 reducedMotion
                   ? "Autoplay is disabled because reduced motion is enabled"
                   : canPlay
-                    ? "Pause project preview animations"
-                    : "Play project preview animations"
+                    ? "Pause project wall animation"
+                    : "Play project wall animation"
               }
               className="inline-flex min-h-11 items-center gap-2 rounded-control border border-secondary-border bg-secondary-bg px-3 text-label leading-[1.3] font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
             >
@@ -323,73 +270,30 @@ export function Hero({ count, projects }: HeroProps) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,var(--dot-grid)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]"
             />
-            <div className="relative h-[clamp(300px,42vw,460px)]">
-              <CircularCarousel
-                items={carouselItems}
-                preset="cylinder"
-                intro={reducedMotion ? "none" : "rise"}
-                cardWidth={isDesktop ? 220 : 160}
-                aspectRatio={4 / 3}
-                gap={24}
-                autoplay={bandRunning ? "drift" : "off"}
-                speed={12}
-                draggable
-                pauseOnHover
-                cornerRadius={10}
-                depthFade={0.55}
-                innerShade={0.6}
-                fadeColor={theme === "dark" ? "#151517" : "#ffffff"}
-                captions={false}
-                ariaLabel="Project previews"
+            <div className="relative h-[clamp(320px,44vw,500px)]">
+              <DriftWall
+                items={wallItems}
+                columns={isDesktop ? 5 : 4}
+                tileWidth={isDesktop ? 198 : 138}
+                tileHeight={isDesktop ? 132 : 92}
+                gap={isDesktop ? 18 : 12}
+                radius={12}
+                tilt={16}
+                turn={-14}
+                perspective={1100}
+                depth={100}
+                speed={36}
+                direction="up"
+                variance={0.45}
+                parallax={0.6}
+                lift={48}
+                fade={0.62}
+                dim={0.6}
+                grayscale
+                overlayColor="#101012"
+                paused={!playing}
+                decorative
               />
-            </div>
-          </div>
-
-          <div
-            ref={bandRef}
-            aria-hidden="true"
-            className="relative mt-4 overflow-hidden [--band-card:140px] [--band-gap:12px] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] md:[--band-card:168px]"
-          >
-            <div
-              className="flex w-max"
-              style={{
-                animation: reducedMotion
-                  ? "none"
-                  : `hero-band-scroll ${bandDuration}s linear infinite`,
-                animationPlayState: bandRunning ? "running" : "paused",
-              }}
-            >
-              {[0, 1].map((copy) => (
-                <div
-                  key={copy}
-                  className="shrink-0"
-                  style={{
-                    width: bandCopyWidth,
-                    paddingRight: "var(--band-gap)",
-                  }}
-                >
-                  <ChromaGrid
-                    items={bandItems}
-                    columns={projects.length}
-                    minCardWidth={120}
-                    gap={12}
-                    radius={220}
-                    softness={0.55}
-                    damping={0.45}
-                    fadeOut={0.6}
-                    grayscale={1}
-                    dim={0.1}
-                    glow={0.45}
-                    borderGlow={0.6}
-                    reveal="card"
-                    aspectRatio="4 / 3"
-                    cardRadius={10}
-                    showInfo={false}
-                    frame={false}
-                    theme={theme}
-                  />
-                </div>
-              ))}
             </div>
           </div>
         </div>
