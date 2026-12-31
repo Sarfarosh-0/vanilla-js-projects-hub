@@ -2,14 +2,16 @@
 
 <p align="center">
   <strong>Practical, open-source JavaScript projects for learning, building, and contributing.</strong><br />
-  <a href="https://sarfarosh-0.github.io/vanilla-js-projects-hub/"><strong>Browse the live hub →</strong></a>
+  <a href="https://sarfarosh-0.github.io/vanilla-js-projects-hub/">
+    <img src="https://img.shields.io/badge/Live_Site-Visit_the_Hub-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1F2937" alt="Visit the Vanilla JS Projects Hub live site" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/stargazers"><img src="https://img.shields.io/github/stars/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=stars" alt="GitHub stars for Vanilla JS Projects Hub" /></a>
-  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/forks"><img src="https://img.shields.io/github/forks/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=forks" alt="GitHub forks of Vanilla JS Projects Hub" /></a>
-  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors"><img src="https://img.shields.io/github/contributors/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=contributors" alt="GitHub contributors to Vanilla JS Projects Hub" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Sarfarosh-0/vanilla-js-projects-hub?style=flat-square&label=license" alt="MIT License" /></a>
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/stargazers"><img src="https://img.shields.io/github/stars/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=github&logoColor=white&label=Stars&color=F59E0B&labelColor=1F2937" alt="GitHub stars for Vanilla JS Projects Hub" /></a>
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/forks"><img src="https://img.shields.io/github/forks/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=git&logoColor=white&label=Forks&color=2563EB&labelColor=1F2937" alt="Forks" /></a>
+  <a href="https://github.com/Sarfarosh-0/vanilla-js-projects-hub/graphs/contributors"><img src="https://img.shields.io/github/contributors/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=github&label=Contributors&color=059669&labelColor=1F2937" alt="Contributors" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Sarfarosh-0/vanilla-js-projects-hub?style=for-the-badge&logo=opensourceinitiative&logoColor=white&label=License&color=7C3AED&labelColor=1F2937" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -27,6 +29,18 @@ It is for:
 - **Beginners** who want small, readable examples of DOM manipulation, events, storage, canvas, and browser APIs.
 - **Contributors** who want a focused repository to practice issues, forks, branches, pull requests, and code review.
 - **Experienced developers** looking for a lightweight place to polish ideas or mentor newer contributors.
+
+---
+
+## Technologies Used
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-C2410C?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
+
+These core browser technologies power every standalone project folder. The gallery site in [`web/`](./web) is built separately—see [Tech Stack](#tech-stack) for the full breakdown.
 
 ---
 
@@ -137,6 +151,18 @@ See [`web/package.json`](./web/package.json) for the full dependency list and sc
 - **HTML5**, **CSS3**, and **vanilla JavaScript (ES6+)** with standard browser APIs
 - **No JavaScript framework, no build step, no `node_modules`** — each project opens directly from `index.html`
 - Optional approved CDN libraries only, such as Tailwind CSS, Chart.js, Google Fonts, and icon sets; see the rules in [CONTRIBUTING.md](./CONTRIBUTING.md)
+
+---
+
+## Built Using
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-C2410C?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
+
+Every project folder is built using these browser-native technologies, with no JavaScript framework or build step required.
 
 ---
 
