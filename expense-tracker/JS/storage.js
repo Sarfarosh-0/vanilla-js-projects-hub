@@ -70,8 +70,20 @@ function addTransaction(e, forcedType) {
 }
 
 
+function reportStorageError(action) {
+  alert(
+    `Could not ${action} because browser storage is unavailable or full. Your changes will be lost when you reload the page.`,
+  );
+}
+
 function saveTransactions() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    return true;
+  } catch (error) {
+    reportStorageError("save your transactions");
+    return false;
+  }
 }
 
 document
@@ -79,7 +91,11 @@ document
   .addEventListener("click", deleteAllData);
 
 function deleteAllData() {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    reportStorageError("clear your saved data");
+  }
   transactions = [];
   renderAllTransactions();
   clearAllTotals();
