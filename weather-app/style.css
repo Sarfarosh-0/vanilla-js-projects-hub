@@ -828,7 +828,7 @@
     content: var(--tw-content);
   }
   .after\:content-\[\'_km\/h\'\]::after {
-    --tw-content: ' km/h';
+    --tw-content: ' m/s';
     content: var(--tw-content);
   }
   .after\:content-\[\'_°C\'\]::after {
