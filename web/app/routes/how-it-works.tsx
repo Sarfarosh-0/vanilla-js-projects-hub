@@ -568,7 +568,7 @@ export default function HowItWorksRoute() {
 
         <div className="mt-10 lg:mx-auto lg:mt-14 lg:grid lg:max-w-[1064px] lg:grid-cols-[256px_minmax(0,760px)] lg:gap-12">
           <aside className="hidden lg:block">
-            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-4">
+            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <p className={EYEBROW}>On this page</p>
               <BranchedMenu
                 items={TOC_MENU_ITEMS}
