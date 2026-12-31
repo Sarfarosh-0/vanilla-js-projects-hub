@@ -1,7 +1,8 @@
 <h1 align="center">Vanilla JS Projects Hub</h1>
 
 <p align="center">
-  <strong>Practical, open-source JavaScript projects for learning, building, and contributing.</strong><br />
+  An open-source collection of vanilla JavaScript projects that run directly in the browser.<br />
+  Explore the gallery, open any project to learn from its code, and contribute your own.<br />
   <a href="https://sarfarosh-0.github.io/vanilla-js-projects-hub/">
     <img src="https://img.shields.io/badge/Live_Site-Visit_the_Hub-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1F2937" alt="Visit the Vanilla JS Projects Hub live site" />
   </a>
