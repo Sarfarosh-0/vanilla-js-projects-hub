@@ -16,19 +16,12 @@
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-4F46E5?style=for-the-badge&logo=git&logoColor=white&labelColor=1F2937" alt="Pull requests welcome" /></a>
 </p>
 
-<p align="center">
-  <a href="#what-is-this">What is this?</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#leaderboard">Leaderboard</a> ·
-  <a href="#how-it-works">How It Works</a> ·<br />
-  <a href="#projects">Projects</a> ·
-  <a href="#tech-stack">Tech Stack</a> ·
-  <a href="#running-locally">Running Locally</a> ·
-  <a href="#contributing">Contributing</a> ·<br />
-  <a href="#contributors">Contributors</a> ·
-  <a href="#maintainer">Maintainer</a> ·
-  <a href="#license">License</a>
-</p>
+| Explore | Build | Community |
+|:--:|:--:|:--:|
+| [What is this?](#what-is-this) | [Projects](#projects) | [Contributing](#contributing) |
+| [Features](#features) | [Tech Stack](#tech-stack) | [Contributors](#contributors) |
+| [Leaderboard](#leaderboard) | [Running Locally](#running-locally) | [Maintainer](#maintainer) |
+| [How It Works](#how-it-works) | [Live Site ↗](https://sarfarosh-0.github.io/vanilla-js-projects-hub/) | [License](#license) |
 
 <p align="center">
   <img src="assets/screenshots/Vanilla-JS-Project-Hub.gif" alt="Animated scroll through the Vanilla JS Projects Hub home page, showing the hero, navigation, project gallery, and footer" width="800" />
