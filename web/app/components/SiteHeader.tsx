@@ -383,7 +383,7 @@ export function SiteHeader() {
             rel="noopener noreferrer"
             className={buttonClasses({
               variant: "primary",
-              className: "hidden lg:inline-flex",
+              className: "max-lg:hidden",
             })}
           >
             Contribute
