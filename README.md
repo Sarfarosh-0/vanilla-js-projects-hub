@@ -231,7 +231,26 @@ Read the [Contributing Guide](./CONTRIBUTING.md) for project rules, the `project
 
 ## Maintainer
 
-Maintained by [Sarfarosh-0](https://github.com/Sarfarosh-0). Reviews are best-effort, with a goal of reviewing pull requests within 7 days.
+<p align="center">
+  <a href="https://github.com/Sarfarosh-0">
+    <img src="https://github.com/Sarfarosh-0.png?size=160" alt="Sarfarosh-0 GitHub avatar" width="120" height="120" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>Sarfarosh Alam</strong> · <a href="https://github.com/Sarfarosh-0">@Sarfarosh-0</a><br />
+  Maintainer of Vanilla JS Projects Hub
+</p>
+
+<p align="center">
+  <a href="https://github.com/Sarfarosh-0"><img src="https://img.shields.io/badge/GitHub-Sarfarosh--0-181717?style=for-the-badge&logo=github&logoColor=white" alt="Sarfarosh-0 on GitHub" /></a>
+  <a href="https://github.com/Sarfarosh-0?tab=followers"><img src="https://img.shields.io/github/followers/Sarfarosh-0?style=for-the-badge&logo=github&label=Followers&color=4F46E5&labelColor=1F2937" alt="GitHub followers of Sarfarosh-0" /></a>
+  <img src="https://img.shields.io/badge/Review_Goal-7_Days-2563EB?style=for-the-badge&logo=git&logoColor=white" alt="Review goal: 7 days" />
+</p>
+
+<p align="center">
+  Reviews are best-effort, with a goal of reviewing pull requests within 7 days.
+</p>
 
 ---
 
