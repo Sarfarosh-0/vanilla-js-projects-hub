@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import {
   applyThemeToDocument,
@@ -48,10 +48,6 @@ export function ThemeToggle() {
   );
   const isDark = theme === "dark";
   const label = isDark ? "Switch to light theme" : "Switch to dark theme";
-
-  useEffect(() => {
-    applyThemeToDocument(theme);
-  }, [theme]);
 
   const toggleTheme = () => {
     const next: Theme = getDocumentTheme() === "dark" ? "light" : "dark";
