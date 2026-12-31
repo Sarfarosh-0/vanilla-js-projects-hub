@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { Github, Menu, Search, X } from "lucide-react";
+import { Github, Menu, X } from "lucide-react";
 import { useStarCount } from "../hooks/useGitHubStats";
 import { useTheme } from "../hooks/useTheme";
 import { REPO_URL } from "../lib/base";
@@ -455,32 +455,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            aria-label="Search projects"
-            title="Search projects"
-            aria-keyshortcuts="/"
-            onClick={handleSearchClick}
-            className={cx(
-              HEADER_CONTROL,
-              "group w-9 gap-2 px-0 text-text-muted hover:text-text xl:w-[248px] xl:justify-start xl:px-3.5",
-            )}
-          >
-            <Search
-              className="size-4 shrink-0"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <span className="hidden min-w-0 flex-1 truncate text-left text-xs font-normal text-text-muted xl:inline">
-              Search projects
-            </span>
-            <kbd
-              aria-hidden="true"
-              className="hidden size-5 shrink-0 place-items-center rounded-[5px] border border-line bg-bg font-mono text-[11px] leading-none font-medium text-text-muted xl:grid [html[data-theme=dark]_&]:border-transparent"
-            >
-              /
-            </kbd>
-          </button>
           <GlareHover
             className="max-lg:hidden rounded-[11px]"
             style={{ borderWidth: 0 }}
