@@ -41,7 +41,7 @@ export function Sheet({
       <summary
         aria-label={triggerLabel}
         aria-controls={panelId}
-        className="flex size-11 cursor-pointer list-none items-center justify-center rounded-control text-text transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-ghost-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"
+        className="flex size-9 cursor-pointer list-none items-center justify-center rounded-[11px] border border-line bg-surface text-text-muted shadow-[0_1px_2px_rgb(9_9_11/0.06)] transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(.23,1,.32,1)] hover:bg-ghost-hover hover:text-text active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none motion-reduce:active:scale-100 [html[data-theme=dark]_&]:border-transparent [html[data-theme=dark]_&]:shadow-none [&::-webkit-details-marker]:hidden"
       >
         {trigger}
       </summary>

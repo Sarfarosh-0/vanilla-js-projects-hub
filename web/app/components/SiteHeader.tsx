@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
-import { Github, Menu, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { Github, Menu, Search, X } from "lucide-react";
 import { useStarCount } from "../hooks/useGitHubStats";
 import { useTheme } from "../hooks/useTheme";
 import { REPO_URL } from "../lib/base";
 import { cx } from "../lib/cx";
-import { scrollToHash } from "../lib/navigation";
+import { focusProjectSearch, scrollToHash } from "../lib/navigation";
 import GlareHover from "./reactbits/Animations/GlareHover/GlareHover";
 import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,6 +14,14 @@ import { Sheet } from "./ui/Sheet";
 
 const STAR_ICON_CLASS =
   "size-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(.2,0,0,1)] group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100";
+
+// Shared pill surface for the React Bits-style header controls.
+const PILL_SURFACE =
+  "rounded-[11px] border border-line bg-surface shadow-[0_1px_2px_rgb(9_9_11/0.06)] transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(.23,1,.32,1)] hover:bg-ghost-hover active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none motion-reduce:active:scale-100 [html[data-theme=dark]_&]:border-transparent [html[data-theme=dark]_&]:shadow-none";
+const HEADER_CONTROL = cx(
+  "inline-flex h-9 shrink-0 items-center justify-center text-[13px] leading-none font-medium",
+  PILL_SURFACE,
+);
 
 type HomeSection = "home" | "projects";
 
@@ -66,7 +74,7 @@ function StarLink({
         }
         title="Star on GitHub"
         onClick={onNavigate}
-        className="group inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control border border-secondary-border bg-secondary-bg px-2.5 text-caption font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className={cx(HEADER_CONTROL, "group gap-1.5 px-2.5 text-text")}
       >
         <Github
           className={STAR_ICON_CLASS}
@@ -74,10 +82,52 @@ function StarLink({
           aria-hidden="true"
         />
         {loaded && count !== null ? (
-          <span className="font-mono text-[0.75rem] leading-none tabular-nums">
+          <span className="hidden font-mono text-xs leading-none tabular-nums min-[480px]:inline">
             {formatCount(count)}
           </span>
         ) : null}
+      </a>
+    );
+  }
+
+  if (fullWidth) {
+    return (
+      <a
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onNavigate}
+        className={cx(
+          "group inline-flex h-11 w-full items-center justify-center gap-2 px-3 text-label leading-[1.3] font-medium text-text",
+          PILL_SURFACE,
+        )}
+      >
+        <Github
+          className={STAR_ICON_CLASS}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+        {loaded ? (
+          count !== null ? (
+            <>
+              <span>Star</span>
+              <span className="font-mono text-[0.8125rem] leading-none tabular-nums">
+                {formatCount(count)}
+              </span>
+            </>
+          ) : (
+            <span>Star on GitHub</span>
+          )
+        ) : (
+          <>
+            <span>Star on GitHub</span>
+            <span
+              className="inline-block h-3 w-6 rounded bg-surface-muted"
+              aria-hidden="true"
+            />
+            <span className="sr-only">Loading GitHub stars</span>
+          </>
+        )}
       </a>
     );
   }
@@ -87,44 +137,38 @@ function StarLink({
       href={REPO_URL}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={
+        hasCount
+          ? `Star on GitHub, ${formatCount(count ?? 0)} stars`
+          : "Star on GitHub"
+      }
+      title="Star on GitHub"
       onClick={onNavigate}
-      className={cx(
-        "group inline-flex h-11 items-center justify-center gap-2 rounded-control border border-secondary-border bg-secondary-bg px-3 text-label leading-[1.3] font-medium text-secondary-fg transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-        fullWidth ? "w-full" : "min-w-[136px]",
-      )}
+      className={cx(HEADER_CONTROL, "group gap-1.5 px-2.5 text-text")}
     >
       <Github
         className={STAR_ICON_CLASS}
         strokeWidth={1.75}
         aria-hidden="true"
       />
-      {loaded ? (
-        count !== null ? (
-          <>
-            <span>Star</span>
-            <span className="font-mono text-[0.8125rem] leading-none tabular-nums">
-              {formatCount(count)}
-            </span>
-          </>
-        ) : (
-          <span>Star on GitHub</span>
-        )
-      ) : (
-        <>
-          <span>Star</span>
-          <span
-            className="inline-block h-3 w-6 rounded bg-surface-muted"
-            aria-hidden="true"
-          />
-          <span className="sr-only">Loading GitHub stars</span>
-        </>
+      {loaded && count !== null ? (
+        <span className="font-mono text-xs leading-none tabular-nums">
+          {formatCount(count)}
+        </span>
+      ) : loaded ? null : (
+        <span
+          className="inline-block h-3 w-6 rounded bg-surface-muted"
+          aria-hidden="true"
+        />
       )}
+      {!loaded ? <span className="sr-only">Loading GitHub stars</span> : null}
     </a>
   );
 }
 
 export function SiteHeader() {
   const location = useLocation();
+  const navigate = useNavigate();
   const theme = useTheme();
   const pathname = normalizePath(location.pathname);
   const isHome = pathname === "/" || pathname === "";
@@ -295,6 +339,39 @@ export function SiteHeader() {
     }
   };
 
+  const handleSearchClick = useCallback(() => {
+    closeSheet(false);
+    if (!isHome) navigate({ pathname: "/", hash: "#projects" });
+    focusProjectSearch();
+  }, [closeSheet, isHome, navigate]);
+
+  // Outside the home page "/" jumps to the project search from anywhere.
+  useEffect(() => {
+    if (isHome) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const mobileMenu = document.getElementById("mobile-nav-sheet");
+      if (mobileMenu?.closest("details")?.open) return;
+      event.preventDefault();
+      handleSearchClick();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isHome, handleSearchClick]);
+
   const isActive = (key: (typeof NAV_LINKS)[number]["key"]): boolean => {
     if (key === "home") return isHome && activeSection === "home";
     if (key === "projects") return isHome && activeSection === "projects";
@@ -310,21 +387,21 @@ export function SiteHeader() {
       <div
         aria-hidden="true"
         className={cx(
-          "absolute inset-0 border-b border-line bg-bg/85 backdrop-blur-md transition-opacity duration-[180ms] ease-[cubic-bezier(.2,0,0,1)] supports-[not(backdrop-filter:blur(0))]:bg-bg",
+          "absolute inset-0 border-b border-line bg-bg/85 backdrop-blur-xl transition-opacity duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] supports-[not(backdrop-filter:blur(0))]:bg-bg",
           headerSurface,
         )}
       />
-      <div className="relative z-10 mx-auto flex h-full w-[calc(100%-2*clamp(16px,0.5rem+2vw,32px))] max-w-[1200px] items-center gap-3 lg:gap-4">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1400px] items-center gap-3 px-5 sm:px-8">
         <Link
           to={{ pathname: "/", hash: "#home" }}
           viewTransition
           aria-label="Vanilla JS Projects Hub — home"
           data-brand
           onClick={() => handleHashClick("home")}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring lg:gap-3"
+          className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-[11px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <BrandMark className="size-7 lg:size-8" />
-          <span className="font-sans text-[0.9375rem] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap text-text lg:text-base">
+          <BrandMark className="size-7" />
+          <span className="font-sans text-base leading-none font-semibold tracking-[-0.02em] whitespace-nowrap text-text">
             Vanilla JS
             <span className="hidden min-[400px]:inline"> Projects Hub</span>
           </span>
@@ -332,22 +409,21 @@ export function SiteHeader() {
 
         <span
           aria-hidden="true"
-          className="hidden text-xl leading-none font-normal text-text-muted lg:inline"
+          className="mx-2 ml-[18px] hidden text-[18px] leading-none font-light text-text select-none lg:inline"
         >
           /
         </span>
 
-        <nav
-          aria-label="Primary"
-          className="hidden h-full items-stretch lg:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((item) => {
             const active = isActive(item.key);
             const className = cx(
-              "relative flex h-full items-center px-3 text-label leading-[1.3] font-medium transition-colors duration-[120ms] ease-[cubic-bezier(.2,0,0,1)] hover:text-text",
+              "inline-flex h-9 items-center rounded-[11px] px-3 text-[13px] leading-none font-medium tracking-[-0.01em] transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(.23,1,.32,1)] active:scale-[.96] motion-reduce:transition-none motion-reduce:active:scale-100",
               active
-                ? "text-text after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent after:content-['']"
-                : "text-text-secondary",
+                ? cx(
+                    "bg-surface-muted text-text shadow-[0_1px_2px_rgb(9_9_11/0.06)] [html[data-theme=dark]_&]:bg-surface [html[data-theme=dark]_&]:shadow-none",
+                  )
+                : "text-text-muted hover:bg-ghost-hover hover:text-text",
             );
             if (item.key === "home" || item.key === "projects") {
               return (
@@ -378,18 +454,37 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5 lg:gap-2">
-          <div className="hidden lg:block">
-            <StarLink includeFullStats={isHome} />
-          </div>
-          <div className="lg:hidden">
-            <StarLink includeFullStats={isHome} compact />
-          </div>
-          <ThemeToggle />
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            aria-label="Search projects"
+            title="Search projects"
+            aria-keyshortcuts="/"
+            onClick={handleSearchClick}
+            className={cx(
+              HEADER_CONTROL,
+              "group w-9 gap-2 px-0 text-text-muted hover:text-text xl:w-[248px] xl:justify-start xl:px-3.5",
+            )}
+          >
+            <Search
+              className="size-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="hidden min-w-0 flex-1 truncate text-left text-xs font-normal text-text-muted xl:inline">
+              Search projects
+            </span>
+            <kbd
+              aria-hidden="true"
+              className="hidden size-5 shrink-0 place-items-center rounded-[5px] border border-line bg-bg font-mono text-[11px] leading-none font-medium text-text-muted xl:grid [html[data-theme=dark]_&]:border-transparent"
+            >
+              /
+            </kbd>
+          </button>
           <GlareHover
-            className="max-lg:hidden rounded-control"
+            className="max-lg:hidden rounded-[11px]"
             style={{ borderWidth: 0 }}
-            borderRadius="8px"
+            borderRadius="11px"
             glareColor={theme === "dark" ? "#0b0b0c" : "#ffffff"}
             glareOpacity={0.34}
             glareSize={42}
@@ -401,14 +496,21 @@ export function SiteHeader() {
               href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClasses({
-                variant: "primary",
-                className: "focus-visible:outline-offset-[-2px]!",
-              })}
+              className={cx(
+                HEADER_CONTROL,
+                "px-3.5 text-text focus-visible:outline-offset-[-2px]!",
+              )}
             >
               Contribute
             </a>
           </GlareHover>
+          <ThemeToggle />
+          <div className="lg:hidden">
+            <StarLink includeFullStats={isHome} compact />
+          </div>
+          <div className="max-lg:hidden">
+            <StarLink includeFullStats={isHome} />
+          </div>
           <Sheet
             open={sheetOpen}
             onOpenChange={openSheet}
@@ -419,12 +521,12 @@ export function SiteHeader() {
             trigger={
               <>
                 <Menu
-                  className="size-6 group-open:hidden"
+                  className="size-5 group-open:hidden"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
                 <X
-                  className="hidden size-6 group-open:block"
+                  className="hidden size-5 group-open:block"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -493,9 +595,9 @@ export function SiteHeader() {
                 onNavigate={() => closeSheet(false)}
               />
               <GlareHover
-                className="w-full rounded-control"
+                className="w-full rounded-[11px]"
                 style={{ borderWidth: 0 }}
-                borderRadius="8px"
+                borderRadius="11px"
                 glareColor={theme === "dark" ? "#0b0b0c" : "#ffffff"}
                 glareOpacity={0.34}
                 glareSize={42}
