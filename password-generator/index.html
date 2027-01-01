@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <meta name="description" content="Generate strong, cryptographically secure passwords right in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="card">
+    <header class="card-header">
+      <p class="eyebrow">Security Utility</p>
+      <h1>Password Generator</h1>
+      <p class="subtitle">Create strong, unpredictable passwords locally using the Web Crypto API.</p>
+    </header>
+
+    <!-- Generated password display and copy action -->
+    <section class="output-section" aria-label="Generated password">
+      <label for="password-output" class="sr-only">Generated password</label>
+      <div class="output-row">
+        <input
+          id="password-output"
+          class="password-output"
+          type="text"
+          readonly
+          spellcheck="false"
+          autocomplete="off"
+          aria-describedby="strength-summary"
+          value=""
+          placeholder="Click Generate to create a password"
+        >
+        <button
+          id="copy-btn"
+          class="btn btn-copy"
+          type="button"
+          aria-label="Copy password to clipboard"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-btn-label">Copy</span>
+        </button>
+      </div>
+
+      <!-- Visual and accessible strength indicator -->
+      <div class="strength-box">
+        <div class="strength-header">
+          <span class="strength-title">Strength</span>
+          <span id="strength-summary" class="strength-summary">—</span>
+        </div>
+        <div
+          id="strength-meter"
+          class="strength-track"
+          role="progressbar"
+          aria-label="Password strength"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="Calculating"
+        >
+          <div id="strength-fill" class="strength-fill"></div>
+        </div>
+      </div>
+
+      <!-- Non-intrusive feedback message (copy status or errors) -->
+      <p id="status-message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <!-- Password configuration options -->
+    <section class="controls-section" aria-label="Password options">
+      <div class="length-control">
+        <div class="length-header">
+          <label for="length-slider" class="control-label">Password length</label>
+          <div class="length-number-wrap">
+            <label for="length-number" class="sr-only">Password length number input</label>
+            <input
+              id="length-number"
+              class="length-number"
+              type="number"
+              min="6"
+              max="64"
+              step="1"
+              value="16"
+            >
+            <span class="length-unit" aria-hidden="true">chars</span>
+          </div>
+        </div>
+        <input
+          id="length-slider"
+          class="length-slider"
+          type="range"
+          min="6"
+          max="64"
+          step="1"
+          value="16"
+        >
+        <div class="length-scale" aria-hidden="true">
+          <span>6</span>
+          <span>16</span>
+          <span>32</span>
+          <span>64</span>
+        </div>
+      </div>
+
+      <fieldset class="options-group">
+        <legend class="control-label">Character types</legend>
+
+        <label class="option-row is-locked" for="include-lowercase">
+          <input id="include-lowercase" type="checkbox" checked disabled>
+          <span class="option-text">
+            <strong>Lowercase letters</strong>
+            <small>a–z (always on)</small>
+          </span>
+        </label>
+
+        <label class="option-row" for="include-uppercase">
+          <input id="include-uppercase" type="checkbox" checked>
+          <span class="option-text">
+            <strong>Uppercase letters</strong>
+            <small>A–Z</small>
+          </span>
+        </label>
+
+        <label class="option-row" for="include-numbers">
+          <input id="include-numbers" type="checkbox" checked>
+          <span class="option-text">
+            <strong>Numbers</strong>
+            <small>0–9</small>
+          </span>
+        </label>
+
+        <label class="option-row" for="include-symbols">
+          <input id="include-symbols" type="checkbox" checked>
+          <span class="option-text">
+            <strong>Symbols</strong>
+            <small>!@#$%^&amp;*()-_=+[]{};:,.&lt;&gt;?/</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <button id="generate-btn" class="btn btn-primary" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+        <span>Generate New Password</span>
+      </button>
+    </section>
+
+    <footer class="card-footer">
+      <p>Generated entirely in your browser — nothing is saved or sent anywhere.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
