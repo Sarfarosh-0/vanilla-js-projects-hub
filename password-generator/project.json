@@ -1,0 +1,9 @@
+{
+  "name": "Password Generator",
+  "description": "A configurable, cryptographically secure password generator with strength meter and one-click copy.",
+  "author": "koripiyush5-svg",
+  "difficulty": "beginner",
+  "tags": ["password", "security", "crypto", "clipboard", "dom"],
+  "requiresApiKey": false,
+  "contributors": []
+}
