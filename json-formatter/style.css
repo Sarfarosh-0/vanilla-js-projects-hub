@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0c121c;
+  color: #f1f5ff;
+  font: 16px/1.5 system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+main {
+  width: min(1160px, 92%);
+  margin: clamp(24px, 6vh, 72px) auto;
+}
+
+header, .toolbar, .bar, .toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  font-size: clamp(21px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+h1 span, footer, .stats, .toolbar label { color: #adbed3; }
+
+.logo {
+  background: #163b3a;
+  color: #78efd0;
+  padding: 12px;
+  border-radius: 14px;
+  white-space: nowrap;
+  font: bold 20px monospace;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.toolbar label { margin-left: auto; }
+
+button, select {
+  font: 600 14px system-ui, sans-serif;
+  background: #202e43;
+  color: inherit;
+  border: 1px solid #3a4b64;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+#format {
+  color: #092822;
+  background: #78efd0;
+  border-color: transparent;
+}
+
+button:disabled { opacity: .55; cursor: default; }
+button:enabled:hover, select:hover { filter: brightness(1.2); }
+:focus-visible { outline: 2px solid #78efd0; outline-offset: 2px; }
+
+.editors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+section {
+  background: #151f2f;
+  border: 1px solid #304159;
+  border-radius: 14px;
+}
+
+.bar { padding: 12px 16px; }
+.bar label { margin-right: auto; font-weight: 600; }
+.bar button { padding: 7px 10px; }
+
+textarea {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 49vh, 640px);
+  resize: vertical;
+  padding: 18px;
+  background: #101927;
+  border: solid #29384c;
+  border-width: 1px 0;
+  font: 15px/1.65 ui-monospace, monospace;
+}
+
+textarea::placeholder { color: #98aac2; }
+textarea:focus-visible { outline-offset: -2px; }
+#output, #status { color: #86ebcd; }
+#status.error { color: #ffa6a6; }
+#status { overflow-wrap: anywhere; }
+.stats, footer { font-size: 14px; }
+.stats { padding: 10px 16px; }
+footer { margin: 20px 0; }
+
+@media (max-width: 700px) {
+  .editors { grid-template-columns: minmax(0, 1fr); }
+  .toolbar label { margin-left: 0; }
+  .bar { gap: 6px; padding: 10px; }
+  button { padding-inline: 10px; }
+  textarea { height: 230px; font-size: 16px; }
+}
