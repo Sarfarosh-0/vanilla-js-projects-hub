@@ -1,0 +1,9 @@
+{
+  "name": "Keyboard Shortcut Visualizer",
+  "description": "Visualize keyboard input, detect key combinations, and manage custom shortcuts.",
+  "author": "sahinurrahman-debug",
+  "difficulty": "intermediate",
+  "tags": ["keyboard-events", "shortcuts", "dom", "localstorage"],
+  "requiresApiKey": false,
+  "contributors": []
+}

@@ -9,3 +9,7 @@ web/node_modules/
 web/build/
 web/.react-router/
 web/public/assets/
+
+# Local-only Python environment and agent instructions
+.venv/
+AGENTS.md
