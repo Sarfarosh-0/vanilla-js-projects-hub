@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and manage event countdowns with a live countdown timer.">
+  <title>Countdown Timer & Event Countdown</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Countdown Timer</h1>
+      <p>Make every moment count. Track your upcoming events.</p>
+    </header>
+
+    <section class="form-section" aria-labelledby="formHeading">
+      <h2 id="formHeading">Create an Event</h2>
+
+      <form id="eventForm">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input
+            type="text"
+            id="eventName"
+            name="eventName"
+            placeholder="e.g. Birthday Celebration"
+            maxlength="60"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" name="eventDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="eventTime">Event Time</label>
+          <input type="time" id="eventTime" name="eventTime" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Add Event
+        </button>
+      </form>
+
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="events-section" aria-labelledby="eventsHeading">
+      <div class="section-header">
+        <h2 id="eventsHeading">Your Events</h2>
+        <span id="eventCount">0 Events</span>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <h3>No events yet</h3>
+        <p>Create your first countdown to get started!</p>
+      </div>
+
+      <div id="eventsContainer" class="events-grid" aria-live="polite">
+      </div>
+    </section>
+  </main>
+</body>
+</html>

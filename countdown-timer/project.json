@@ -1,0 +1,15 @@
+{
+  "name": "Countdown Timer & Event Countdown",
+  "description": "Create, manage, and track upcoming events with live countdowns.",
+  "author": "sumitkumar2374",
+  "difficulty": "beginner",
+  "tags": [
+    "countdown",
+    "timer",
+    "events",
+    "localstorage",
+    "dom"
+  ],
+  "requiresApiKey": false,
+  "contributors": []
+}

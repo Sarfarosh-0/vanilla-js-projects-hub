@@ -118,6 +118,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [BMI Calculator](./bmi-calculator/index.html) | Calculate Body Mass Index with unit conversion, category gauge, and auto-reset after inactivity. | Beginner | `calculator` `bmi` `forms` `validation` |
 | [Cadence Habit Tracker](./habit-tracker/index.html) | A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence. | Intermediate | `habits` `tracker` `localstorage` `streaks` `goals` |
 | [Color Flipper](./color-flipper/index.html) | Switch between preset color themes or generate random hex codes with a single click. | Beginner | `color` `dom` `random` `hex-code` |
+| [Countdown Timer & Event Countdown](./countdown-timer/index.html) | Create, manage, and track upcoming events with live countdowns. | Beginner | `countdown` `timer` `events` `localstorage` `dom` |
 | [Counter App](./counter-app/index.html) | Interactive number counter supporting increment, decrement, and reset with dynamic value-based colors. | Beginner | `counter` `state` `dom` `click-events` |
 | [Currency Converter](./currency-converter/index.html) | Convert between world currencies using exchange rates from a free public API. | Beginner | `currency` `api` `async-await` `fetch` `javascript` |
 | [Dice Roller and Coin Flipper](./dice-roller-coin-flipper/index.html) | An interactive dice roller and coin flipper with smooth CSS animations and result history. | Beginner | `dice` `coin-flipper` `game` `random` `css-animation` |
