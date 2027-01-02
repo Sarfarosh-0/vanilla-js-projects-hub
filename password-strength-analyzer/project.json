@@ -1,0 +1,9 @@
+{
+  "name": "Password Strength Analyzer",
+  "description": "Analyze password strength with real-time feedback and security suggestions.",
+  "author": "swejal19",
+  "difficulty": "beginner",
+  "tags": ["password", "security", "validation", "regex"],
+  "requiresApiKey": false,
+  "contributors": []
+}
