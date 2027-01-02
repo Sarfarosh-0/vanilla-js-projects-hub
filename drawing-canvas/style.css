@@ -50,7 +50,7 @@ input {
 }
 
 .app {
-  width: min(1100px, 100%);
+  width: 100%;
   margin: 0 auto;
   padding: clamp(16px, 3vw, 32px);
   display: flex;
@@ -291,11 +291,12 @@ input[type="color"] {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  width: 100%;
 }
 
 .canvas-shell {
   position: relative;
-  width: min(100%, calc(70vh * 4 / 3));
+  width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
@@ -415,6 +416,13 @@ input[type="color"] {
 }
 
 /* Responsive */
+@media (min-width: 1024px) {
+  /* Use the full screen width with a wider canvas aspect ratio. */
+  .canvas-shell {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 @media (max-width: 760px) {
   .toolbar {
     padding: 14px;
