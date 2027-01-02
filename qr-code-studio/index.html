@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create, style, and export QR codes privately in your browser." />
+  <title>QR Code Design Studio</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="QR Code Design Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4z" fill="currentColor" />
+            <path d="M7 7h4v4H7zM21 7h4v4h-4zM7 21h4v4H7z" fill="#fff" />
+            <path d="M18 18h4v4h-4zM24 18h4v4h-4zM18 24h4v4h-4zM24 24h4v4h-4z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">QR Studio</span>
+          <span class="brand-caption">DESIGN / GENERATE / SHARE</span>
+        </span>
+      </a>
+      <p class="privacy-note"><span aria-hidden="true">●</span> Made on your device. Nothing is uploaded.</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR LINK, WITH A LITTLE MORE PERSONALITY</p>
+          <h1>Make it scan.<br /><span>Make it yours.</span></h1>
+          <p class="intro-copy">A private QR code workshop for links, notes, Wi-Fi, and contact cards. Tweak the look, then take it with you.</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true">
+          <span class="stamp-top">SCAN</span>
+          <span class="stamp-code">▦</span>
+          <span class="stamp-bottom">YOUR WAY</span>
+        </div>
+      </section>
+
+      <div class="studio-layout">
+        <section class="editor-panel panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THE DETAILS</p>
+              <h2 id="editor-title">Build your code</h2>
+            </div>
+            <span class="step-badge">01</span>
+          </div>
+
+          <form id="studio-form" novalidate>
+            <fieldset class="content-type-fieldset">
+              <legend>What should it open?</legend>
+              <div class="type-grid" role="group" aria-label="QR content type">
+                <button type="button" class="type-button is-selected" data-content-type="url" aria-pressed="true">
+                  <span aria-hidden="true">↗</span> Website
+                </button>
+                <button type="button" class="type-button" data-content-type="text" aria-pressed="false">
+                  <span aria-hidden="true">Aa</span> Text
+                </button>
+                <button type="button" class="type-button" data-content-type="wifi" aria-pressed="false">
+                  <span aria-hidden="true">⌁</span> Wi-Fi
+                </button>
+                <button type="button" class="type-button" data-content-type="contact" aria-pressed="false">
+                  <span aria-hidden="true">✳</span> Contact
+                </button>
+              </div>
+            </fieldset>
+
+            <div id="content-fields" class="content-fields">
+              <div class="content-group" data-fields="url">
+                <label for="url-input">Website address</label>
+                <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" value="https://example.com" placeholder="https://example.com" />
+                <p class="field-hint">A missing https:// is added for you.</p>
+              </div>
+              <div class="content-group" data-fields="text" hidden>
+                <label for="text-input">Your message</label>
+                <textarea id="text-input" name="text" rows="4" maxlength="1800" placeholder="Write a note, instruction, or anything worth sharing."></textarea>
+                <p class="field-hint">Text stays in this browser and is encoded into the QR code.</p>
+              </div>
+              <div class="content-group" data-fields="wifi" hidden>
+                <label for="wifi-name">Network name (SSID)</label>
+                <input id="wifi-name" name="wifi-name" type="text" autocomplete="off" placeholder="Your Wi-Fi network" />
+                <div class="field-row">
+                  <div class="field-column" id="wifi-password-group">
+                    <label for="wifi-password">Password</label>
+                    <input id="wifi-password" name="wifi-password" type="password" autocomplete="new-password" placeholder="Network password" />
+                  </div>
+                  <div class="field-column">
+                    <label for="wifi-security">Security</label>
+                    <select id="wifi-security" name="wifi-security">
+                      <option value="WPA">WPA / WPA2</option>
+                      <option value="WEP">WEP</option>
+                      <option value="nopass">No password</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field-hint">Special characters are escaped for Wi-Fi scanners.</p>
+              </div>
+              <div class="content-group" data-fields="contact" hidden>
+                <label for="contact-name">Full name</label>
+                <input id="contact-name" name="contact-name" type="text" autocomplete="name" placeholder="Alex Morgan" />
+                <div class="field-row">
+                  <div class="field-column">
+                    <label for="contact-phone">Phone</label>
+                    <input id="contact-phone" name="contact-phone" type="tel" autocomplete="tel" placeholder="+1 555 0100" />
+                  </div>
+                  <div class="field-column">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="contact-email" type="email" autocomplete="email" placeholder="alex@example.com" />
+                  </div>
+                </div>
+                <label for="contact-org">Organization <span class="optional">(optional)</span></label>
+                <input id="contact-org" name="contact-org" type="text" autocomplete="organization" placeholder="Studio name" />
+                <p class="field-hint">Scans as a standard vCard contact card.</p>
+              </div>
+            </div>
+
+            <div class="section-divider">
+              <span>THE LOOK</span>
+              <span class="section-rule"></span>
+            </div>
+
+            <fieldset class="preset-fieldset">
+              <legend>Start with a palette</legend>
+              <div class="preset-grid">
+                <button type="button" class="preset-button is-selected" data-preset="paper" aria-pressed="true">
+                  <span class="preset-swatch swatch-paper" aria-hidden="true"></span>
+                  <span>Paper</span>
+                </button>
+                <button type="button" class="preset-button" data-preset="after-hours" aria-pressed="false">
+                  <span class="preset-swatch swatch-after-hours" aria-hidden="true"></span>
+                  <span>After hours</span>
+                </button>
+                <button type="button" class="preset-button" data-preset="citrus" aria-pressed="false">
+                  <span class="preset-swatch swatch-citrus" aria-hidden="true"></span>
+                  <span>Citrus</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="field-row color-row">
+              <div class="field-column">
+                <label for="color-mode">Ink treatment</label>
+                <select id="color-mode" name="color-mode">
+                  <option value="solid">Solid color</option>
+                  <option value="gradient">Two-color gradient</option>
+                </select>
+              </div>
+              <div class="field-column">
+                <label for="size-select">Export width</label>
+                <select id="size-select" name="size">
+                  <option value="256">256 px</option>
+                  <option value="384">384 px</option>
+                  <option value="512" selected>512 px</option>
+                  <option value="768">768 px</option>
+                  <option value="1024">1024 px</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row color-row">
+              <div class="field-column">
+                <label for="foreground-color">Ink color</label>
+                <div class="color-input">
+                  <input id="foreground-color" name="foreground" type="color" value="#202244" />
+                  <span id="foreground-value">#202244</span>
+                </div>
+              </div>
+              <div class="field-column">
+                <label for="background-color">Paper color</label>
+                <div class="color-input">
+                  <input id="background-color" name="background" type="color" value="#ffffff" />
+                  <span id="background-value">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+            <div id="gradient-controls" class="field-row gradient-controls" hidden>
+              <div class="field-column">
+                <label for="gradient-end">Gradient finish</label>
+                <div class="color-input">
+                  <input id="gradient-end" name="gradient-end" type="color" value="#7662dc" />
+                  <span id="gradient-end-value">#7662DC</span>
+                </div>
+              </div>
+              <div class="field-column">
+                <label for="gradient-angle">Gradient angle <output id="gradient-angle-value">35°</output></label>
+                <input id="gradient-angle" name="gradient-angle" type="range" min="0" max="360" value="35" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-column">
+                <label for="module-style">Module shape</label>
+                <select id="module-style" name="module-style">
+                  <option value="square">Square</option>
+                  <option value="rounded">Soft square</option>
+                  <option value="dots">Dots</option>
+                </select>
+              </div>
+              <div class="field-column">
+                <label for="finder-style">Corner markers</label>
+                <select id="finder-style" name="finder-style">
+                  <option value="square">Square</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="circle">Circle</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-column">
+                <label for="error-correction">Error correction</label>
+                <select id="error-correction" name="error-correction">
+                  <option value="L">Low · 7%</option>
+                  <option value="M" selected>Medium · 15%</option>
+                  <option value="Q">Quartile · 25%</option>
+                  <option value="H">High · 30%</option>
+                </select>
+              </div>
+              <div class="field-column">
+                <label for="frame-label">Frame label <span class="optional">(optional)</span></label>
+                <input id="frame-label" name="frame-label" type="text" maxlength="36" placeholder="SCAN ME" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-column">
+                <label for="label-position">Label position</label>
+                <select id="label-position" name="label-position">
+                  <option value="top">Above the code</option>
+                  <option value="bottom">Below the code</option>
+                </select>
+              </div>
+              <div class="field-column">
+                <label for="logo-input">Center logo <span class="optional">(optional)</span></label>
+                <div class="file-control">
+                  <input id="logo-input" name="logo" type="file" accept="image/png,image/jpeg,image/webp" />
+                  <button type="button" id="remove-logo" class="text-button" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+            <p id="logo-note" class="field-hint logo-note" hidden>Logo enabled: error correction is set to High and the mark is kept small for reliable scanning.</p>
+
+            <div class="editor-actions">
+              <button type="reset" id="reset-button" class="button button-quiet">Reset studio</button>
+              <span class="offline-tag"><span aria-hidden="true">●</span> OFFLINE READY</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="preview-panel panel" aria-labelledby="preview-title">
+          <div class="panel-heading preview-heading">
+            <div>
+              <p class="eyebrow">THE REVEAL</p>
+              <h2 id="preview-title">Your preview</h2>
+            </div>
+            <span class="step-badge">02</span>
+          </div>
+          <div class="preview-stage">
+            <div class="preview-surface" id="preview-surface">
+              <div class="preview-empty" id="preview-empty" aria-hidden="true">
+                <span class="empty-icon">▦</span>
+                <span>Your code will appear here</span>
+              </div>
+              <img id="qr-preview" class="qr-preview" alt="Generated QR code preview" hidden />
+            </div>
+            <div class="preview-meta">
+              <span><span class="meta-dot" aria-hidden="true"></span> LIVE PREVIEW</span>
+              <span id="qr-dimensions">512 × 512 px</span>
+            </div>
+          </div>
+          <p id="status-message" class="status-message" role="status" aria-live="polite">Ready when you are.</p>
+          <div class="export-actions">
+            <button type="button" id="download-png" class="button button-primary">
+              <span aria-hidden="true">↓</span> Download PNG
+            </button>
+            <button type="button" id="download-svg" class="button button-outline">
+              <span aria-hidden="true">◇</span> Download SVG
+            </button>
+          </div>
+          <div class="scan-tip">
+            <span class="tip-mark" aria-hidden="true">✳</span>
+            <p><strong>A quick scan check.</strong> Keep a little contrast between ink and paper, and test the exported code before printing it.</p>
+          </div>
+          <p class="preview-footnote">Your content and uploaded logo stay on this device. No account or network connection needed.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span>QR CODE DESIGN STUDIO</span>
+      <span>Built for the curious, by Utkarsh3435</span>
+    </footer>
+  </div>
+  <script defer src="./JS/vendor/qrcode.js"></script>
+  <script defer src="./JS/vendor/qrcode-utf8.js"></script>
+  <script defer src="./JS/qr-generator.js"></script>
+  <script defer src="./JS/ui.js"></script>
+  <script defer src="./JS/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "QR Code Design Studio",
+  "description": "Create, style, and export QR codes for links, notes, Wi-Fi, and contacts.",
+  "author": "Utkarsh3435",
+  "difficulty": "intermediate",
+  "tags": ["qr-code", "canvas", "generator", "dom", "design"],
+  "requiresApiKey": false,
+  "contributors": []
+}
