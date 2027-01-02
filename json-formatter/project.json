@@ -1,0 +1,9 @@
+{
+  "name": "JSON Formatter & Validator",
+  "description": "Format, validate, minify, and inspect JSON data with useful developer tools.",
+  "author": "carryok",
+  "difficulty": "intermediate",
+  "tags": ["json", "formatter", "validation", "developer-tools"],
+  "requiresApiKey": false,
+  "contributors": []
+}

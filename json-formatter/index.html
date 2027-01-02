@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Formatter &amp; Validator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./JS/validator.js"></script>
+  <script defer src="./JS/formatter.js"></script>
+  <script defer src="./JS/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="logo" aria-hidden="true">{ }</span>
+      <h1>JSON Formatter <span>&amp; Validator</span></h1>
+    </header>
+    <div class="toolbar">
+      <button id="format">Format</button>
+      <button id="minify">Minify</button>
+      <button id="validate">Validate</button>
+      <label>Indent
+        <select id="indent">
+          <option value="2">2 spaces</option>
+          <option value="4">4 spaces</option>
+        </select>
+      </label>
+    </div>
+    <div class="editors">
+      <section>
+        <div class="bar">
+          <label for="input">Input</label>
+          <button id="sample">Load sample</button>
+          <button id="clear">Clear</button>
+        </div>
+        <textarea id="input" spellcheck="false" autocapitalize="off" placeholder="Paste JSON here…"></textarea>
+        <div class="stats" id="count">0 characters</div>
+      </section>
+      <section>
+        <div class="bar">
+          <label for="output">Output</label>
+          <button id="copy" disabled>Copy</button>
+        </div>
+        <textarea id="output" readonly spellcheck="false" placeholder="Formatted or minified JSON will appear here"></textarea>
+        <div class="stats" id="stats">Depth —</div>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+    <footer>Processed locally in your browser. No data is uploaded.</footer>
+  </main>
+</body>
+</html>
