@@ -309,7 +309,8 @@ if (workMinutesInput && breakMinutesInput && autoStartInput) {
       mode = savedMode;
       const maxSecs = getTotalSeconds(savedMode);
       remaining = Math.min(savedRemaining, maxSecs);
-      pomodorosDone = Number.isInteger(savedPomodoros) ? savedPomodoros % 4 : 0;
+      pomodorosDone =
+        Number.isInteger(savedPomodoros) && savedPomodoros >= 0 ? savedPomodoros % 4 : 0;
     }
   } catch (_) {
     /* ignore corrupt data */
