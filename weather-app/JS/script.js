@@ -17,6 +17,103 @@ const minTemp = document.getElementById("minTemp");
 // Search Inputs
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
+const unitButtons = document.querySelectorAll("#unitToggle .unit-btn");
+
+const UNIT_STORAGE_KEY = "weather-app:unit";
+const VALID_UNITS = ["C", "F"];
+
+let currentUnit = "C";
+let currentWeatherTemps = null;
+let currentForecastTemps = [];
+const popularCityTemps = {};
+
+function readStoredUnit() {
+  try {
+    const stored = window.localStorage.getItem(UNIT_STORAGE_KEY);
+    return VALID_UNITS.includes(stored) ? stored : "C";
+  } catch {
+    return "C";
+  }
+}
+
+function saveStoredUnit(unit) {
+  try {
+    window.localStorage.setItem(UNIT_STORAGE_KEY, unit);
+  } catch {
+    // Keep the chosen unit in memory when storage is blocked or unavailable.
+  }
+}
+
+function toValidTemp(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function convertTemp(celsius, unit = currentUnit) {
+  const valid = toValidTemp(celsius);
+  if (valid === null) return null;
+  return unit === "F" ? (valid * 9) / 5 + 32 : valid;
+}
+
+function formatTemp(celsius, unit = currentUnit) {
+  const converted = convertTemp(celsius, unit);
+  if (converted === null) return "--";
+  const rounded = Math.round(converted);
+  return String(rounded === 0 ? 0 : rounded);
+}
+
+function setTempElement(element, celsius) {
+  if (!element) return;
+  const formatted = formatTemp(celsius, currentUnit);
+  element.textContent = formatted;
+  if (formatted === "--") {
+    element.dataset.tempEmpty = "true";
+  } else {
+    delete element.dataset.tempEmpty;
+  }
+}
+
+function renderPopularCityTemp(cityName) {
+  const element = document.getElementById(`${cityName}Temp`);
+  setTempElement(element, popularCityTemps[cityName]);
+}
+
+function setPopularCityTemp(cityName, celsius) {
+  popularCityTemps[cityName] = toValidTemp(celsius);
+  renderPopularCityTemp(cityName);
+}
+
+function renderAllTemperatures() {
+  setTempElement(cityTemp, currentWeatherTemps?.temp);
+  setTempElement(feelsLikes, currentWeatherTemps?.feelsLike);
+  setTempElement(minTemp, currentWeatherTemps?.min);
+  setTempElement(maxTemp, currentWeatherTemps?.max);
+
+  document.querySelectorAll(".forecast-temp").forEach((element, index) => {
+    setTempElement(element, currentForecastTemps[index]);
+  });
+
+  Object.keys(popularCityTemps).forEach((cityName) => {
+    renderPopularCityTemp(cityName);
+  });
+}
+
+function applyUnit(nextUnit, { persist = true } = {}) {
+  currentUnit = VALID_UNITS.includes(nextUnit) ? nextUnit : "C";
+  document.documentElement.dataset.tempUnit = currentUnit;
+
+  unitButtons.forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.unit === currentUnit),
+    );
+  });
+
+  if (persist) {
+    saveStoredUnit(currentUnit);
+  }
+
+  renderAllTemperatures();
+}
 
 // Replace with your OpenWeatherMap API key
 const API_KEY = "YOUR_API_KEY_HERE";
@@ -68,10 +165,13 @@ let currentRequestId = 0;
 
 // Clear previously displayed weather and forecast information.
 function clearWeather() {
+  currentWeatherTemps = null;
+  currentForecastTemps = [];
+
   city.textContent = "--";
   country.textContent = "";
-  cityTemp.textContent = "--";
-  feelsLikes.textContent = "--";
+  setTempElement(cityTemp, null);
+  setTempElement(feelsLikes, null);
   weatherType.textContent = "Weather unavailable";
 
   humidity.textContent = "--";
@@ -79,8 +179,8 @@ function clearWeather() {
   pressure.textContent = "--";
   visibility.textContent = "--";
 
-  if (maxTemp) maxTemp.textContent = "--";
-  if (minTemp) minTemp.textContent = "--";
+  setTempElement(maxTemp, null);
+  setTempElement(minTemp, null);
 
   weatherIcon.src = EMPTY_IMAGE;
   weatherIcon.alt = "Weather unavailable";
@@ -92,7 +192,7 @@ function clearWeather() {
   });
 
   document.querySelectorAll(".forecast-temp").forEach((element) => {
-    element.textContent = "--";
+    setTempElement(element, null);
   });
 
   document.querySelectorAll(".forecast-icon").forEach((element) => {
@@ -192,11 +292,17 @@ function displayWeather(data) {
     weatherCard.style.backgroundImage = "";
   }
 
-  cityTemp.textContent = Math.floor(data.main.temp);
-  feelsLikes.textContent = Math.floor(data.main.feels_like);
+  currentWeatherTemps = {
+    temp: toValidTemp(data.main?.temp),
+    feelsLike: toValidTemp(data.main?.feels_like),
+    min: toValidTemp(data.main?.temp_min),
+    max: toValidTemp(data.main?.temp_max),
+  };
 
-  if (minTemp) minTemp.textContent = Math.floor(data.main.temp_min);
-  if (maxTemp) maxTemp.textContent = Math.floor(data.main.temp_max);
+  setTempElement(cityTemp, currentWeatherTemps.temp);
+  setTempElement(feelsLikes, currentWeatherTemps.feelsLike);
+  setTempElement(minTemp, currentWeatherTemps.min);
+  setTempElement(maxTemp, currentWeatherTemps.max);
 
   humidity.textContent = data.main.humidity;
   windSpeed.textContent = data.wind.speed;
@@ -209,6 +315,8 @@ function displayHourlyForecast(forecastList) {
   const hourlyTime = document.querySelectorAll(".forecast-time");
   const hourlyIcon = document.querySelectorAll(".forecast-icon");
   const hourlyTemp = document.querySelectorAll(".forecast-temp");
+
+  currentForecastTemps = [];
 
   forecastList.forEach((item, index) => {
     const time =
@@ -223,9 +331,9 @@ function displayHourlyForecast(forecastList) {
       hourlyTime[index].textContent = time;
     }
 
-    if (hourlyTemp[index]) {
-      hourlyTemp[index].textContent = Math.round(item.main.temp);
-    }
+    const tempC = toValidTemp(item?.main?.temp);
+    currentForecastTemps[index] = tempC;
+    setTempElement(hourlyTemp[index], tempC);
 
     if (hourlyIcon[index]) {
       hourlyIcon[index].src =
@@ -235,6 +343,10 @@ function displayHourlyForecast(forecastList) {
         `${item.weather[0].description} weather forecast`;
     }
   });
+
+  for (let index = forecastList.length; index < hourlyTemp.length; index++) {
+    setTempElement(hourlyTemp[index], null);
+  }
 }
 
 // Load current weather and forecast together.
@@ -289,6 +401,15 @@ searchInput.addEventListener("keypress", (event) => {
     handleSearch();
   }
 });
+
+unitButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    applyUnit(button.dataset.unit);
+  });
+});
+
+// Restore the saved unit preference (defaults safely to Celsius).
+applyUnit(readStoredUnit(), { persist: false });
 
 // Initial load for Lucknow.
 loadWeather("Lucknow");

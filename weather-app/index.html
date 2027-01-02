@@ -106,6 +106,78 @@
         .animate-fade-in {
             animation: fadeIn 0.5s ease-out forwards;
         }
+
+        :root {
+            --temp-unit: '°C';
+            --temp-unit-spaced: ' °C';
+        }
+
+        :root[data-temp-unit='F'] {
+            --temp-unit: '°F';
+            --temp-unit-spaced: ' °F';
+        }
+
+        #cityTemp::after,
+        #feelsLikes::after {
+            content: var(--temp-unit-spaced);
+        }
+
+        #maxTemp::after,
+        #minTemp::after,
+        .future-forecast .forecast-temp::after,
+        #popularCities [id$='Temp']::after {
+            content: var(--temp-unit);
+        }
+
+        #cityTemp[data-temp-empty='true']::after,
+        #feelsLikes[data-temp-empty='true']::after,
+        #maxTemp[data-temp-empty='true']::after,
+        #minTemp[data-temp-empty='true']::after,
+        .future-forecast .forecast-temp[data-temp-empty='true']::after,
+        #popularCities [id$='Temp'][data-temp-empty='true']::after {
+            content: none;
+        }
+
+        .unit-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            background: rgba(2, 6, 23, 0.75);
+            flex-shrink: 0;
+        }
+
+        .unit-btn {
+            min-width: 2.25rem;
+            height: 2.125rem;
+            padding: 0 0.5rem;
+            border: 0;
+            border-radius: 0.55rem;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .unit-btn:hover {
+            color: #f8fafc;
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .unit-btn[aria-pressed='true'] {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .unit-btn:focus-visible {
+            outline: 2px solid #818cf8;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 
@@ -176,9 +248,9 @@
         class="flex-1 w-full md:ml-56 transition-all duration-500 ease-in-out p-4 sm:p-6 pb-24 md:pb-6 animate-fade-in min-w-0">
         <header class="relative w-full z-40">
             <div
-                class="flex h-14 sm:h-16 w-full items-center justify-center rounded-2xl border border-slate-800 bg-slate-900/70 p-2 shadow-sm backdrop-blur-md transition-shadow duration-300 hover:shadow-md">
+                class="flex h-14 sm:h-16 w-full items-center justify-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-2 shadow-sm backdrop-blur-md transition-shadow duration-300 hover:shadow-md">
                 <div
-                    class="group flex h-full flex-1 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3 sm:px-4 transition-all duration-300 focus-within:border-indigo-500 focus-within:bg-slate-950 focus-within:ring-2 focus-within:ring-indigo-500/20">
+                    class="group flex h-full flex-1 min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3 sm:px-4 transition-all duration-300 focus-within:border-indigo-500 focus-within:bg-slate-950 focus-within:ring-2 focus-within:ring-indigo-500/20">
 
                     <input type="text" id="searchInput" autocomplete="off"
                         placeholder="Search city (e.g., London, Tokyo)..." aria-label="Search City"
@@ -192,6 +264,13 @@
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </button>
+                </div>
+
+                <div id="unitToggle" class="unit-toggle" role="group" aria-label="Temperature unit">
+                    <button type="button" class="unit-btn" data-unit="C" aria-pressed="true"
+                        aria-label="Celsius">°C</button>
+                    <button type="button" class="unit-btn" data-unit="F" aria-pressed="false"
+                        aria-label="Fahrenheit">°F</button>
                 </div>
             </div>
 
@@ -412,7 +491,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="delhiTemp"
+                            <span id="delhiTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
@@ -430,7 +509,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="londonTemp"
+                            <span id="londonTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
@@ -448,7 +527,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="tokyoTemp"
+                            <span id="tokyoTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
@@ -466,7 +545,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="dubaiTemp"
+                            <span id="dubaiTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
@@ -484,7 +563,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="parisTemp"
+                            <span id="parisTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
@@ -502,7 +581,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="lisbonTemp"
+                            <span id="lisbonTemp" data-temp-empty="true"
                                 class="text-lg sm:text-xl font-bold text-slate-100 after:content-['°C']">--</span>
                         </div>
                     </button>
