@@ -1,16 +1,10 @@
-const currentApiKey =
-  typeof apiKey !== "undefined" ? apiKey : window.apiKey || "";
-
-const isApiKeyConfigured =
-  Boolean(currentApiKey) && currentApiKey !== "YOUR_API_KEY_HERE";
-
 const cities = ["delhi", "london", "tokyo", "dubai", "paris", "lisbon"];
 
 async function citiesWeather() {
   if (!isApiKeyConfigured) return;
 
   for (const cityName of cities) {
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${currentApiKey}&units=metric`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${apiKey}&units=metric`;
 
     const cityTemp = document.getElementById(`${cityName}Temp`);
     const cityIcon = document.getElementById(`${cityName}Icon`);
@@ -32,52 +26,11 @@ async function citiesWeather() {
   }
 }
 
-const delhiBtn = document.getElementById("delhiBtn");
-if (delhiBtn) {
-  delhiBtn.addEventListener("click", () => {
-    fetchWeather("delhi");
-    hourlyForecast("delhi");
-  });
-}
-
-const londonBtn = document.getElementById("londonBtn");
-if (londonBtn) {
-  londonBtn.addEventListener("click", () => {
-    fetchWeather("london");
-    hourlyForecast("london");
-  });
-}
-
-const tokyoBtn = document.getElementById("tokyoBtn");
-if (tokyoBtn) {
-  tokyoBtn.addEventListener("click", () => {
-    fetchWeather("tokyo");
-    hourlyForecast("tokyo");
-  });
-}
-
-const dubaiBtn = document.getElementById("dubaiBtn");
-if (dubaiBtn) {
-  dubaiBtn.addEventListener("click", () => {
-    fetchWeather("dubai");
-    hourlyForecast("dubai");
-  });
-}
-
-const parisBtn = document.getElementById("parisBtn");
-if (parisBtn) {
-  parisBtn.addEventListener("click", () => {
-    fetchWeather("paris");
-    hourlyForecast("paris");
-  });
-}
-
-const lisbonBtn = document.getElementById("lisbonBtn");
-if (lisbonBtn) {
-  lisbonBtn.addEventListener("click", () => {
-    fetchWeather("lisbon");
-    hourlyForecast("lisbon");
-  });
+// Same path as a search: status messages, errors and stale requests are handled there.
+for (const cityName of cities) {
+  document
+    .getElementById(`${cityName}Btn`)
+    ?.addEventListener("click", () => loadWeather(cityName));
 }
 
 citiesWeather();
