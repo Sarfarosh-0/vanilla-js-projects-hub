@@ -1,0 +1,9 @@
+{
+  "name": "Drawing Canvas Sketchpad",
+  "description": "A responsive HTML5 canvas sketchpad with brush, eraser, size and color controls, and PNG export.",
+  "author": "Sarfarosh-0",
+  "difficulty": "beginner",
+  "tags": ["canvas", "drawing", "javascript", "pointer-events", "export"],
+  "requiresApiKey": false,
+  "contributors": []
+}
