@@ -122,6 +122,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [Currency Converter](./currency-converter/index.html) | Convert between world currencies using exchange rates from a free public API. | Beginner | `currency` `api` `async-await` `fetch` `javascript` |
 | [Dice Roller and Coin Flipper](./dice-roller-coin-flipper/index.html) | An interactive dice roller and coin flipper with smooth CSS animations and result history. | Beginner | `dice` `coin-flipper` `game` `random` `css-animation` |
 | [Digital Clock](./digital-clock/index.html) | Clean digital clock displaying the current time with live updates every second. | Beginner | `clock` `date` `setinterval` `time` |
+| [Drawing Canvas Sketchpad](./drawing-canvas/index.html) | A responsive HTML5 canvas sketchpad with brush, eraser, size and color controls, and PNG export. | Beginner | `canvas` `drawing` `javascript` `pointer-events` `export` |
 | [Expense Tracker](./expense-tracker/index.html) | Track income and expenses with balance calculations, transaction history, and localStorage persistence. | Intermediate | `finance` `localstorage` `es-modules` `state` |
 | [Hangman Game](./hangman/index.html) | A word-guessing Hangman game with an on-screen keyboard and limited wrong guesses. | Intermediate | `game` `hangman` `keyboard` `state` |
 | [Login & Signup Form](./login-signup-form/index.html) | Interactive authentication UI featuring tab switching and real-time form validation with regex patterns. | Beginner | `form-validation` `regex` `auth` `tabs` |
