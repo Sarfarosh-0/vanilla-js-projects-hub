@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid Playground</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./JS/grid.js"></script>
+  <script defer src="./JS/generator.js"></script>
+  <script defer src="./JS/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <h1>CSS Grid Playground</h1>
+      <p>Design responsive CSS Grid layouts visually and copy clean CSS in real time.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls-panel" aria-label="Grid configuration controls">
+      <section class="control-group" aria-labelledby="presets-heading">
+        <h2 id="presets-heading">Presets</h2>
+        <div class="preset-grid" id="preset-buttons">
+          <button type="button" class="btn btn-preset" data-preset="balanced">3x3 Balanced</button>
+          <button type="button" class="btn btn-preset" data-preset="holy-grail">Holy Grail</button>
+          <button type="button" class="btn btn-preset" data-preset="bento">Bento Dashboard</button>
+          <button type="button" class="btn btn-preset" data-preset="sidebar">Sidebar + Main</button>
+          <button type="button" class="btn btn-preset" data-preset="gallery">Card Gallery</button>
+        </div>
+      </section>
+
+      <section class="control-group" aria-labelledby="tracks-heading">
+        <h2 id="tracks-heading">Grid Tracks &amp; Gaps</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="input-cols">Columns (1–12)</label>
+            <input id="input-cols" type="number" min="1" max="12" value="3">
+          </div>
+          <div class="field">
+            <label for="input-rows">Rows (1–12)</label>
+            <input id="input-rows" type="number" min="1" max="12" value="3">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="select-col-mode">Column Sizing</label>
+          <select id="select-col-mode">
+            <option value="fr">Equal (1fr)</option>
+            <option value="auto">Auto</option>
+            <option value="minmax">Responsive minmax(90px, 1fr)</option>
+            <option value="custom">Custom Template</option>
+          </select>
+        </div>
+
+        <div class="field" id="custom-cols-wrap" hidden>
+          <label for="input-custom-cols">grid-template-columns</label>
+          <input id="input-custom-cols" type="text" placeholder="e.g. 200px 1fr 2fr" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="select-row-mode">Row Sizing</label>
+          <select id="select-row-mode">
+            <option value="fr">Equal (1fr)</option>
+            <option value="auto">Auto</option>
+            <option value="minmax">Min height minmax(72px, auto)</option>
+            <option value="custom">Custom Template</option>
+          </select>
+        </div>
+
+        <div class="field" id="custom-rows-wrap" hidden>
+          <label for="input-custom-rows">grid-template-rows</label>
+          <input id="input-custom-rows" type="text" placeholder="e.g. 80px 1fr 60px" autocomplete="off">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="input-row-gap">Row Gap (px)</label>
+            <input id="input-row-gap" type="number" min="0" max="64" value="12">
+          </div>
+          <div class="field">
+            <label for="input-col-gap">Column Gap (px)</label>
+            <input id="input-col-gap" type="number" min="0" max="64" value="12">
+          </div>
+        </div>
+      </section>
+
+      <section class="control-group" aria-labelledby="align-heading">
+        <h2 id="align-heading">Alignment</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="select-justify-items">justify-items</label>
+            <select id="select-justify-items">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="select-align-items">align-items</label>
+            <select id="select-align-items">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="select-justify-content">justify-content</label>
+            <select id="select-justify-content">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="select-align-content">align-content</label>
+            <select id="select-align-content">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-group" aria-labelledby="items-heading">
+        <h2 id="items-heading">Grid Items</h2>
+        <div class="item-actions">
+          <button type="button" id="btn-add-item" class="btn btn-primary">+ Add Item</button>
+          <button type="button" id="btn-remove-item" class="btn btn-secondary">- Remove</button>
+        </div>
+        <p class="hint" id="selected-item-label">Selected: Item 1 (click any cell to edit spans)</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="input-item-col-span">Col Span</label>
+            <input id="input-item-col-span" type="number" min="1" max="12" value="1">
+          </div>
+          <div class="field">
+            <label for="input-item-row-span">Row Span</label>
+            <input id="input-item-row-span" type="number" min="1" max="12" value="1">
+          </div>
+        </div>
+      </section>
+
+      <p id="error-banner" class="error-banner" role="alert" hidden></p>
+    </aside>
+
+    <section class="stage-area" aria-label="Live preview and generated CSS">
+      <div class="preview-card">
+        <div class="panel-header">
+          <h2>Live Grid Preview</h2>
+          <span id="grid-meta" class="meta-badge">3 cols × 3 rows · 6 items</span>
+        </div>
+        <div class="preview-scroll">
+          <div id="grid-preview" class="grid-preview" role="region" aria-label="CSS Grid live preview"></div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="panel-header">
+          <h2>Generated CSS</h2>
+          <div class="copy-wrap">
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+            <button type="button" id="btn-copy-css" class="btn btn-primary">Copy CSS</button>
+          </div>
+        </div>
+        <pre class="code-block"><code id="css-output"></code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

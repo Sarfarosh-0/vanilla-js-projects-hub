@@ -1,0 +1,9 @@
+{
+  "name": "CSS Grid Playground",
+  "description": "Build interactive CSS Grid layouts with live previews and generated CSS.",
+  "author": "UtkarshSrivastav09",
+  "difficulty": "intermediate",
+  "tags": ["css-grid", "layout", "css-generator", "dom"],
+  "requiresApiKey": false,
+  "contributors": []
+}
