@@ -1,0 +1,9 @@
+{
+  "name": "Markdown Previewer",
+  "description": "Offline split-pane Markdown editor with safe DOM preview, templates, stats, theme toggle, and .md export.",
+  "author": "anjalimishra-0007",
+  "difficulty": "intermediate",
+  "tags": ["markdown", "editor", "preview", "productivity", "dom"],
+  "requiresApiKey": false,
+  "contributors": []
+}

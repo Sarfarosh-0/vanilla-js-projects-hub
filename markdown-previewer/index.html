@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Previewer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Markdown Previewer</h1>
+      <span class="badge">Offline · Safe DOM</span>
+    </div>
+    <div class="header-actions">
+      <label class="sr-only" for="template-select">Load sample template</label>
+      <select id="template-select" aria-label="Load sample template">
+        <option value="">Templates…</option>
+        <option value="welcome">Welcome Guide</option>
+        <option value="readme">Project README</option>
+        <option value="notes">Study Notes</option>
+      </select>
+      <button type="button" id="download-btn">Download .md</button>
+      <button type="button" id="copy-btn">Copy Markdown</button>
+      <button type="button" id="clear-btn">Clear</button>
+      <button type="button" id="theme-btn" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Markdown formatting toolbar">
+    <button type="button" data-action="h1" title="Heading 1">H1</button>
+    <button type="button" data-action="h2" title="Heading 2">H2</button>
+    <button type="button" data-action="bold" title="Bold"><strong>B</strong></button>
+    <button type="button" data-action="italic" title="Italic"><em>I</em></button>
+    <button type="button" data-action="strike" title="Strikethrough"><s>S</s></button>
+    <button type="button" data-action="code" title="Inline code">&lt;/&gt;</button>
+    <button type="button" data-action="codeblock" title="Code block">Block</button>
+    <button type="button" data-action="quote" title="Blockquote">&ldquo;&rdquo;</button>
+    <button type="button" data-action="ul" title="Bullet list">• List</button>
+    <button type="button" data-action="ol" title="Numbered list">1. List</button>
+    <button type="button" data-action="task" title="Task item">☑ Task</button>
+    <button type="button" data-action="link" title="Link">Link</button>
+    <button type="button" data-action="table" title="Table">Table</button>
+    <button type="button" data-action="hr" title="Divider">—</button>
+  </nav>
+
+  <main class="workspace">
+    <section class="pane editor-pane" aria-label="Markdown editor">
+      <div class="pane-header">
+        <label for="markdown-input">Editor</label>
+        <span id="status-msg" role="status" aria-live="polite">Saved locally</span>
+      </div>
+      <textarea
+        id="markdown-input"
+        spellcheck="true"
+        placeholder="Start writing Markdown here…"
+      ></textarea>
+    </section>
+
+    <section class="pane preview-pane" aria-label="Rendered Markdown preview">
+      <div class="pane-header">
+        <h2>Preview</h2>
+        <span id="stats-label">0 words · 0 chars · 1 min read</span>
+      </div>
+      <article id="preview-output" class="markdown-body"></article>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
