@@ -140,6 +140,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [QR Code Design Studio](./qr-code-studio/index.html) | Create, style, and export QR codes for links, notes, Wi-Fi, and contacts. | Intermediate | `qr-code` `canvas` `generator` `dom` `design` |
 | [Random Color Generator](./random-color-generator/index.html) | Generate random RGB or hex background colors with live interactive controls and code displays. | Beginner | `colors` `random` `rgb` `background` |
 | [Random Number Generator](./random-number-generator/index.html) | Draw a number from your own range with a slot-reel lottery animation and saved limits. | Intermediate | `random` `localstorage` `animation` `web-audio` |
+| [Regex Tester & Debugger](./regex-tester/index.html) | Offline regular expression tester with live DOM highlighting, flags, capture groups, replace preview, and presets. | Intermediate | `regex` `developer-tools` `parser` `dom` `debugger` |
 | [Rock Paper Scissors](./rock-paper-scissors/index.html) | Classic Rock Paper Scissors game played against a computer with score tracking and round results. | Beginner | `game` `math-random` `state` `dom` |
 | [Snake Game](./snake-game/index.html) | A canvas Snake game with keyboard controls, growing food, and a saved best score. | Advanced | `game` `canvas` `keyboard` `collision` |
 | [Stopwatch & Lap Timer](./stopwatch/index.html) | A precise stopwatch with lap timing, pause, and reset using timestamps. | Beginner | `stopwatch` `timer` `time` `laps` |
