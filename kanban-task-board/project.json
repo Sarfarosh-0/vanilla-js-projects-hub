@@ -1,0 +1,9 @@
+{
+  "name": "Kanban Task Board",
+  "description": "Organize tasks across columns with drag-and-drop and persistent storage.",
+  "author": "mananjain04",
+  "difficulty": "intermediate",
+  "tags": ["kanban", "drag-and-drop", "localstorage", "crud"],
+  "requiresApiKey": false,
+  "contributors": []
+}
