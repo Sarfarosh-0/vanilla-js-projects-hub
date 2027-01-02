@@ -1,0 +1,200 @@
+
+/* Base Converter - Main Styles */
+
+:root {
+    --bg-color: #f3f6fc;
+    --card-color: #ffffff;
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --text-color: #172033;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+    --error-color: #dc2626;
+    --success-color: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.converter-container {
+    width: min(100% - 32px, 680px);
+    margin: 0 auto;
+    padding: 55px 0 25px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.page-header h1 {
+    font-size: clamp(30px, 6vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted-color);
+    font-size: 15px;
+}
+
+.converter-card {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+.converter-card > h2,
+.results-section > h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.copy-button:focus-visible {
+    border-color: var(--primary-color);
+    outline: 3px solid rgba(79, 70, 229, 0.18);
+    outline-offset: 2px;
+}
+
+.error-message {
+    min-height: 20px;
+    color: var(--error-color);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.results-section {
+    margin-top: 30px;
+}
+
+.result-list {
+    display: grid;
+    gap: 14px;
+}
+
+.result-item {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.result-heading h3 {
+    font-size: 15px;
+}
+
+.result-heading h3 span {
+    color: var(--muted-color);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.copy-button {
+    padding: 6px 12px;
+    border: 1px solid var(--primary-color);
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copy-button:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.result-value {
+    display: block;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    color: var(--text-color);
+    min-height: 22px;
+}
+
+.copy-status {
+    min-height: 22px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--success-color);
+}
+
+.page-footer {
+    text-align: center;
+    color: var(--muted-color);
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .converter-container {
+        padding-top: 35px;
+    }
+
+    .converter-card {
+        padding: 20px 16px;
+    }
+
+    .result-item {
+        padding: 12px;
+    }
+}

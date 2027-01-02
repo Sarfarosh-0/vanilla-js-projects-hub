@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert whole numbers between binary, octal, decimal, and hexadecimal.">
+    <title>Base Converter</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <main class="converter-container">
+        <header class="page-header">
+            <p class="eyebrow">NUMBER SYSTEM TOOL</p>
+            <h1>Base Converter</h1>
+            <p class="subtitle">
+                Convert numbers between Binary, Octal, Decimal and Hexadecimal.
+            </p>
+        </header>
+
+        <section class="converter-card" aria-labelledby="converter-title">
+            <h2 id="converter-title">Enter your number</h2>
+
+            <div class="input-group">
+                <label for="number-input">Number</label>
+                <input
+                    type="text"
+                    id="number-input"
+                    placeholder="Enter a number..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="input-error"
+                >
+                <p id="input-error" class="error-message" role="alert"></p>
+            </div>
+
+            <div class="input-group">
+                <label for="source-base">Convert from</label>
+                <select id="source-base">
+                    <option value="2">Binary (Base 2)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="10" selected>Decimal (Base 10)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+            </div>
+
+            <section class="results-section" aria-labelledby="results-title">
+                <h2 id="results-title">Conversion Results</h2>
+
+                <div class="result-list">
+                    <article class="result-item">
+                        <div class="result-heading">
+                            <h3>Binary <span>(Base 2)</span></h3>
+                            <button class="copy-button" type="button" data-copy="binary">
+                                Copy
+                            </button>
+                        </div>
+                        <output id="binary-result" class="result-value">—</output>
+                    </article>
+
+                    <article class="result-item">
+                        <div class="result-heading">
+                            <h3>Octal <span>(Base 8)</span></h3>
+                            <button class="copy-button" type="button" data-copy="octal">
+                                Copy
+                            </button>
+                        </div>
+                        <output id="octal-result" class="result-value">—</output>
+                    </article>
+
+                    <article class="result-item">
+                        <div class="result-heading">
+                            <h3>Decimal <span>(Base 10)</span></h3>
+                            <button class="copy-button" type="button" data-copy="decimal">
+                                Copy
+                            </button>
+                        </div>
+                        <output id="decimal-result" class="result-value">—</output>
+                    </article>
+
+                    <article class="result-item">
+                        <div class="result-heading">
+                            <h3>Hexadecimal <span>(Base 16)</span></h3>
+                            <button class="copy-button" type="button" data-copy="hexadecimal">
+                                Copy
+                            </button>
+                        </div>
+                        <output id="hexadecimal-result" class="result-value">—</output>
+                    </article>
+                </div>
+
+                <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+
+        <footer class="page-footer">
+            <p>Built with HTML, CSS & JavaScript</p>
+        </footer>
+    </main>
+</body>
+</html>
