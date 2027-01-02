@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word &amp; Character Counter</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Word &amp; Character Counter</h1>
+      <p class="subtitle">A quiet writing pad with live counts, reading time, and local draft saving.</p>
+    </header>
+
+    <main class="main">
+      <section class="stats-panel" aria-label="Text statistics">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-words">0</span>
+            <span class="stat-label">Words</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-chars">0</span>
+            <span class="stat-label">Characters</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-chars-no-spaces">0</span>
+            <span class="stat-label">No Spaces</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-sentences">0</span>
+            <span class="stat-label">Sentences</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-lines">0</span>
+            <span class="stat-label">Lines</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-reading-time">0 min</span>
+            <span class="stat-label">Reading Time</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-panel" aria-label="Writing pad">
+        <div class="editor-header">
+          <label for="text-input" class="editor-label">Your text</label>
+          <span id="save-status" class="save-status">Ready</span>
+        </div>
+
+        <textarea
+          id="text-input"
+          class="text-input"
+          rows="10"
+          spellcheck="true"
+          placeholder="Start typing or paste your text here..."
+        ></textarea>
+
+        <div class="toolbar">
+          <div class="actions">
+            <button id="copy-btn" type="button" class="btn btn-primary">Copy Summary</button>
+            <button id="clear-btn" type="button" class="btn btn-secondary" disabled>Clear</button>
+          </div>
+        </div>
+
+        <div id="status-bar" class="status-bar" hidden>
+          <span id="status-message" class="status-message"></span>
+          <button id="undo-btn" type="button" class="btn-link" hidden>Undo</button>
+        </div>
+
+        <details class="rules-note">
+          <summary>How counts are calculated</summary>
+          <ul>
+            <li><strong>Words:</strong> sequences of letters or numbers, keeping contractions (<code>don't</code>) and hyphenated words (<code>well-known</code>) as one word.</li>
+            <li><strong>Characters:</strong> total length with spaces, and length after removing all whitespace.</li>
+            <li><strong>Sentences:</strong> segments separated by <code>.</code>, <code>!</code>, <code>?</code>, <code>…</code>, or line breaks that contain letters or numbers.</li>
+            <li><strong>Lines:</strong> total lines split by line breaks (<code>0</code> when empty).</li>
+            <li><strong>Reading time:</strong> estimated at 200 words per minute.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="footer">
+      <p>Drafts stay in your browser using local storage.</p>
+    </footer>
+  </div>
+</body>
+</html>
