@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regex Tester &amp; Debugger</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Regex Tester &amp; Debugger</h1>
+      <span class="badge">Offline · Safe DOM</span>
+    </div>
+    <div class="header-actions">
+      <label class="sr-only" for="preset-select">Load preset pattern</label>
+      <select id="preset-select" aria-label="Load preset pattern">
+        <option value="">Presets…</option>
+        <option value="email">Email Address</option>
+        <option value="url">HTTP/HTTPS URL</option>
+        <option value="hex">Hex Color</option>
+        <option value="date">ISO Date (YYYY-MM-DD)</option>
+        <option value="ipv4">IPv4 Address</option>
+        <option value="hashtag">Hashtags</option>
+      </select>
+      <button type="button" id="copy-regex-btn">Copy Regex</button>
+      <button type="button" id="clear-btn">Clear</button>
+      <button type="button" id="theme-btn" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card pattern-card" aria-label="Regular expression input">
+      <div class="pattern-row">
+        <span class="slash" aria-hidden="true">/</span>
+        <label class="sr-only" for="pattern-input">Regular expression pattern</label>
+        <input
+          type="text"
+          id="pattern-input"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Enter regex pattern (e.g. \b\w+@\w+\.\w+\b)"
+        />
+        <span class="slash" aria-hidden="true">/</span>
+        <div class="flags-group" role="group" aria-label="Regex flags">
+          <label class="flag-chip"><input type="checkbox" value="g" checked /><span>g</span></label>
+          <label class="flag-chip"><input type="checkbox" value="i" /><span>i</span></label>
+          <label class="flag-chip"><input type="checkbox" value="m" /><span>m</span></label>
+          <label class="flag-chip"><input type="checkbox" value="s" /><span>s</span></label>
+          <label class="flag-chip"><input type="checkbox" value="u" /><span>u</span></label>
+        </div>
+      </div>
+      <div class="pattern-meta">
+        <span id="status-msg" role="status" aria-live="polite">Ready</span>
+        <span id="match-count" class="count-pill">0 matches</span>
+      </div>
+      <p id="error-banner" class="error-banner" role="alert" hidden></p>
+    </section>
+
+    <section class="split-grid">
+      <div class="card">
+        <div class="card-header">
+          <label for="test-input">Test String</label>
+          <span class="muted">Live evaluation</span>
+        </div>
+        <textarea
+          id="test-input"
+          rows="7"
+          spellcheck="false"
+          placeholder="Paste or type text to test your regular expression against…"
+        ></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Highlighted Matches</h2>
+          <span id="truncation-note" class="muted" hidden>Showing first 200 matches</span>
+        </div>
+        <div id="highlight-output" class="highlight-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Replace Preview</h2>
+        <span class="muted">Supports <code>$&amp;</code>, <code>$1</code>, <code>$&lt;name&gt;</code></span>
+      </div>
+      <div class="replace-controls">
+        <label class="sr-only" for="replace-input">Replacement string</label>
+        <input
+          type="text"
+          id="replace-input"
+          spellcheck="false"
+          placeholder="Replacement pattern (e.g. [$1])"
+        />
+        <button type="button" id="copy-replaced-btn">Copy Result</button>
+      </div>
+      <pre id="replace-output" class="replace-box"></pre>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Match &amp; Capture Group Inspector</h2>
+        <span class="muted">Up to 200 matches</span>
+      </div>
+      <div class="table-wrap">
+        <table id="match-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Index</th>
+              <th>Match</th>
+              <th>Groups</th>
+            </tr>
+          </thead>
+          <tbody id="match-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary class="cheat-summary">Quick Regex Cheat Sheet</summary>
+        <div class="cheat-grid">
+          <div><code>.</code> Any character (except newline without <code>s</code>)</div>
+          <div><code>\d</code> / <code>\D</code> Digit / non-digit</div>
+          <div><code>\w</code> / <code>\W</code> Word char / non-word</div>
+          <div><code>\s</code> / <code>\S</code> Whitespace / non-whitespace</div>
+          <div><code>^</code> / <code>$</code> Start / end of line (with <code>m</code>)</div>
+          <div><code>\b</code> Word boundary</div>
+          <div><code>(abc)</code> Capturing group</div>
+          <div><code>(?&lt;name&gt;abc)</code> Named capturing group</div>
+          <div><code>(?:abc)</code> Non-capturing group</div>
+          <div><code>a+</code> / <code>a*</code> / <code>a?</code> 1+, 0+, or optional</div>
+          <div><code>a{2,4}</code> Between 2 and 4 times</div>
+          <div><code>(?=abc)</code> Positive lookahead</div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

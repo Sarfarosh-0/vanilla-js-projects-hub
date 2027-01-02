@@ -1,0 +1,9 @@
+{
+  "name": "Regex Tester & Debugger",
+  "description": "Offline regular expression tester with live DOM highlighting, flags, capture groups, replace preview, and presets.",
+  "author": "anjalimishra-0007",
+  "difficulty": "intermediate",
+  "tags": ["regex", "developer-tools", "parser", "dom", "debugger"],
+  "requiresApiKey": false,
+  "contributors": []
+}
