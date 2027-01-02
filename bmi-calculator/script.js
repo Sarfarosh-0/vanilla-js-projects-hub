@@ -1,12 +1,15 @@
+
 const lightBtn = document.querySelector(".light");
 const darkBtn = document.querySelector(".dark");
 
 lightBtn.addEventListener("click", () => {
   document.body.setAttribute("data-theme", "light");
+  resetInactivityTimer();
 });
 
 darkBtn.addEventListener("click", () => {
   document.body.setAttribute("data-theme", "dark");
+  resetInactivityTimer();
 });
 
 const heightUnit = document.getElementById("cm_feet");
@@ -14,8 +17,15 @@ const weightUnit = document.getElementById("kg_pounds");
 
 const POUNDS_PER_KG = 2.20462;
 
-heightUnit.addEventListener("change", updateHeightExample);
-weightUnit.addEventListener("change", updateWeightExample);
+heightUnit.addEventListener("change", () => {
+  updateHeightExample();
+  resetInactivityTimer();
+});
+
+weightUnit.addEventListener("change", () => {
+  updateWeightExample();
+  resetInactivityTimer();
+});
 
 function updateHeightExample() {
   if (heightUnit.value === "Cm") {
@@ -47,12 +57,18 @@ CalculateBMI.addEventListener("click", () => {
 });
 
 inputCard.addEventListener("keydown", (e) => {
+  resetInactivityTimer();
+
   if (e.key === "Enter") {
     if (Validate()) {
       Calculate();
     }
   }
 });
+
+inputCard.addEventListener("input", resetInactivityTimer);
+inputCard.addEventListener("change", resetInactivityTimer);
+inputCard.addEventListener("click", resetInactivityTimer);
 
 function Validate() {
   const height = parseFloat(document.getElementById("userHeight").value);
@@ -84,7 +100,32 @@ function Validate() {
   return true;
 }
 
-let resetTimer;
+let resetTimer = null;
+const RESET_DELAY = 30000;
+
+function resetInactivityTimer() {
+  clearTimeout(resetTimer);
+
+  resetTimer = setTimeout(() => {
+    resetFormAndResult();
+  }, RESET_DELAY);
+}
+
+function resetFormAndResult() {
+  document.getElementById("userHeight").value = "";
+  document.getElementById("userWeight").value = "";
+
+  const BMI = document.getElementById("BMI");
+  const BMICategory = document.getElementById("BMICategory");
+
+  BMI.style.color = "#64748b";
+  BMI.textContent = "--";
+
+  BMICategory.style.color = "#2563eb";
+  BMICategory.textContent = "--";
+
+  resetTimer = null;
+}
 
 function Calculate() {
   const heightVal = document.getElementById("userHeight").value;
@@ -114,20 +155,8 @@ function Calculate() {
   Categories(bmi);
   document.getElementById("BMI").textContent = bmi;
 
-  document.getElementById("userHeight").value = "";
-  document.getElementById("userWeight").value = "";
-
-  clearTimeout(resetTimer);
-  resetTimer = setTimeout(() => {
-    let BMI = document.getElementById("BMI");
-    let BMICategory = document.getElementById("BMICategory");
-
-    BMI.style.color = "#64748b";
-    BMI.textContent = "--";
-
-    BMICategory.style.color = "#2563eb";
-    BMICategory.textContent = "--";
-  }, 30000);
+  // Keep the input values until 30 seconds of inactivity.
+  resetInactivityTimer();
 }
 
 function Categories(bmi) {
