@@ -129,6 +129,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [Hangman Game](./hangman/index.html) | A word-guessing Hangman game with an on-screen keyboard and limited wrong guesses. | Intermediate | `game` `hangman` `keyboard` `state` |
 | [JSON Formatter & Validator](./json-formatter/index.html) | Format, validate, minify, and inspect JSON data with useful developer tools. | Intermediate | `json` `formatter` `validation` `developer-tools` |
 | [Kanban Task Board](./kanban-task-board/index.html) | Organize tasks across columns with drag-and-drop and persistent storage. | Intermediate | `kanban` `drag-and-drop` `localstorage` `crud` |
+| [Keyboard Shortcut Visualizer](./keyboard-shortcut-visualizer/index.html) | Visualize keyboard input, detect key combinations, and manage custom shortcuts. | Intermediate | `keyboard-events` `shortcuts` `dom` `localstorage` |
 | [Login & Signup Form](./login-signup-form/index.html) | Interactive authentication UI featuring tab switching and real-time form validation with regex patterns. | Beginner | `form-validation` `regex` `auth` `tabs` |
 | [Markdown Previewer](./markdown-previewer/index.html) | Offline split-pane Markdown editor with safe DOM preview, templates, stats, theme toggle, and .md export. | Intermediate | `markdown` `editor` `preview` `productivity` `dom` |
 | [Memory Match Card Game](./memory-card-game/index.html) | A memory matching game where players flip cards to find eight matching pairs. | Beginner | `game` `memory` `cards` `javascript` `dom-manipulation` |
