@@ -1,0 +1,9 @@
+{
+  "name": "Word & Character Counter",
+  "description": "Count words, characters, sentences, and reading time as you type.",
+  "author": "Nihar505",
+  "difficulty": "beginner",
+  "tags": ["text", "counter", "strings", "localstorage"],
+  "requiresApiKey": false,
+  "contributors": []
+}
