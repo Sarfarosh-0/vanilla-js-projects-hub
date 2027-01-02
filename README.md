@@ -114,6 +114,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [Advanced To-Do App](./todo-app/index.html) | Feature-packed to-do app with persistent storage, filter views (All, Active, Completed), and theme switching. | Intermediate | `todo` `localstorage` `filtering` `dark-mode` |
 | [Analog Clock](./analog-clock/index.html) | A responsive CSS-based analog clock with dynamically rotating hands and a synchronized digital time display. | Beginner | `analog-clock` `clock` `css` `javascript` `date-time` |
 | [Audio Player](./audio-player/index.html) | A custom responsive audio player with playback controls, a seek bar, volume control, and playlist management. | Beginner | `audio-player` `music` `playlist` `media` `javascript` |
+| [Base Converter](./base-converter/index.html) | Convert whole numbers between binary, octal, decimal, and hexadecimal. | Beginner | `converter` `binary` `hexadecimal` `numbers` |
 | [Basic To-Do App](./basic-todo-app/index.html) | Simple to-do list with task creation, completion toggling, and deletion using direct DOM manipulation. | Beginner | `todo` `dom` `event-listener` `crud` |
 | [BMI Calculator](./bmi-calculator/index.html) | Calculate Body Mass Index with unit conversion, category gauge, and auto-reset after inactivity. | Beginner | `calculator` `bmi` `forms` `validation` |
 | [Cadence Habit Tracker](./habit-tracker/index.html) | A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence. | Intermediate | `habits` `tracker` `localstorage` `streaks` `goals` |
