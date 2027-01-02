@@ -1,0 +1,9 @@
+{
+  "name": "Base Converter",
+  "description": "Convert whole numbers between binary, octal, decimal, and hexadecimal.",
+  "author": "sumitkumar2374",
+  "difficulty": "beginner",
+  "tags": ["converter", "binary", "hexadecimal", "numbers"],
+  "requiresApiKey": false,
+  "contributors": []
+}
