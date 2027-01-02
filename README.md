@@ -139,6 +139,7 @@ Each project is self-contained and runs directly from its `index.html`. Browse t
 | [Typing Speed Test](./typing-speed-test/index.html) | Test your typing speed with timed, word and quote modes, live WPM and a results chart. | Intermediate | `typing` `wpm` `localstorage` `animation` `svg` |
 | [Void Runner](./void-runner/index.html) | Neon arcade dodging game with touch controls. Collect green orbs, avoid red squares, and survive as the pace picks up. | Intermediate | `game` `arcade` `neon` `javascript` |
 | [Weather App](./weather-app/index.html) | Real-time weather dashboard with OpenWeatherMap API, dynamic weather backgrounds, and hourly forecasts. *(🔑 API key required)* | Intermediate | `weather` `api` `async-await` `fetch` |
+| [Word & Character Counter](./word-counter/index.html) | Count words, characters, sentences, and reading time as you type. | Beginner | `text` `counter` `strings` `localstorage` |
 | [YouTube Audio Player](./youtube-audio-player/index.html) | Minimal audio-style YouTube link player with thumbnail view, playback controls, and localStorage queue. | Intermediate | `youtube` `audio` `player` `localstorage` `media` |
 
 <!-- PROJECTS-TABLE-END -->
