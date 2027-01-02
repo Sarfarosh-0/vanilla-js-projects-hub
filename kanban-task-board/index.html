@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Task Board</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-copy">
+        <h1>Kanban Task Board</h1>
+        <p>Organize work across To Do, In Progress, and Done with drag-and-drop.</p>
+      </div>
+      <div class="header-actions">
+        <button id="clear-done-btn" type="button" class="btn btn-danger-outline">
+          Clear Completed
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="composer" aria-labelledby="composer-heading">
+        <h2 id="composer-heading" class="section-title">Add or Edit Task</h2>
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id" />
+          <div class="form-grid">
+            <div class="field field-title">
+              <label for="task-title">Title <span aria-hidden="true">*</span></label>
+              <input
+                id="task-title"
+                name="title"
+                type="text"
+                maxlength="80"
+                required
+                placeholder="e.g. Review pull request"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field field-desc">
+              <label for="task-desc">Notes</label>
+              <input
+                id="task-desc"
+                name="description"
+                type="text"
+                maxlength="200"
+                placeholder="Optional short detail"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="task-column">Column</label>
+              <select id="task-column" name="column">
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="btn btn-primary">Add Task</button>
+            <button id="cancel-edit-btn" type="button" class="btn btn-secondary" hidden>
+              Cancel Edit
+            </button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <p id="storage-warning" class="storage-warning" role="alert" hidden></p>
+
+      <section class="board" aria-label="Kanban columns">
+        <div class="column" data-column="todo">
+          <div class="column-header">
+            <h2 id="col-todo-heading">To Do</h2>
+            <span class="column-count" id="count-todo" aria-label="0 tasks in To Do">0</span>
+          </div>
+          <ul
+            id="list-todo"
+            class="task-list"
+            data-column="todo"
+            aria-labelledby="col-todo-heading"
+          ></ul>
+        </div>
+
+        <div class="column" data-column="in-progress">
+          <div class="column-header">
+            <h2 id="col-progress-heading">In Progress</h2>
+            <span class="column-count" id="count-in-progress" aria-label="0 tasks in In Progress">0</span>
+          </div>
+          <ul
+            id="list-in-progress"
+            class="task-list"
+            data-column="in-progress"
+            aria-labelledby="col-progress-heading"
+          ></ul>
+        </div>
+
+        <div class="column" data-column="done">
+          <div class="column-header">
+            <h2 id="col-done-heading">Done</h2>
+            <span class="column-count" id="count-done" aria-label="0 tasks in Done">0</span>
+          </div>
+          <ul
+            id="list-done"
+            class="task-list"
+            data-column="done"
+            aria-labelledby="col-done-heading"
+          ></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="./JS/storage.js"></script>
+    <script src="./JS/tasks.js"></script>
+    <script src="./JS/app.js"></script>
+  </body>
+</html>
