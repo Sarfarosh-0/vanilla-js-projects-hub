@@ -22,6 +22,12 @@ const ComputerScore = document.getElementById("CompScore");
 // FUNCTION TO RELOAD THE GAME AT 15 POINTS
 let isGameOver = false;
 
+function setChoiceButtonsDisabled(disabled) {
+  Rock.disabled = disabled;
+  Paper.disabled = disabled;
+  Scissors.disabled = disabled;
+}
+
 function resetGame() {
   playerScore = 0;
   computerScore = 0;
@@ -36,6 +42,7 @@ function resetGame() {
   document.getElementById("Beats").textContent = "ROCK Beats SCISSORS";
 
   isGameOver = false;
+  setChoiceButtonsDisabled(false);
 }
 
 function CheckWinner() {
@@ -43,12 +50,14 @@ function CheckWinner() {
 
   if (playerScore >= 15) {
     isGameOver = true;
+    setChoiceButtonsDisabled(true);
     setTimeout(() => {
       alert("Game is over PLAYER WON!");
       resetGame();
     }, 1000);
   } else if (computerScore >= 15) {
     isGameOver = true;
+    setChoiceButtonsDisabled(true);
     setTimeout(() => {
       alert("Game is Over COMPUTER WON!");
       resetGame();
